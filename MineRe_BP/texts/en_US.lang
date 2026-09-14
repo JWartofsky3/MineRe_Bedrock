@@ -1,2 +1,4 @@
 pack.name=MineRe BP
 pack.description=Minecraft redone, rebalanced, or something like that.
+entity.minere:penguin.name=Penguin
+item.spawn_egg.entity.minere:penguin.name=Spawn Penguin

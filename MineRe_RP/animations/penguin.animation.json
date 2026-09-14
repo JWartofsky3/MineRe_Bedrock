@@ -1,0 +1,89 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.penguin.waddle": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [0, "-16 * math.cos(query.anim_time * 55)", "4 * math.cos(query.anim_time * 55)"],
+					"position": [0, "1 + 1 * math.max(-1, math.cos(query.anim_time * 110))", 0]
+				},
+				"left_leg": {
+					"rotation": ["-12 * math.max(-3, math.cos(query.anim_time * 55))", "-20 * math.abs(math.cos(query.anim_time * 55))", 0]
+				},
+				"right_leg": {
+					"rotation": ["12 * math.max(-3, math.cos(query.anim_time * 55))", "12 * math.abs(math.cos(query.anim_time * 55))", 0]
+				},
+				"head": {
+					"rotation": [0, "8 * math.cos(query.anim_time * 55)", "-4 * math.cos(query.anim_time * 55)"]
+				},
+				"right_arm": {
+					"rotation": ["-16 * math.cos(query.anim_time * 55)", 0, "16 * math.abs(math.cos(query.anim_time * 55))"]
+				},
+				"left_arm": {
+					"rotation": ["16 * math.cos(query.anim_time * 55)", 0, "-16 * math.abs(math.cos(query.anim_time * 55))"]
+				}
+			}
+		},
+		"animation.minere.penguin.waddle": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [0, "-16 * math.cos(query.anim_time * 55)", "4 * math.cos(query.anim_time * 55)"],
+					"position": [0, "1 + 1 * math.max(-1, math.cos(query.anim_time * 110))", 0]
+				},
+				"left_leg": {
+					"rotation": ["-12 * math.max(-3, math.cos(query.anim_time * 55))", "-20 * math.abs(math.cos(query.anim_time * 55))", 0]
+				},
+				"right_leg": {
+					"rotation": ["12 * math.max(-3, math.cos(query.anim_time * 55))", "12 * math.abs(math.cos(query.anim_time * 55))", 0]
+				},
+				"head": {
+					"rotation": [0, "8 * math.cos(query.anim_time * 55)", "-4 * math.cos(query.anim_time * 55)"]
+				},
+				"right_arm": {
+					"rotation": ["-16 * math.cos(query.anim_time * 55)", 0, "16 * math.abs(math.cos(query.anim_time * 55))"]
+				},
+				"left_arm": {
+					"rotation": ["16 * math.cos(query.anim_time * 55)", 0, "-16 * math.abs(math.cos(query.anim_time * 55))"]
+				}
+			}
+		},
+		"animation.minere.penguin.slide": {
+			"loop": true,
+			"bones": {
+				"root": {
+					"rotation": [90, "-3 * math.cos(query.anim_time * 55)", "3 * math.cos(query.anim_time * 75)"],
+					"position": [0, 5, 0]
+				},
+				"left_leg": {
+					"rotation": ["50 + 5 * math.cos(query.anim_time * 55)", 0, 0]
+				},
+				"right_leg": {
+					"rotation": ["50 - 5 * math.cos(query.anim_time * 55)", 0, 0]
+				},
+				"right_arm": {
+					"rotation": [0, 0, "65 + 10 * math.cos(query.anim_time * 55)"]
+				},
+				"left_arm": {
+					"rotation": [0, 0, "-65 - 10 * math.cos(query.anim_time * 55)"]
+				},
+				"head_root": {
+					"rotation": [-90, 0, 0]
+				},
+				"arm_root": {
+					"rotation": [-90, 0, 0],
+					"position": [0, -3, 0]
+				}
+			}
+		},
+		"animation.minere.penguin.look_at": {
+			"loop": true,
+			"bones": {
+				"head": {
+					"rotation": ["-query.target_x_rotation", "-query.target_y_rotation", 0]
+				}
+			}
+		}
+	}
+}
