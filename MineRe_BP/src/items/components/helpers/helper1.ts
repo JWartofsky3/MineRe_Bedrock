@@ -1,7 +1,9 @@
-import { ItemCustomComponent, Player, world } from "@minecraft/server";
+import { ItemCustomComponent } from "@minecraft/server";
+import { clearGuideDiscovery } from "guide/discoveryStorage";
 
 export const Helper1: ItemCustomComponent = {
   onUse(arg) {
-    arg.source.sendMessage("Hello world!");
+    clearGuideDiscovery(arg.source);
+    arg.source.sendMessage("Guide discoveries cleared.");
   },
 };

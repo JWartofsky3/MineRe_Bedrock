@@ -244,6 +244,129 @@
       },
       "minere:moose_tame": {
         "minecraft:is_tamed": {},
+        "minecraft:equippable": {
+          "slots": [
+            {
+              "slot": 0,
+              "item": "saddle",
+              "accepted_items": [
+                "saddle"
+              ],
+              "on_equip": {
+                "event": "minecraft:on_saddled"
+              },
+              "on_unequip": {
+                "event": "minecraft:on_unsaddled"
+              }
+            }
+          ]
+        },
+        "minecraft:inventory": {
+          "inventory_size": 18,
+          "container_type": "horse"
+        },
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "self",
+                      "domain": "inventory",
+                      "operator": "not",
+                      "value": "saddle"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "saddle"
+                    },
+                    {
+                      "test": "is_sneak_held",
+                      "subject": "other",
+                      "value": false
+                    }
+                  ]
+                },
+                "target": "self"
+              },
+              "equip_item_slot": "0",
+              "play_sounds": "armor.equip_generic",
+              "interact_text": "action.interact.equip"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "rider_count",
+                      "subject": "self",
+                      "operator": "equals",
+                      "value": 0
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "self",
+                      "domain": "inventory",
+                      "value": "saddle"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "shears"
+                    },
+                    {
+                      "test": "is_sneak_held",
+                      "subject": "other",
+                      "value": false
+                    }
+                  ]
+                }
+              },
+              "hurt_item": 1,
+              "drop_item_slot": "0",
+              "drop_item_y_offset": 1.1,
+              "interact_text": "action.interact.removesaddle",
+              "play_sounds": "unsaddle",
+              "vibration": "shear"
+            }
+          ]
+        },
+        "minecraft:rideable": {
+          "seat_count": 2,
+          "crouching_skip_interact": true,
+          "on_rider_enter_event": "minere:no_stroll",
+          "on_rider_exit_event": "minere:allow_stroll",
+          "family_types": [
+            "player"
+          ],
+          "interact_text": "action.interact.ride.horse",
+          "seats": [
+            {
+              "min_rider_count": 0,
+              "max_rider_count": 2,
+              "position": [
+                0,
+                2.15,
+                -0.2
+              ]
+            },
+            {
+              "min_rider_count": 1,
+              "max_rider_count": 2,
+              "position": [
+                0,
+                2.0,
+                -1.2
+              ]
+            }
+          ]
+        },
+        "minecraft:behavior.player_ride_tamed": {},
         "minecraft:attack": {
           "damage": 7
         },
@@ -317,7 +440,10 @@
         },
         "minecraft:breedable": {
           "require_tame": true,
-          "breed_items": ["golden_apple", "glistering_melon_slice"],
+          "breed_items": [
+            "golden_apple",
+            "glistering_melon_slice"
+          ],
           "breeds_with": {
             "mate_type": "minere:moose",
             "baby_type": "minere:moose",
@@ -356,7 +482,9 @@
           "duration": 30,
           "broadcast_anger": true,
           "broadcast_range": 32,
-          "broadcast_targets": ["moose"],
+          "broadcast_targets": [
+            "moose"
+          ],
           "broadcast_anger_when_dying": false,
           "calm_event": {
             "event": "minecraft:on_calm",
@@ -375,58 +503,7 @@
           "target": "self"
         }
       },
-      "minere:moose_unsaddled": {
-        "minecraft:interact": {
-          "interactions": [
-            {
-              "on_interact": {
-                "filters": {
-                  "test": "has_equipment",
-                  "subject": "other",
-                  "domain": "hand",
-                  "value": "saddle"
-                },
-                "event": "minecraft:on_saddled"
-              },
-              "use_item": true,
-              "play_sounds": "saddle",
-              "interact_text": "action.interact.saddle"
-            }
-          ]
-        },
-        "minecraft:rideable": {
-          "seat_count": 1,
-          "family_types": ["zombie"],
-          "seats": {
-            "position": [0, 2.15, -0.2]
-          }
-        }
-      },
-      "minere:moose_saddled": {
-        "minecraft:is_saddled": {},
-        "minecraft:rideable": {
-          "seat_count": 2,
-          "crouching_skip_interact": true,
-          "on_rider_enter_event": "minere:no_stroll",
-          "on_rider_exit_event": "minere:allow_stroll",
-          "family_types": ["player"],
-          "interact_text": "action.interact.ride.horse",
-          "seats": [
-            {
-              "min_rider_count": 0,
-              "max_rider_count": 2,
-              "position": [0, 2.15, -0.2]
-            },
-            {
-              "min_rider_count": 1,
-              "max_rider_count": 2,
-              "position": [0, 2.0, -1.2]
-            }
-          ]
-        },
-        "minecraft:loot": {
-          "table": "loot_tables/entities/moose_saddled.json"
-        },
+      "minere:moose_unchested": {
         "minecraft:interact": {
           "interactions": [
             {
@@ -434,9 +511,77 @@
                 "filters": {
                   "all_of": [
                     {
+                      "test": "has_equipment",
+                      "subject": "self",
+                      "domain": "inventory",
+                      "operator": "not",
+                      "value": "saddle"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "saddle"
+                    },
+                    {
                       "test": "is_sneak_held",
                       "subject": "other",
                       "value": false
+                    }
+                  ]
+                },
+                "target": "self"
+              },
+              "equip_item_slot": "0",
+              "play_sounds": "armor.equip_generic",
+              "interact_text": "action.interact.saddle"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "chest"
+                    }
+                  ],
+                  "none_of": [
+                    {
+                      "test": "has_component",
+                      "subject": "self",
+                      "value": "minecraft:is_chested"
+                    }
+                  ]
+                },
+                "event": "minere:on_chest",
+                "target": "self"
+              },
+              "use_item": true,
+              "play_sounds": "armor.equip_generic",
+              "interact_text": "action.interact.attachchest"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "rider_count",
+                      "subject": "self",
+                      "operator": "equals",
+                      "value": 0
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "self",
+                      "domain": "inventory",
+                      "value": "saddle"
                     },
                     {
                       "test": "has_equipment",
@@ -445,28 +590,109 @@
                       "value": "shears"
                     },
                     {
+                      "test": "is_sneak_held",
+                      "subject": "other",
+                      "value": false
+                    }
+                  ]
+                }
+              },
+              "hurt_item": 1,
+              "drop_item_slot": "0",
+              "drop_item_y_offset": 1.1,
+              "interact_text": "action.interact.removesaddle",
+              "play_sounds": "unsaddle",
+              "vibration": "shear"
+            }
+          ]
+        }
+      },
+      "minere:moose_saddled": {
+        "minecraft:is_saddled": {},
+        "minecraft:loot": {
+          "table": "loot_tables/entities/moose_saddled.json"
+        },
+        "minecraft:input_ground_controlled": {},
+        "minecraft:can_power_jump": {}
+      },
+      "minere:moose_chested": {
+        "minecraft:is_chested": {},
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "self",
+                      "domain": "inventory",
+                      "operator": "not",
+                      "value": "saddle"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "saddle"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_sneaking",
+                      "subject": "other",
+                      "value": false
+                    }
+                  ]
+                },
+                "target": "self"
+              },
+              "equip_item_slot": "0",
+              "play_sounds": "armor.equip_generic",
+              "interact_text": "action.interact.saddle"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
                       "test": "rider_count",
                       "subject": "self",
                       "operator": "equals",
                       "value": 0
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "self",
+                      "domain": "inventory",
+                      "value": "saddle"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "shears"
+                    },
+                    {
+                      "test": "is_sneak_held",
+                      "subject": "other",
+                      "value": false
                     }
                   ]
-                },
-                "event": "minecraft:on_unsaddled"
+                }
               },
               "hurt_item": 1,
-              "spawn_items": {
-                "table": "loot_tables/entities/saddle.json"
-              },
+              "drop_item_slot": "0",
+              "drop_item_y_offset": 1.1,
               "interact_text": "action.interact.removesaddle",
-              "play_sounds": "shear",
+              "play_sounds": "unsaddle",
               "vibration": "shear"
             }
           ]
-        },
-        "minecraft:input_ground_controlled": {},
-        "minecraft:can_power_jump": {},
-        "minecraft:behavior.player_ride_tamed": {}
+        }
       },
       "minere:moose_stroll": {
         "minecraft:behavior.random_stroll": {
@@ -476,7 +702,14 @@
     },
     "components": {
       "minecraft:type_family": {
-        "family": ["moose", "mob"]
+        "family": [
+          "moose",
+          "mob"
+        ]
+      },
+      "minecraft:variable_max_auto_step": {
+        "base_value": 1.5,
+        "controlled_value": 1.5
       },
       "minecraft:breathable": {
         "total_supply": 15,
@@ -618,11 +851,24 @@
       "minecraft:conditional_bandwidth_optimization": {}
     },
     "events": {
+      "minecraft:entity_transformed": {
+        "add": {
+          "component_groups": [
+            "minere:moose_adult",
+            "minere:moose_wild",
+            "minere:moose_stroll",
+            "minere:brown"
+          ]
+        }
+      },
       "minecraft:entity_spawned": {
         "sequence": [
           {
             "add": {
-              "component_groups": ["minere:moose_stroll", "minere:moose_calm"]
+              "component_groups": [
+                "minere:moose_stroll",
+                "minere:moose_calm"
+              ]
             }
           },
           {
@@ -657,7 +903,9 @@
       },
       "minecraft:entity_born": {
         "remove": {
-          "component_groups": ["minere:moose_adult"]
+          "component_groups": [
+            "minere:moose_adult"
+          ]
         },
         "add": {
           "component_groups": [
@@ -672,7 +920,10 @@
         "sequence": [
           {
             "remove": {
-              "component_groups": ["minere:baby_wild", "minere:moose_adult"]
+              "component_groups": [
+                "minere:baby_wild",
+                "minere:moose_adult"
+              ]
             }
           },
           {
@@ -682,7 +933,7 @@
                 "minere:moose_baby",
                 "minere:baby_tame",
                 "minere:moose_tame",
-                "minere:moose_unsaddled",
+                "minere:moose_unchested",
                 "minere:moose_calm"
               ]
             }
@@ -698,7 +949,9 @@
           ]
         },
         "add": {
-          "component_groups": ["minere:moose_adult"]
+          "component_groups": [
+            "minere:moose_adult"
+          ]
         }
       },
       "minecraft:spawn_adult": {
@@ -724,31 +977,40 @@
       },
       "minere:become_brown": {
         "add": {
-          "component_groups": ["minere:brown"]
+          "component_groups": [
+            "minere:brown"
+          ]
         }
       },
       "minere:become_dark": {
         "add": {
-          "component_groups": ["minere:dark"]
+          "component_groups": [
+            "minere:dark"
+          ]
         }
       },
       "minere:become_light": {
         "add": {
-          "component_groups": ["minere:light"]
+          "component_groups": [
+            "minere:light"
+          ]
         }
       },
       "minere:on_tame_moose": {
         "sequence": [
           {
             "remove": {
-              "component_groups": ["minere:moose_wild", "minere:baby_wild"]
+              "component_groups": [
+                "minere:moose_wild",
+                "minere:baby_wild"
+              ]
             }
           },
           {
             "add": {
               "component_groups": [
                 "minere:moose_tame",
-                "minere:moose_unsaddled"
+                "minere:moose_unchested"
               ]
             }
           }
@@ -756,44 +1018,66 @@
       },
       "minecraft:on_calm": {
         "remove": {
-          "component_groups": ["minere:moose_angry"]
+          "component_groups": [
+            "minere:moose_angry"
+          ]
         },
         "add": {
-          "component_groups": ["minere:moose_calm"]
+          "component_groups": [
+            "minere:moose_calm"
+          ]
         }
       },
       "minecraft:become_angry": {
         "remove": {
-          "component_groups": ["minere:moose_calm"]
+          "component_groups": [
+            "minere:moose_calm"
+          ]
         },
         "add": {
-          "component_groups": ["minere:moose_angry"]
+          "component_groups": [
+            "minere:moose_angry"
+          ]
+        }
+      },
+      "minere:on_chest": {
+        "remove": {
+          "component_groups": [
+            "minere:moose_unchested"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:moose_chested"
+          ]
         }
       },
       "minecraft:on_saddled": {
-        "remove": {
-          "component_groups": ["minere:moose_unsaddled"]
-        },
         "add": {
-          "component_groups": ["minere:moose_saddled"]
+          "component_groups": [
+            "minere:moose_saddled"
+          ]
         }
       },
       "minecraft:on_unsaddled": {
         "remove": {
-          "component_groups": ["minere:moose_saddled"]
-        },
-        "add": {
-          "component_groups": ["minere:moose_unsaddled"]
+          "component_groups": [
+            "minere:moose_saddled"
+          ]
         }
       },
       "minere:no_stroll": {
         "remove": {
-          "component_groups": ["minere:moose_stroll"]
+          "component_groups": [
+            "minere:moose_stroll"
+          ]
         }
       },
       "minere:allow_stroll": {
         "add": {
-          "component_groups": ["minere:moose_stroll"]
+          "component_groups": [
+            "minere:moose_stroll"
+          ]
         }
       }
     }

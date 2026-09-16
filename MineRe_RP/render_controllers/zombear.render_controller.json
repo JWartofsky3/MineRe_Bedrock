@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.minere.zombear": {
+      "arrays": {
+        "textures": {
+          "Array.zombear_skin": ["Texture.zombie", "Texture.cold_zombie"]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Array.zombear_skin[query.variant]"]
+    },
+    "controller.render.minere.zombear_armor": {
+      "arrays": {
+        "textures": {
+          "Array.armor": ["Texture.empty", "Texture.copper_armor", "Texture.iron_armor", "Texture.gold_armor", "Texture.diamond_armor", "Texture.netherite_armor", "Texture.enderon_armor", "Texture.indigon_armor"]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "variable.armor_is_enchanted ? Material.enchanted : Material.armor" }],
+      "textures": ["Array.armor[variable.armor_type]", "Texture.enchanted"]
+    }
+  }
+}

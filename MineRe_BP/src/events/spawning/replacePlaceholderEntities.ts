@@ -17,6 +17,7 @@ import { RegisterableEvent } from "events/CustomEvent";
 
 type SpawnRule = {
   typeId: string;
+  spawnEvent?: string;
   density?: number;
   endRule?: EndRule;
   waterRule?: WaterRule;
@@ -74,6 +75,16 @@ placeholderMap.set("minere:goblin_placeholder", {
   typeId: "minere:goblin",
 });
 
+placeholderMap.set("minere:rat_placeholder", {
+  typeId: "minere:rat",
+});
+
+placeholderMap.set("minere:goblin_cavalry_placeholder", {
+  typeId: "minere:deer",
+  spawnEvent: "become_cavalry",
+  density: 6,
+});
+
 placeholderMap.set("minere:monster_bat_placeholder", {
   typeId: "minere:monster_bat",
   density: 5,
@@ -99,6 +110,10 @@ placeholderMap.set("minere:yeti_placeholder", {
   density: 4,
 });
 
+placeholderMap.set("minere:corrupted_indigon_golem_placeholder", {
+  typeId: "minere:corrupted_indigon_golem",
+});
+
 placeholderMap.set("minere:scorpion_placeholder", {
   typeId: "minere:scorpion",
 });
@@ -109,6 +124,10 @@ placeholderMap.set("minere:stomp_placeholder", {
     distanceFromOrigin: 1000,
     endermanChance: 0.5,
   },
+});
+
+placeholderMap.set("minere:soul_stomp_placeholder", {
+  typeId: "minere:soul_stomp",
 });
 
 placeholderMap.set("minere:biter_placeholder", {
@@ -223,7 +242,10 @@ function replaceHelper(placeholder: Entity, isSpawn: boolean) {
 
   // success!
   if (placeholder.typeId !== spawnRule.typeId) {
-    dimension.spawnEntity(spawnRule.typeId, location);
+    const entity = dimension.spawnEntity<string>(spawnRule.typeId, location);
+    if (spawnRule.spawnEvent) {
+      entity.triggerEvent(spawnRule.spawnEvent);
+    }
     return placeholder.remove();
   }
 }

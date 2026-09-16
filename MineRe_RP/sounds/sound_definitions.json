@@ -100,6 +100,26 @@
         }
       ]
     },
+    "item.dark_staff.whoosh": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/item/dark_staff/whoosh",
+          "volume": 1.5,
+          "pitch": 1.35
+        }
+      ]
+    },
+    "item.dark_staff.wave": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/item/dark_staff/wave",
+          "volume": 1.5,
+          "pitch": 0.65
+        }
+      ]
+    },
     "item.illumina.levitate": {
       "category": "player",
       "sounds": [
@@ -116,7 +136,7 @@
         }
       ]
     },
-        "item.sword.swoosh": {
+    "item.sword.swoosh": {
       "category": "player",
       "sounds": [
         {
@@ -208,7 +228,6 @@
       "sounds": [
         "sounds/mob/bird/blue_jay/ambient0",
         "sounds/mob/bird/blue_jay/ambient1",
-        "sounds/mob/bird/blue_jay/ambient2",
         "sounds/mob/bird/blue_jay/ambient3",
         "sounds/mob/bird/blue_jay/ambient4",
         "sounds/mob/bird/blue_jay/ambient5",
@@ -241,7 +260,6 @@
         "sounds/mob/bird/tufted_titmouse/ambient0",
         "sounds/mob/bird/tufted_titmouse/ambient1",
         "sounds/mob/bird/tufted_titmouse/ambient2",
-        "sounds/mob/bird/tufted_titmouse/ambient3",
         "sounds/mob/bird/tufted_titmouse/ambient4",
         "sounds/mob/bird/tufted_titmouse/ambient5",
         "sounds/mob/bird/tufted_titmouse/ambient6"
@@ -265,7 +283,6 @@
         "sounds/mob/bird/robin/ambient0",
         "sounds/mob/bird/robin/ambient1",
         "sounds/mob/bird/robin/ambient2",
-        "sounds/mob/bird/robin/ambient3",
         "sounds/mob/bird/robin/ambient4",
         "sounds/mob/bird/robin/ambient5",
         "sounds/mob/bird/robin/ambient6",
@@ -291,8 +308,8 @@
         "sounds/mob/bird/oropendola/techno1",
         "sounds/mob/bird/oropendola/techno2",
         "sounds/mob/bird/oropendola/tweeting0",
-        "sounds/mob/bird/toucan/toucan0",
-        "sounds/mob/bird/toucan/toucan1"
+        "sounds/mob/bird/tropical/toucan0",
+        "sounds/mob/bird/tropical/toucan1"
       ]
     },
     "mob.monkey.ambient": {
@@ -361,6 +378,42 @@
       ],
       "subtitle": "subtitles.entity.generic.eat"
     },
+    "mob.evil_skeleton_monkey.ambient": {
+      "category": "ambient",
+      "sounds": [
+        "sounds/mob/evil_skeleton_monkey/ambient0",
+        "sounds/mob/evil_skeleton_monkey/ambient1",
+        "sounds/mob/evil_skeleton_monkey/ambient2",
+        "sounds/mob/evil_skeleton_monkey/ambient3",
+        "sounds/mob/evil_skeleton_monkey/ambient4",
+        "sounds/mob/evil_skeleton_monkey/screech0",
+        "sounds/mob/evil_skeleton_monkey/screech1"
+      ]
+    },
+    "mob.evil_skeleton_monkey.hurt": {
+      "category": "ambient",
+      "sounds": [
+        "sounds/mob/evil_skeleton_monkey/hurt0",
+        {
+          "name": "sounds/mob/evil_skeleton_monkey/screech0",
+          "pitch": 1.25,
+          "volume": 1.25
+        },
+        {
+          "name": "sounds/mob/evil_skeleton_monkey/screech1",
+          "pitch": 1.25,
+          "volume": 1.25
+        }
+      ]
+    },
+    "mob.evil_skeleton_monkey.thud": {
+      "category": "ambient",
+      "sounds": [
+        "sounds/mob/evil_skeleton_monkey/thud0",
+        "sounds/mob/evil_skeleton_monkey/thud1",
+        "sounds/mob/evil_skeleton_monkey/thud2"
+      ]
+    },
     "mob.butterfly.squish": {
       "category": "ambient",
       "sounds": ["sounds/mob/butterfly/squish0", "sounds/mob/butterfly/squish1"]
@@ -425,6 +478,72 @@
           "pitch": 1.1,
           "volume": 1.25
         }
+      ]
+    },
+    "mob.skelemoose.ambient": {
+      "category": "ambient",
+      "sounds": [
+        "sounds/mob/skelemoose/ambient0",
+        "sounds/mob/skelemoose/ambient1",
+        "sounds/mob/skelemoose/hurt1",
+        "sounds/mob/cow/say2",
+        "sounds/mob/cow/say4"
+      ]
+    },
+    "mob.skelemoose.hurt": {
+      "category": "ambient",
+      "sounds": ["sounds/mob/skelemoose/hurt0", "sounds/mob/skelemoose/hurt1"]
+    },
+    "mob.skelemoose.death": {
+      "category": "ambient",
+      "sounds": ["sounds/mob/skelemoose/death"]
+    },
+    "mob.skelemoose.angry": {
+      "category": "ambient",
+      "sounds": [
+        "sounds/mob/skelemoose/angry0",
+        "sounds/mob/skelemoose/angry1",
+        "sounds/mob/skelemoose/angry2"
+      ]
+    },
+    "mob.skelemoose.attack": {
+      "category": "ambient",
+      "sounds": [
+        { "name": "sounds/mob/skelemoose/hurt1", "pitch": 1.1, "volume": 1.25 }
+      ]
+    },
+    "mob.zombear.ambient": {
+      "category": "ambient",
+      "sounds": ["sounds/mob/zombear/ambient0", "sounds/mob/zombear/ambient1"]
+    },
+    "mob.zombear.hurt": {
+      "category": "ambient",
+      "sounds": [
+        "sounds/mob/zombear/hurt0",
+        "sounds/mob/zombear/hurt1",
+        "sounds/mob/zombear/hurt2"
+      ]
+    },
+    "mob.zombear.death": {
+      "category": "ambient",
+      "sounds": [
+        { "name": "sounds/mob/zombear/hurt0", "pitch": 0.7, "volume": 1.5 },
+        { "name": "sounds/mob/zombear/hurt1", "pitch": 0.7, "volume": 1.5 },
+        { "name": "sounds/mob/zombear/hurt2", "pitch": 0.7, "volume": 1.5 }
+      ]
+    },
+    "mob.zombear.angry": {
+      "category": "ambient",
+      "sounds": [
+        { "name": "sounds/mob/zombear/hurt0", "pitch": 1.2, "volume": 1.1 },
+        { "name": "sounds/mob/zombear/hurt1", "pitch": 1.2, "volume": 1.1 },
+        { "name": "sounds/mob/zombear/hurt2", "pitch": 1.2, "volume": 1.1 }
+      ]
+    },
+    "mob.zombear.attack": {
+      "category": "ambient",
+      "sounds": [
+        { "name": "sounds/mob/zombear/hurt1", "pitch": 0.9, "volume": 1.25 }
       ]
     },
     "mob.demon.ambient": {
@@ -504,7 +623,7 @@
       "category": "hostile",
       "sounds": ["sounds/mob/freeze/freeze"]
     },
-        "boss.glacier.ambient": {
+    "boss.glacier.ambient": {
       "sounds": [
         "sounds/boss/glacier/iceburg0",
         "sounds/boss/glacier/iceburg1",
@@ -524,7 +643,7 @@
       "category": "hostile",
       "sounds": ["sounds/boss/glacier/inhale"]
     },
-        "boss.glacier.magic": {
+    "boss.glacier.magic": {
       "category": "hostile",
       "sounds": [
         {
@@ -673,10 +792,6 @@
       "category": "hostile",
       "sounds": ["sounds/mob/goblin/die"]
     },
-    "mob.goblin.step": {
-      "category": "hostile",
-      "sounds": ["sounds/mob/goblin/step0", "sounds/mob/goblin/step1"]
-    },
     "mob.goblin.ambient": {
       "category": "hostile",
       "sounds": [
@@ -822,6 +937,28 @@
       "sounds": [
         {
           "name": "sounds/mob/walker/shoot"
+        }
+      ]
+    },
+    "mob.indigon_golem.shoot": {
+      "category": "hostile",
+      "__use_legacy_max_distance": "true",
+      "sounds": [
+        {
+          "name": "sounds/mob/walker/shoot",
+          "pitch": 1.25,
+          "volume": 0.6
+        }
+      ]
+    },
+    "mob.indigon_golem.charge": {
+      "category": "hostile",
+      "__use_legacy_max_distance": "true",
+      "sounds": [
+        {
+          "name": "sounds/mob/walker/charge",
+          "pitch": 1.25,
+          "volume": 0.6
         }
       ]
     },
@@ -1271,6 +1408,15 @@
         {
           "name": "sounds/mob/yeti/growl1"
         }
+      ]
+    },
+    "mob.rat.squeak": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/mob/rat/squeaks0",
+        "sounds/mob/rat/squeaks1",
+        "sounds/mob/rat/squeaks2",
+        "sounds/mob/rat/squeaks3"
       ]
     },
     "mob.yeti.purr": {

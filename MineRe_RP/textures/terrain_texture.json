@@ -22,8 +22,17 @@
     "minere:enderon_block": {
       "textures": "textures/blocks/minere/enderon_block"
     },
+    "minere:activated_enderon_block": {
+      "textures": "textures/blocks/minere/activated_enderon_block"
+    },
+    "minere:ender_sorter": {
+      "textures": "textures/blocks/minere/ender_sorter"
+    },
     "minere:indigon_block": {
       "textures": "textures/blocks/minere/indigon_block"
+    },
+    "minere:raw_indigon_block": {
+      "textures": "textures/blocks/minere/raw_indigon_block"
     },
     "minere:ender_plasma_ore": {
       "textures": "textures/blocks/minere/ender_plasma_ore"
@@ -89,34 +98,37 @@
       "textures": "textures/blocks/minere/end_crystalline.png"
     },
     "minere:blackstone_iron_ore": {
-      "textures": "textures/blocks/minere/blackstone_iron_ore.png"
+      "textures": "textures/blocks/minere/blackstone_iron_ore"
     },
     "minere:blackstone_iron_ore_top": {
-      "textures": "textures/blocks/minere/blackstone_iron_ore_top.png"
+      "textures": "textures/blocks/minere/blackstone_iron_ore_top"
     },
     "minere:basalt_iron_ore_side": {
-      "textures": "textures/blocks/minere/basalt_iron_ore_side.png"
+      "textures": "textures/blocks/minere/basalt_iron_ore_side"
     },
     "minere:basalt_iron_ore_top": {
-      "textures": "textures/blocks/minere/basalt_iron_ore_top.png"
+      "textures": "textures/blocks/minere/basalt_iron_ore_top"
     },
     "minere:basalt_nether_coal_ore_side": {
-      "textures": "textures/blocks/minere/basalt_nether_coal_ore_side.png"
+      "textures": "textures/blocks/minere/basalt_nether_coal_ore_side"
     },
     "minere:basalt_nether_coal_ore_top": {
-      "textures": "textures/blocks/minere/basalt_nether_coal_ore_top.png"
+      "textures": "textures/blocks/minere/basalt_nether_coal_ore_top"
     },
     "minere:basalt_indigon_ore_side": {
-      "textures": "textures/blocks/minere/basalt_indigon_ore_side.png"
+      "textures": "textures/blocks/minere/basalt_indigon_ore_side"
     },
     "minere:basalt_indigon_ore_top": {
-      "textures": "textures/blocks/minere/basalt_indigon_ore_top.png"
+      "textures": "textures/blocks/minere/basalt_indigon_ore_top"
     },
     "minere:ghost_pot": {
       "textures": "textures/blocks/minere/ghost_pot.png"
     },
     "minere:green_firefly_lamp": {
       "textures": "textures/blocks/minere/firefly_lamp/green"
+    },
+    "minere:red_firefly_lamp": {
+      "textures": "textures/blocks/minere/firefly_lamp/red"
     },
     "minere:yellow_firefly_lamp": {
       "textures": "textures/blocks/minere/firefly_lamp/yellow"

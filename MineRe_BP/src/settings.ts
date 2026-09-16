@@ -1,9 +1,4 @@
-import {
-  system,
-  world,
-  PlayerPermissionLevel,
-  CommandPermissionLevel,
-} from "@minecraft/server";
+import { system, world } from "@minecraft/server";
 
 export interface WorldSettings {
   reducedHealthRegen: boolean;
@@ -16,6 +11,7 @@ export interface WorldSettings {
   ogreBreaksBlocks: boolean;
   reduceDaylightDrowned: boolean;
   goldXPBonus: boolean;
+  teleporterMaxDistance: number;
 }
 
 export const REDUCED_HEALTH_REGEN = "minere:reducedHealthRegen";
@@ -28,7 +24,11 @@ export const GREMLIN_BREAKS_TORCHES = "minere:gremlinBreaksTorches";
 export const OGRE_BREAKS_BLOCKS = "minere:ogreBreaksBlocks";
 export const REDUCE_DAYLIGHT_DROWNED = "minere:reduceDaylightDrowned";
 export const GOLD_XP_BONUS = "minere:goldXPBonus";
-export const HAS_GIVEN_BOOK = "minere:hasGivenBook";
+export const TELEPORTER_MAX_DISTANCE = "minere:teleporterMaxDistance";
+export const MIN_TELEPORTER_MAX_DISTANCE = 99;
+export const MAX_TELEPORTER_MAX_DISTANCE = 9999;
+export const DEFAULT_TELEPORTER_MAX_DISTANCE = 2048;
+const HAS_RECEIVED_GUIDE = "minere:hasReceivedGuide";
 
 // Function to get the current settings from dynamic properties.
 export function getSettings(): WorldSettings {
@@ -49,7 +49,19 @@ export function getSettings(): WorldSettings {
       REDUCE_DAYLIGHT_DROWNED,
     ) as boolean,
     goldXPBonus: world.getDynamicProperty(GOLD_XP_BONUS) as boolean,
+    teleporterMaxDistance: getTeleporterMaxDistance(),
   };
+}
+
+export function getTeleporterMaxDistance(): number {
+  const value = world.getDynamicProperty(TELEPORTER_MAX_DISTANCE);
+  if (typeof value !== "number" || !Number.isInteger(value)) {
+    return DEFAULT_TELEPORTER_MAX_DISTANCE;
+  }
+  return Math.max(
+    MIN_TELEPORTER_MAX_DISTANCE,
+    Math.min(MAX_TELEPORTER_MAX_DISTANCE, value),
+  );
 }
 
 // Function to save the settings to dynamic properties.
@@ -70,6 +82,16 @@ export function saveSettings(settings: WorldSettings) {
     settings.reduceDaylightDrowned,
   );
   world.setDynamicProperty(GOLD_XP_BONUS, settings.goldXPBonus);
+  world.setDynamicProperty(
+    TELEPORTER_MAX_DISTANCE,
+    Math.max(
+      MIN_TELEPORTER_MAX_DISTANCE,
+      Math.min(
+        MAX_TELEPORTER_MAX_DISTANCE,
+        Math.round(settings.teleporterMaxDistance),
+      ),
+    ),
+  );
 }
 
 /**
@@ -77,11 +99,6 @@ export function saveSettings(settings: WorldSettings) {
  */
 export function initializeWorldSettings(): void {
   system.runTimeout(() => {
-    // Check and set default for the book flag
-    if (world.getDynamicProperty(HAS_GIVEN_BOOK) === undefined) {
-      world.setDynamicProperty(HAS_GIVEN_BOOK, false);
-    }
-
     // Check and set default for Reduced Health Regeneration
     if (world.getDynamicProperty(REDUCED_HEALTH_REGEN) === undefined) {
       world.setDynamicProperty(REDUCED_HEALTH_REGEN, true);
@@ -131,42 +148,33 @@ export function initializeWorldSettings(): void {
     if (world.getDynamicProperty(GOLD_XP_BONUS) === undefined) {
       world.setDynamicProperty(GOLD_XP_BONUS, true);
     }
+
+    if (world.getDynamicProperty(TELEPORTER_MAX_DISTANCE) === undefined) {
+      world.setDynamicProperty(
+        TELEPORTER_MAX_DISTANCE,
+        DEFAULT_TELEPORTER_MAX_DISTANCE,
+      );
+    }
   });
 }
 
-// Gives out the settings book to the first operator/admin player in the world
-export function giveOutSettingsBook() {
-  // try giving the book when players join
-  world.afterEvents.playerJoin.subscribe(function (data) {
-    system.runTimeout(() => {
-      let gaveOutBook = !!world?.getDynamicProperty(HAS_GIVEN_BOOK)?.valueOf();
-      if (gaveOutBook) {
-        return;
-      }
-      // check every tick for the loaded admin to join
-      const runner = system.runInterval(() => {
-        const players = world.getPlayers();
-        for (let i = 0; i < players.length; i++) {
-          if (players[i].id === data.playerId) {
-            if (
-              world.getDay() == 0 ||
-              players[i].commandPermissionLevel ===
-                CommandPermissionLevel.Admin ||
-              players[i].playerPermissionLevel ===
-                PlayerPermissionLevel.Operator
-            ) {
-              players[i].runCommand("give @s minere:settings_book");
-              world.setDynamicProperty(HAS_GIVEN_BOOK, true);
-              gaveOutBook = true;
-              system.clearRun(runner);
-            }
-          }
-        }
-      });
-      // stop checking after 10 seconds
-      system.runTimeout(() => {
-        system.clearRun(runner);
-      }, 200);
-    }, 20);
+/** Gives each player one Guide on their initial join, once per player. */
+export function giveGuideOnInitialSpawn(): void {
+  world.afterEvents.playerSpawn.subscribe((data) => {
+    if (!data.initialSpawn) {
+      return;
+    }
+
+    const player = data.player;
+    if (player.getDynamicProperty(HAS_RECEIVED_GUIDE)) {
+      return;
+    }
+
+    try {
+      player.runCommand("give @s minere:guide");
+      player.setDynamicProperty(HAS_RECEIVED_GUIDE, true);
+    } catch (error) {
+      console.error("Failed to give Guide to player: " + error);
+    }
   });
 }
