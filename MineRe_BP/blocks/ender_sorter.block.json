@@ -7,17 +7,14 @@
         "category": "construction"
       },
       "states": {
-        "minere:powered": [
-          false,
-          true
-        ]
+        "minere:powered": [false, true]
       }
     },
     "components": {
-      "minecraft:custom_components": [
-        "minere:ender_sorter"
-      ],
-      "minecraft:geometry": "geometry.minere.ender_sorter",
+      "minecraft:custom_components": ["minere:ender_sorter"],
+      "minecraft:geometry": {
+        "identifier": "geometry.minere.ender_sorter"
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "minere:ender_sorter_off",
@@ -44,10 +41,7 @@
         "allows_wire_to_step_down": true
       },
       "minecraft:tick": {
-        "interval_range": [
-          3,
-          3
-        ],
+        "interval_range": [16, 16],
         "looping": true
       }
     },
@@ -57,7 +51,10 @@
         "components": {
           "minecraft:material_instances": {
             "*": {
-              "texture": "minere:ender_sorter"
+              "texture": "minere:ender_sorter",
+              "ambient_occlusion": true,
+              "face_dimming": false,
+              "render_method": "alpha_test"
             }
           },
           "minecraft:light_emission": 3

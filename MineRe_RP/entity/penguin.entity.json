@@ -1,0 +1,14 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": { "description": {
+    "identifier": "minere:penguin",
+    "materials": { "default": "entity_alphatest" },
+    "textures": { "blue": "textures/entity/minere/penguin/blue", "black": "textures/entity/minere/penguin/black", "macaroni": "textures/entity/minere/penguin/macaroni" },
+    "geometry": { "default": "geometry.penguin" },
+    "render_controllers": ["controller.render.minere.penguin"],
+    "spawn_egg": { "base_color": "#3d3200", "overlay_color": "#ffffff" },
+    "scripts": { "animate": ["controller"] },
+    "animations": { "waddle": "animation.minere.penguin.waddle", "slide": "animation.minere.penguin.slide", "look_at": "animation.minere.penguin.look_at", "baby_transform": "animation.minere.penguin.baby_transform", "controller": "controller.animation.minere.penguin" },
+    "scripts": { "animate": ["controller", { "baby_transform": "query.is_baby" }] }
+  } }
+}

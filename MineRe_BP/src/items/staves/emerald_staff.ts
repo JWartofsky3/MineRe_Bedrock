@@ -23,6 +23,7 @@ import { spawnParticleCloud } from "particles/particleCloud";
 import { showHint } from "./staffHints";
 import { getEnchantmentLevel } from "items/components/item_utils";
 import { throwEntity } from "entities/functions/throw";
+import { replaceBlockWithParticle } from "blocks/blockConversion";
 
 const MONSTER_DAMAGE = 8;
 const UNDEAD_DAMAGE = 12;
@@ -239,11 +240,15 @@ function growBlocks(dimension: Dimension, pos: Vector3) {
   blocks.push(below?.west());
   blocks.push(below?.north());
   blocks.push(below?.south());
+
+  convertBlock(dimension, targetBlock);
+  convertBlock(dimension, below);
   for (let i = 0; i < blocks.length; i++) {
     const block = blocks[i];
     if (!block?.isValid || block?.isAir || block?.isLiquid) {
       continue;
     }
+    convertBlock(dimension, block);
     const growables = GrowableBlocks[block.typeId];
     if (
       growables &&
@@ -258,6 +263,74 @@ function growBlocks(dimension: Dimension, pos: Vector3) {
       );
     }
   }
+}
+
+function convertBlock(dimension: Dimension, block?: Block) {
+  if (!block?.isValid || block.isAir || block.isLiquid) {
+    return;
+  }
+
+  let replacement: string | undefined;
+  if (
+    block.typeId === "minecraft:fire" ||
+    block.typeId === "minecraft:soul_fire"
+  ) {
+    replacement = "minecraft:air";
+  } else if (dimension.id === "minecraft:overworld") {
+    switch (block.typeId) {
+      case "minecraft:netherrack":
+        replacement = "minecraft:grass_block";
+        break;
+      case "minecraft:soul_sand":
+      case "minecraft:soul_soil":
+        replacement = "minecraft:sand";
+        break;
+      case "minecraft:magma":
+        replacement = "minecraft:mossy_cobblestone";
+        break;
+    }
+  } else if (dimension.id === "minecraft:nether") {
+    if (block.typeId === "minecraft:netherrack") {
+      replacement = adjacentNylium(block);
+    }
+  }
+
+  if (
+    !replacement &&
+    block.typeId === "minecraft:dirt" &&
+    adjacentBlocks(block).some(
+      (adjacent) =>
+        adjacent?.isValid && adjacent.typeId === "minecraft:grass_block",
+    )
+  ) {
+    replacement = "minecraft:grass_block";
+  }
+
+  if (!replacement) {
+    return;
+  }
+  replaceBlockWithParticle(block, replacement, "minecraft:crop_growth_emitter");
+}
+
+function adjacentNylium(block: Block): string | undefined {
+  const adjacent = adjacentBlocks(block);
+  return (
+    adjacent.find((other) => other?.typeId === "minecraft:crimson_nylium")
+      ?.typeId ??
+    adjacent.find((other) => other?.typeId === "minecraft:warped_nylium")
+      ?.typeId
+  );
+}
+
+function adjacentBlocks(block: Block): (Block | undefined)[] {
+  return [
+    block.above(),
+    block.below(),
+    block.north(),
+    block.south(),
+    block.east(),
+    block.west(),
+  ];
 }
 
 function pickWeighted(items: WeightedGrowable[]): string | undefined {

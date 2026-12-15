@@ -6,7 +6,7 @@ import { ghostPot } from "block/ghost_pot";
 import { despawnBlock } from "block/despawnBlock";
 import { icicleBreak } from "block/icicleBreak";
 import { stairs } from "block/stairs";
-import { activatedEnderonBlock } from "block/activatedEnderonBlock";
+import { enderonBlock } from "block/enderonBlock";
 import { enderSorter } from "block/enderSorter";
 
 export function registerBlocks(data: StartupEvent) {
@@ -27,8 +27,8 @@ export function registerBlocks(data: StartupEvent) {
     teleporter,
   );
   data.blockComponentRegistry.registerCustomComponent(
-    "minere:activated_enderon_block",
-    activatedEnderonBlock,
+    "minere:enderon_block",
+    enderonBlock,
   );
   data.blockComponentRegistry.registerCustomComponent(
     "minere:ender_sorter",

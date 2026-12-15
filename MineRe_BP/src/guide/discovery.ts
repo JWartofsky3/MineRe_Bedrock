@@ -36,6 +36,7 @@ const ANIMALS = [
   "minere:monkey",
   "minere:moose",
   "minere:owl",
+  "minere:penguin",
   "minere:queen_bee",
   "minere:rat",
   "minere:squirrel",
@@ -86,7 +87,7 @@ export const GUIDE_CREATURES: readonly GuideCreature[] = [
 ];
 
 export const GUIDE_DISCOVERY_TOTALS: Record<DiscoveryCategory, number> = {
-  animals: 15,
+  animals: 16,
   golems: 2,
   monsters: 25,
   bosses: 2,

@@ -5,16 +5,15 @@ import {
   BlockPermutation,
 } from "@minecraft/server";
 
-const ACTIVATED_ENDERON_BLOCK = "minere:activated_enderon_block";
 const ENDERON_BLOCK = "minere:enderon_block";
-const TELEPORTER = "minere:teleporter";
 const ENDER_SORTER = "minere:ender_sorter";
+const TELEPORTER = "minere:teleporter";
 const MAX_TELEPORTER_SEARCH_DEPTH = 16;
 
-export const activatedEnderonBlock: BlockCustomComponent = {
+export const enderonBlock: BlockCustomComponent = {
   onTick(arg: BlockComponentTickEvent) {
     if (!hasActiveTeleporter(arg.block)) {
-      arg.block.setPermutation(BlockPermutation.resolve(ENDERON_BLOCK));
+      setActivated(arg.block, false);
     }
   },
 };
@@ -37,7 +36,7 @@ function hasActiveTeleporter(startBlock: Block): boolean {
       if (isActiveTeleporter(neighbor) || isActiveEnderSorter(neighbor)) {
         return true;
       }
-      if (neighbor.typeId !== ACTIVATED_ENDERON_BLOCK) {
+      if (!isActivatedEnderon(neighbor)) {
         continue;
       }
       const key = getBlockKey(neighbor);
@@ -60,7 +59,26 @@ function isActiveTeleporter(block: Block): boolean {
 }
 
 function isActiveEnderSorter(block: Block): boolean {
-  return block.typeId === ENDER_SORTER && !block.getRedstonePower();
+  return (
+    block.typeId === ENDER_SORTER &&
+    block.permutation.getAllStates()["minere:powered"] === true
+  );
+}
+
+function isActivatedEnderon(block: Block): boolean {
+  return (
+    block.typeId === ENDERON_BLOCK &&
+    block.permutation.getAllStates()["minere:activated"] === true
+  );
+}
+
+function setActivated(block: Block, activated: boolean): void {
+  block.setPermutation(
+    BlockPermutation.resolve(ENDERON_BLOCK, {
+      ...block.permutation.getAllStates(),
+      "minere:activated": activated,
+    }),
+  );
 }
 
 function getAdjacentBlocks(block: Block): Block[] {

@@ -1,0 +1,10 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": { "controller.animation.minere.penguin": {
+    "initial_state": "waddling",
+    "states": {
+      "waddling": { "animations": [{ "waddle": "query.modified_move_speed" }, "look_at"], "transitions": [{ "sliding": "query.ground_speed > 6.5 || query.is_in_water" }], "blend_transition": 0.5 },
+      "sliding": { "animations": [{ "slide": "query.modified_move_speed" }], "transitions": [{ "waddling": "query.ground_speed <= 5.5 && !query.is_in_water" }], "blend_transition": 0.5 }
+    }
+  } }
+}

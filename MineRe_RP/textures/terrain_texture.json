@@ -26,7 +26,10 @@
       "textures": "textures/blocks/minere/activated_enderon_block"
     },
     "minere:ender_sorter": {
-      "textures": "textures/blocks/minere/ender_sorter"
+      "textures": "textures/blocks/minere/ender_sorter/ender_sorter"
+    },
+    "minere:ender_sorter_off": {
+      "textures": "textures/blocks/minere/ender_sorter/ender_sorter_off"
     },
     "minere:indigon_block": {
       "textures": "textures/blocks/minere/indigon_block"

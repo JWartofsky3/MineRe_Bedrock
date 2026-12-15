@@ -4,6 +4,8 @@ MineRe_RP/node_modules
 MineRe_BP/scripts/
 *.mcaddon
 bedrock_samples/
+bedrock-samples-main/
+bedrock_server/
 other_samples/
 *.zip
 other_samples/

@@ -962,6 +962,31 @@
         }
       ]
     },
+    "mob.indigon_golem.ambient": {
+      "category": "hostile",
+      "__use_legacy_max_distance": "true",
+      "sounds": [
+        "sounds/mob/indigon_golem/wave",
+        "sounds/mob/indigon_golem/wave",
+        "sounds/mob/indigon_golem/triplewave"
+      ]
+    },
+    "mob.corrupted_indigon_golem.ambient": {
+      "category": "hostile",
+      "__use_legacy_max_distance": "true",
+      "sounds": [
+        {
+          "name": "sounds/mob/indigon_golem/wave",
+          "pitch": 0.9,
+          "volume": 1.15
+        },
+        {
+          "name": "sounds/mob/indigon_golem/triplewave",
+          "pitch": 0.9,
+          "volume": 1.15
+        }
+      ]
+    },
     "mob.walker.kick": {
       "category": "hostile",
       "__use_legacy_max_distance": "true",
@@ -1118,6 +1143,21 @@
     "mob.owl.hurt": {
       "category": "ambient",
       "sounds": ["sounds/mob/owl/hurt0", "sounds/mob/owl/hurt1"]
+    },
+    "mob.penguin.ambient": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/mob/penguin/penguin0",
+        "sounds/mob/penguin/penguin1",
+        "sounds/mob/penguin/penguin2"
+      ]
+    },
+    "mob.penguin.honk": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/mob/penguin/honk0",
+        "sounds/mob/penguin/honk1"
+      ]
     },
     "mob.dire_wolf.howl": {
       "__use_legacy_max_distance": "true",

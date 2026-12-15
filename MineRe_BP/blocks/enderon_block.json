@@ -3,12 +3,22 @@
   "minecraft:block": {
     "description": {
       "identifier": "minere:enderon_block",
+      "states": {
+        "minere:activated": [false, true]
+      },
       "menu_category": {
         "category": "construction",
         "is_hidden_in_commands": false
       }
     },
     "components": {
+      "minecraft:custom_components": ["minere:enderon_block"],
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "minere:enderon_block"
+        }
+      },
       "tag:minecraft:wood_tier_destructible": {},
       "tag:minecraft:is_pickaxe_item_destructible": {},
       "tag:stone": {},
@@ -19,6 +29,23 @@
         "explosion_resistance": 60
       },
       "minecraft:map_color": "#0C7560"
-    }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minere:activated') == true",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "minere:activated_enderon_block"
+            }
+          },
+          "minecraft:light_emission": 4,
+          "minecraft:tick": {
+            "interval_range": [20, 20],
+            "looping": true
+          }
+        }
+      }
+    ]
   }
 }

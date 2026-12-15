@@ -1,4 +1,4 @@
-﻿## Entities
+﻿﻿## Entities
 entity.minere:amethyst_projectile.name=Proyectil de amatista
 entity.minere:biter.name=Mordedor
 entity.minere:black_bear.name=Oso negro
@@ -383,3 +383,14 @@ guide.minere.achievement.completed.experience= (+%1 XP)
 entity.minere:friendly_walker.name=Friendly Walker
 entity.minere:friendly_walker<>.name=Friendly Walker
 item.spawn_egg.entity.minere:friendly_walker.name=Spawn Friendly Walker
+entity.minere:penguin.name=Penguin
+guide.minere.entity.penguin.description=A social aquatic bird that can be tamed with Cod and is at home on land and in water.
+guide.minere.entity.penguin.variants.0=Blue
+guide.minere.entity.penguin.variants.1=Black
+guide.minere.entity.penguin.variants.2=Macaroni
+guide.minere.entity.penguin.spawning.0=Ice Spikes
+guide.minere.entity.penguin.spawning.1=Frozen Ocean
+guide.minere.entity.penguin.spawning.2=Stony Shore
+guide.minere.entity.penguin.tame.0=Cod
+guide.minere.entity.penguin.breed.0=Cod Bucket
+guide.minere.entity.penguin.drops.0=Cod: 0-2

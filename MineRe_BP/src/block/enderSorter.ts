@@ -8,111 +8,71 @@ import {
   EntityComponentTypes,
   EntityInventoryComponent,
   Player,
+  system,
   Vector3,
 } from "@minecraft/server";
 import { particleWave } from "particles/particleWave";
+import { spawnParticleCloud } from "particles/particleCloud";
 import { showHint } from "items/staves/staffHints";
 
-const ACTIVATED_ENDERON_BLOCK = "minere:activated_enderon_block";
 const ENDERON_BLOCK = "minere:enderon_block";
-const MAX_STACKS_PER_TICK = 1;
-const MAX_ITEMS_PER_TICK = 16;
+const MAX_STACKS_PER_PULSE = 3;
 const BASE_SEARCH_RADIUS = 5;
 const ENDERON_RADIUS_BONUS = 2;
-const SORTER_PARTICLE = "minere:indigon_magic_short";
+const PULSE_TICKS = 16;
+const SORTER_PARTICLE = "minere:phased_ender_pearl_particle";
 const BEAM_SOUND = "mob.endermen.portal";
-const BEAM_SOUND_VOLUME = 0.2;
-const BEAM_SOUND_PITCH = 1.2;
+const BEAM_SOUND_VOLUME = 0.16;
+const BEAM_SOUND_PITCH = 1.25;
+const PULSE_SOUND = "machine.teleporter.teleport";
+const PULSE_SOUND_VOLUME = 0.8;
+const PULSE_PARTICLE = "minecraft:end_chest";
+const PULSE_PARTICLE_DISTANCE = 1.25;
+const PULSE_PARTICLE_COUNT = 50;
 const ENDER_SORTER_HINT_COOLDOWN_TICKS = 20 * 60 * 2;
 const ENDER_SORTER_PLACEMENT_HINT = "hint.minere:ender_sorter.placement";
 
+type Destination = { block: Block; container: Container };
+type SorterPulse = {
+  sorter: Block;
+  source: Container | undefined;
+  active: boolean;
+  runnerId: number;
+};
+
+const activePulses = new Map<string, SorterPulse>();
+
 export const enderSorter: BlockCustomComponent = {
   onTick(arg: BlockComponentTickEvent) {
-    if (arg.block.getRedstonePower() > 0) {
+    const powered = isPowered(arg.block);
+    setPoweredState(arg.block, powered);
+
+    const key = getBlockKey(arg.block);
+    const previousPulse = activePulses.get(key);
+    if (!powered) {
+      setEnderonActivated(getAdjacentEnderonBlocks(arg.block), false);
+      if (previousPulse) {
+        finishPulse(previousPulse, arg.dimension);
+        activePulses.delete(key);
+      }
       return;
+    }
+
+    if (previousPulse) {
+      finishPulse(previousPulse, arg.dimension);
     }
 
     const adjacentEnderon = getAdjacentEnderonBlocks(arg.block);
-    activateEnderonBlocks(adjacentEnderon);
+    setEnderonActivated(adjacentEnderon, true);
+    const pulse: SorterPulse = {
+      sorter: arg.block,
+      source: undefined,
+      active: true,
+      runnerId: 0,
+    };
+    activePulses.set(key, pulse);
 
-    const source = getInventoryAbove(arg.block);
-    if (!source) {
-      return;
-    }
-
-    const radius =
-      BASE_SEARCH_RADIUS +
-      (adjacentEnderon.length > 0 ? ENDERON_RADIUS_BONUS : 0);
-    const destinations = getNearbyBlockInventories(arg.block, radius);
-    const fallback = getInventoryBelow(arg.block);
-
-    let processedStacks = 0;
-    let movedItems = 0;
-    for (
-      let slot = 0;
-      slot < source.size &&
-      processedStacks < MAX_STACKS_PER_TICK &&
-      movedItems < MAX_ITEMS_PER_TICK;
-      slot++
-    ) {
-      const stack = source.getItem(slot);
-      if (!stack) {
-        continue;
-      }
-      processedStacks++;
-
-      const target = findMatchingInventory(destinations, stack.typeId);
-      if (target) {
-        const moved = moveItems(
-          source,
-          slot,
-          target.container,
-          MAX_ITEMS_PER_TICK - movedItems,
-        );
-        movedItems += moved;
-        if (moved > 0) {
-          const sorterLocation = blockCenter(arg.block.location);
-          const targetLocation = blockCenter(target.block.location);
-          particleWave({
-            dimension: arg.dimension,
-            particle: SORTER_PARTICLE,
-            startLocation: sorterLocation,
-            endLocation: targetLocation,
-            ticksPerStep: 0,
-          });
-          arg.dimension.playSound(BEAM_SOUND, sorterLocation, {
-            volume: BEAM_SOUND_VOLUME,
-            pitch: BEAM_SOUND_PITCH,
-          });
-          arg.dimension.playSound(BEAM_SOUND, targetLocation, {
-            volume: BEAM_SOUND_VOLUME,
-            pitch: BEAM_SOUND_PITCH,
-          });
-        }
-        if (
-          source.getItem(slot) &&
-          fallback &&
-          movedItems < MAX_ITEMS_PER_TICK
-        ) {
-          movedItems += moveItems(
-            source,
-            slot,
-            fallback,
-            MAX_ITEMS_PER_TICK - movedItems,
-          );
-        }
-        continue;
-      }
-
-      if (fallback && movedItems < MAX_ITEMS_PER_TICK) {
-        movedItems += moveItems(
-          source,
-          slot,
-          fallback,
-          MAX_ITEMS_PER_TICK - movedItems,
-        );
-      }
-    }
+    startPulse(pulse, arg.dimension, key);
   },
 };
 
@@ -122,6 +82,150 @@ export function sendEnderSorterPlacementHint(player: Player): void {
     ENDER_SORTER_PLACEMENT_HINT,
     ENDER_SORTER_HINT_COOLDOWN_TICKS,
   );
+}
+
+function scanPulseSource(pulse: SorterPulse): void {
+  if (!pulse.active || !isPowered(pulse.sorter)) {
+    return;
+  }
+  if (!pulse.source) {
+    pulse.source = getInventoryAbove(pulse.sorter);
+  }
+}
+
+function startPulse(
+  pulse: SorterPulse,
+  dimension: BlockComponentTickEvent["dimension"],
+  key: string,
+): void {
+  const sorterLocation = blockCenter(pulse.sorter.location);
+  dimension.playSound(PULSE_SOUND, sorterLocation, {
+    volume: PULSE_SOUND_VOLUME,
+    pitch: BEAM_SOUND_PITCH,
+  });
+  spawnParticleCloud(
+    PULSE_PARTICLE,
+    pulse.sorter.location,
+    PULSE_PARTICLE_DISTANCE,
+    PULSE_PARTICLE_COUNT,
+    dimension,
+  );
+  scanPulseSource(pulse);
+  pulse.runnerId = system.runInterval(() => {
+    scanPulseSource(pulse);
+  }, 1);
+  system.runTimeout(() => {
+    finishPulse(pulse, dimension);
+    if (activePulses.get(key) === pulse) {
+      activePulses.delete(key);
+    }
+  }, PULSE_TICKS);
+}
+
+function finishPulse(
+  pulse: SorterPulse,
+  dimension: BlockComponentTickEvent["dimension"],
+): void {
+  if (!pulse.active) {
+    return;
+  }
+  pulse.active = false;
+  system.clearRun(pulse.runnerId);
+  if (!pulse.source?.isValid || !isPowered(pulse.sorter)) {
+    return;
+  }
+
+  const adjacentEnderon = getAdjacentEnderonBlocks(pulse.sorter);
+  const radius =
+    BASE_SEARCH_RADIUS +
+    (adjacentEnderon.length > 0 ? ENDERON_RADIUS_BONUS : 0);
+  const destinations = getNearbyBlockInventories(pulse.sorter, radius);
+  const fallback = getInventoryBelow(pulse.sorter);
+
+  let processedStacks = 0;
+  for (
+    let slot = 0;
+    slot < pulse.source.size && processedStacks < MAX_STACKS_PER_PULSE;
+    slot++
+  ) {
+    const stack = pulse.source.getItem(slot);
+    if (!stack) {
+      continue;
+    }
+    processedStacks++;
+
+    const target = findMatchingInventory(destinations, stack.typeId);
+    if (target) {
+      const moved = moveItems(pulse.source, slot, target.container);
+      if (moved > 0) {
+        emitBeam(dimension, pulse.sorter, target.block);
+      }
+    }
+    if (pulse.source.getItem(slot) && fallback?.isValid) {
+      moveItems(pulse.source, slot, fallback);
+    }
+  }
+}
+
+function emitBeam(
+  dimension: BlockComponentTickEvent["dimension"],
+  sorter: Block,
+  target: Block,
+): void {
+  const sorterLocation = blockCenter(sorter.location);
+  const targetLocation = blockCenter(target.location);
+  particleWave({
+    dimension,
+    particle: SORTER_PARTICLE,
+    startLocation: sorterLocation,
+    endLocation: targetLocation,
+    ticksPerStep: 0,
+  });
+  dimension.playSound(BEAM_SOUND, sorterLocation, {
+    volume: BEAM_SOUND_VOLUME,
+    pitch: BEAM_SOUND_PITCH,
+  });
+  dimension.playSound(BEAM_SOUND, targetLocation, {
+    volume: BEAM_SOUND_VOLUME,
+    pitch: BEAM_SOUND_PITCH,
+  });
+}
+
+function setPoweredState(block: Block, powered: boolean): void {
+  if (block.permutation.getAllStates()["minere:powered"] === powered) {
+    return;
+  }
+  block.setPermutation(
+    BlockPermutation.resolve(block.typeId, {
+      ...block.permutation.getAllStates(),
+      "minere:powered": powered,
+    }),
+  );
+}
+
+function isPowered(block: Block): boolean {
+  if (!block.isValid) {
+    return false;
+  }
+  if (block.getRedstonePower() > 0) {
+    return true;
+  }
+  for (const neighbor of getAdjacentBlocks(block)) {
+    if (!neighbor.isValid) {
+      continue;
+    }
+    if (neighbor.typeId === "minecraft:redstone_block") {
+      return true;
+    }
+    if (
+      neighbor.location.y <= block.location.y &&
+      neighbor.typeId === "minecraft:redstone_torch" &&
+      neighbor.getRedstonePower() > 0
+    ) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function getInventoryAbove(block: Block): Container | undefined {
@@ -141,8 +245,8 @@ function getInventoryBelow(block: Block): Container | undefined {
 function getNearbyBlockInventories(
   sorter: Block,
   radius: number,
-): Array<{ block: Block; container: Container }> {
-  const found: Array<{ block: Block; container: Container }> = [];
+): Destination[] {
+  const found: Destination[] = [];
   const sorterLocation = sorter.location;
   const radiusSquared = radius * radius;
 
@@ -152,13 +256,11 @@ function getNearbyBlockInventories(
         if (x * x + y * y + z * z > radiusSquared) {
           continue;
         }
-        if (x === 0 && y === 0 && z === 0) {
-          continue;
-        }
-        if (x === 0 && y === -1 && z === 0) {
-          continue;
-        }
-        if (x === 0 && y === 1 && z === 0) {
+        if (
+          (x === 0 && y === 0 && z === 0) ||
+          (x === 0 && y === -1 && z === 0) ||
+          (x === 0 && y === 1 && z === 0)
+        ) {
           continue;
         }
 
@@ -205,10 +307,13 @@ function getEntityInventoryAt(
 }
 
 function findMatchingInventory(
-  destinations: Array<{ block: Block; container: Container }>,
+  destinations: Destination[],
   typeId: string,
-): { block: Block; container: Container } | undefined {
+): Destination | undefined {
   for (const destination of destinations) {
+    if (!destination.container.isValid) {
+      continue;
+    }
     for (let slot = 0; slot < destination.container.size; slot++) {
       if (destination.container.getItem(slot)?.typeId === typeId) {
         return destination;
@@ -218,42 +323,45 @@ function findMatchingInventory(
   return undefined;
 }
 
-function moveItems(
-  source: Container,
-  slot: number,
-  target: Container,
-  maxItems: number,
-): number {
+function moveItems(source: Container, slot: number, target: Container): number {
   const sourceStack = source.getItem(slot);
-  if (!sourceStack || maxItems <= 0) {
+  if (!sourceStack || !target.isValid) {
     return 0;
   }
-  const transfer = sourceStack.clone();
-  transfer.amount = Math.min(sourceStack.amount, maxItems);
-  const remaining = target.addItem(transfer);
-  const moved = transfer.amount - (remaining?.amount ?? 0);
+  const transferAmount = sourceStack.amount;
+  const remaining = source.transferItem(slot, target);
+  const moved = transferAmount - (remaining?.amount ?? 0);
   if (moved === 0) {
     return 0;
   }
-  sourceStack.amount -= moved;
-  source.setItem(slot, sourceStack.amount > 0 ? sourceStack : undefined);
   return moved;
 }
 
 function getAdjacentEnderonBlocks(sorter: Block): Block[] {
-  return [
-    sorter.above(1),
-    sorter.below(1),
-    sorter.east(1),
-    sorter.west(1),
-    sorter.north(1),
-    sorter.south(1),
-  ].filter((block) => block.isValid && block.typeId === ENDERON_BLOCK);
+  return getAdjacentBlocks(sorter).filter(
+    (block) => block.isValid && block.typeId === ENDERON_BLOCK,
+  );
 }
 
-function activateEnderonBlocks(blocks: Block[]): void {
+function getAdjacentBlocks(block: Block): Block[] {
+  return [
+    block.above(1),
+    block.below(1),
+    block.east(1),
+    block.west(1),
+    block.north(1),
+    block.south(1),
+  ];
+}
+
+function setEnderonActivated(blocks: Block[], activated: boolean): void {
   for (const block of blocks) {
-    block.setPermutation(BlockPermutation.resolve(ACTIVATED_ENDERON_BLOCK));
+    block.setPermutation(
+      BlockPermutation.resolve(ENDERON_BLOCK, {
+        ...block.permutation.getAllStates(),
+        "minere:activated": activated,
+      }),
+    );
   }
 }
 
@@ -263,4 +371,9 @@ function blockCenter(location: Vector3): Vector3 {
     y: location.y + 0.5,
     z: location.z + 0.5,
   };
+}
+
+function getBlockKey(block: Block): string {
+  const { x, y, z } = block.location;
+  return `${block.dimension.id}:${x},${y},${z}`;
 }

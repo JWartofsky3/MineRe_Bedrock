@@ -29,7 +29,7 @@ const MIN_GROUND_LOOK_DISTANCE = 8;
 const MAX_GROUND_LOOK_DISTANCE = 16;
 const GROUND_LOOK_DISTANCE_SCALE = 0.5;
 const CONSUME_CHANCE = 0.5;
-const TELEPORT_PARTICLE = "minere:indigon_magic_short";
+const TELEPORT_PARTICLE = "minere:phased_ender_pearl_particle";
 const ARMOR_KEYWORDS = [
   "helmet",
   "chestplate",

@@ -67,6 +67,7 @@ const DAMAGE_3_HEALTH_THRESHOLD = 40;
 // Spell audiovisual effects.
 const INDIGON_ARMOR_POWERUP_SOUND = "item.armor.powerup";
 const INDIGON_MAGIC_SHORT_PARTICLE = "minere:indigon_magic_short";
+const PHASED_ENDER_PEARL_PARTICLE = "minere:phased_ender_pearl_particle";
 const IRON_GOLEM_REPAIR_SOUND = "mob.irongolem.repair";
 const END_TELEPORT_SOUND = "mob.endermen.portal";
 
@@ -1199,7 +1200,7 @@ function tryTeleportToOwner(golem: Entity): void {
   const particleDestination = { ...destination, y: destination.y + 2 };
   particleWave({
     dimension: golem.dimension,
-    particle: INDIGON_MAGIC_SHORT_PARTICLE,
+    particle: PHASED_ENDER_PEARL_PARTICLE,
     startLocation: particleOrigin,
     endLocation: particleDestination,
     stepDistance: 1,

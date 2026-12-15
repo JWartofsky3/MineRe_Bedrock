@@ -15,6 +15,7 @@ import {
   world,
 } from "@minecraft/server";
 import { getBlocksInRadius } from "blocks/functions/getBlocksInRadius";
+import { replaceBlockWithParticle } from "blocks/blockConversion";
 import {
   BlockConversion,
   DARK_CHARGE_BLOCK_CONVERSIONS,
@@ -385,7 +386,7 @@ function healOwnerFromDamage(
   );
   owner.setDynamicProperty(HEAL_COOLDOWN_KEY, system.currentTick);
   particleWave({
-    particle: "minere:dark_wave",
+    particle: "minere:dark_particles",
     dimension: owner.dimension,
     startLocation: getEntityCenter(target),
     endLocation: getEntityCenter(owner),
@@ -435,8 +436,12 @@ function affectBlock(
   const originalBlockType = block.typeId;
   const convertedBlockType = getConvertedBlockType(originalBlockType, hardness);
   if (convertedBlockType) {
-    block.setType(convertedBlockType);
-    spawnDarkParticles(block.location, block.dimension);
+    replaceBlockWithParticle(
+      block,
+      convertedBlockType,
+      DARK_PARTICLE_ID,
+      centeredBlockLocation(block.location),
+    );
     if (
       convertedBlockType !== "minecraft:air" &&
       (!excludedEntityId ||
@@ -478,10 +483,10 @@ function tryPlaceFireAbove(block: Block, chance: number): void {
   }
 }
 
-function spawnDarkParticles(location: Vector3, dimension: Dimension): void {
-  dimension.spawnParticle(DARK_PARTICLE_ID, {
+function centeredBlockLocation(location: Vector3): Vector3 {
+  return {
     x: location.x + 0.5,
     y: location.y + 0.5,
     z: location.z + 0.5,
-  });
+  };
 }

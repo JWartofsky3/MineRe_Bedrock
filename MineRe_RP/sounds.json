@@ -780,7 +780,7 @@
       },
       "minere:indigon_golem": {
         "events": {
-          "ambient": "mob.irongolem.say",
+          "ambient": "mob.indigon_golem.ambient",
           "death": "mob.irongolem.death",
           "hurt": "mob.irongolem.hit",
           "irongolem.crack": "mob.irongolem.crack",
@@ -815,7 +815,7 @@
       },
       "minere:corrupted_indigon_golem": {
         "events": {
-          "ambient": "mob.irongolem.say",
+          "ambient": "mob.corrupted_indigon_golem.ambient",
           "death": "mob.irongolem.death",
           "hurt": "mob.irongolem.hit",
           "irongolem.crack": "mob.irongolem.crack",
@@ -982,6 +982,22 @@
           1.2
         ],
         "volume": 2
+      },
+      "minere:penguin": {
+        "events": {
+          "ambient": "mob.penguin.ambient",
+          "death": {
+            "sound": "mob.penguin.honk",
+            "pitch": 0.6,
+            "volume": 2
+          },
+          "hurt": "mob.penguin.honk"
+        },
+        "pitch": [
+          0.8,
+          1.2
+        ],
+        "volume": 1
       },
       "minere:gremlin": {
         "events": {

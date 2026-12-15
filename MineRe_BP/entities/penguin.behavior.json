@@ -1,0 +1,888 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minere:penguin",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "minere:penguin_blue": {
+        "minecraft:variant": {
+          "value": 0
+        }
+      },
+      "minere:penguin_black": {
+        "minecraft:variant": {
+          "value": 1
+        }
+      },
+      "minere:penguin_macaroni": {
+        "minecraft:variant": {
+          "value": 2
+        }
+      },
+      "penguin_slow": {
+        "minecraft:movement": {
+          "value": 0.2
+        },
+        "minecraft:timer": {
+          "looping": true,
+          "randomInterval": true,
+          "time": [
+            4,
+            8
+          ],
+          "time_down_event": {
+            "event": "minere:penguin_become_fast"
+          }
+        }
+      },
+      "penguin_fast": {
+        "minecraft:movement": {
+          "value": 0.4
+        },
+        "minecraft:timer": {
+          "looping": true,
+          "randomInterval": true,
+          "time": [
+            4,
+            8
+          ],
+          "time_down_event": {
+            "event": "minere:penguin_become_slow"
+          }
+        }
+      },
+      "minere:penguin_prefer_water": {
+        "minecraft:behavior.move_to_water": {
+          "priority": 6,
+          "search_range": 15,
+          "search_height": 5,
+          "goal_radius": 0.5
+        }
+      },
+      "minere:penguin_prefer_land": {
+        "minecraft:behavior.move_to_land": {
+          "priority": 6,
+          "search_range": 32,
+          "search_height": 16,
+          "goal_radius": 0.5
+        }
+      },
+      "minere:penguin_baby": {
+        "minecraft:is_baby": {},
+        "minecraft:scale": {
+          "value": 0.55
+        },
+        "minecraft:ageable": {
+          "duration": 1200,
+          "feed_items": [
+            "cod"
+          ],
+          "grow_up": {
+            "event": "minecraft:ageable_grow_up",
+            "target": "self"
+          }
+        },
+        "minecraft:behavior.follow_parent": {
+          "priority": 7,
+          "speed_multiplier": 1.2
+        }
+      },
+      "minere:penguin_adult": {
+        "minecraft:experience_reward": {
+          "on_bred": "Math.Random(1,3)",
+          "on_death": "query.last_hit_by_player ? Math.Random(1,3) : 0"
+        },
+        "minecraft:bribeable": {
+          "bribe_items": [
+            "cod",
+            "salmon"
+          ]
+        },
+        "minecraft:breedable": {
+          "require_tame": false,
+          "breed_items": [
+            {
+              "item": "cod_bucket",
+              "result_item": "water_bucket:0"
+            },
+            {
+              "item": "salmon_bucket",
+              "result_item": "water_bucket:0"
+            }
+          ],
+          "breeds_with": {
+            "minere:penguin": {}
+          }
+        },
+        "minecraft:behavior.breed": {
+          "priority": 2,
+          "speed_multiplier": 1.0
+        }
+      },
+      "minere:personality_default": {
+        "minecraft:mark_variant": {
+          "value": 0
+        }
+      },
+      "minere:personality_social": {
+        "minecraft:mark_variant": {
+          "value": 1
+        }
+      },
+      "minere:personality_playful": {
+        "minecraft:mark_variant": {
+          "value": 2
+        },
+        "minecraft:behavior.random_swim": {
+          "priority": 7,
+          "speed_multiplier": 1.6,
+          "avoid_surface": false,
+          "xz_dist": 30,
+          "y_dist": 8,
+          "interval": 0
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 8,
+          "speed_multiplier": 1.4,
+          "xz_dist": 16,
+          "interval": 20
+        }
+      },
+      "minere:personality_fearful": {
+        "minecraft:mark_variant": {
+          "value": 3
+        }
+      },
+      "minere:penguin_avoid_players_monsters": {
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 3,
+          "entity_types": [
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  }
+                ]
+              },
+              "max_dist": 12,
+              "walk_speed_multiplier": 1.6,
+              "sprint_speed_multiplier": 1.6
+            }
+          ]
+        }
+      },
+      "minere:penguin_move_to_players": {
+        "minecraft:behavior.follow_mob": {
+          "priority": 6,
+          "speed_multiplier": 1.0,
+          "stop_distance": 3,
+          "search_range": 12,
+          "filters": {
+            "any_of": [
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "value": "villager"
+              }
+            ]
+          }
+        }
+      },
+      "minere:penguin_wild": {
+        "minecraft:type_family": {
+          "family": [
+            "penguin",
+            "animal",
+            "mob"
+          ]
+        },
+        "minecraft:tameable": {
+          "probability": 0.33,
+          "tame_items": [
+            "cod"
+          ],
+          "tame_event": {
+            "event": "minere:on_tame",
+            "target": "self"
+          }
+        }
+      },
+      "minere:penguin_tamed": {
+        "minecraft:type_family": {
+          "family": [
+            "penguin",
+            "animal",
+            "mob"
+          ]
+        },
+        "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1,
+          "hurt_owner": true,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "monster"
+              }
+            }
+          ]
+        },
+        "minecraft:behavior.owner_hurt_by_target": {
+          "priority": 2,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "monster"
+              }
+            }
+          ]
+        },
+        "minecraft:behavior.owner_hurt_target": {
+          "priority": 3,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "monster"
+              }
+            }
+          ]
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 4,
+          "must_see": true,
+          "reselect_targets": true,
+          "within_radius": 16,
+          "entity_types": [
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "biter"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "drowned"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "cod"
+                  }
+                ]
+              },
+              "max_dist": 16
+            }
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "penguin",
+          "animal",
+          "mob"
+        ]
+      },
+      "minecraft:nameable": {},
+      "minecraft:health": {
+        "value": 12,
+        "max": 12
+      },
+      "minecraft:collision_box": {
+        "width": 0.7,
+        "height": 1.2
+      },
+      "minecraft:breathable": {
+        "total_supply": 120,
+        "suffocate_time": 0,
+        "breathes_air": true,
+        "breathes_water": false
+      },
+      "minecraft:movement": {
+        "value": 0.2
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.2
+      },
+      "minecraft:navigation.generic": {
+        "is_amphibious": true,
+        "can_path_over_water": true,
+        "can_swim": true,
+        "can_walk": true,
+        "can_breach": true,
+        "can_sink": false
+      },
+      "minecraft:movement.amphibious": {},
+      "minecraft:jump.static": {},
+      "minecraft:physics": {},
+      "minecraft:attack": {
+        "damage": [
+          1,
+          2
+        ]
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/penguin.json"
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": false
+          }
+        ]
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:healable": {
+        "items": [
+          {
+            "item": "cod",
+            "heal_amount": 4
+          }
+        ]
+      },
+      "minecraft:behavior.panic": {
+        "priority": 1,
+        "speed_multiplier": 1.6
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "monster"
+            }
+          }
+        ]
+      },
+      "minecraft:behavior.tempt": {
+        "priority": 3,
+        "speed_multiplier": 1.0,
+        "items": [
+          "cod",
+          "cod_bucket",
+          "salmon",
+          "salmon_bucket"
+        ]
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 4,
+        "speed_multiplier": 1.2,
+        "track_target": true
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 5,
+        "must_see": true,
+        "reselect_targets": true,
+        "within_radius": 16,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "cod"
+            },
+            "max_dist": 16
+          }
+        ]
+      },
+      "minecraft:behavior.find_underwater_treasure": {
+        "priority": 2,
+        "speed_multiplier": 2.0,
+        "search_range": 30,
+        "stop_distance": 50
+      },
+      "minecraft:behavior.swim_with_entity": {
+        "priority": 4,
+        "success_rate": 0.1,
+        "chance_to_stop": 0.0333,
+        "state_check_interval": 0.5,
+        "catch_up_threshold": 12,
+        "match_direction_threshold": 2,
+        "catch_up_multiplier": 2.5,
+        "speed_multiplier": 1.5,
+        "search_range": 20,
+        "stop_distance": 5,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "player"
+            }
+          }
+        ]
+      },
+      "minecraft:behavior.random_swim": {
+        "priority": 7,
+        "speed_multiplier": 1.0,
+        "avoid_surface": false,
+        "xz_dist": 20,
+        "y_dist": 4,
+        "interval": 0
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 8,
+        "speed_multiplier": 0.8,
+        "xz_dist": 8,
+        "interval": 80
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 9,
+        "look_distance": 8,
+        "probability": 0.05
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 10
+      },
+      "minecraft:conditional_bandwidth_optimization": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "sequence": [
+          {
+            "add": {
+              "component_groups": [
+                "minere:penguin_wild",
+                "minere:penguin_adult",
+                "penguin_slow"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "test": "has_biome_tag",
+              "value": "ice_spikes"
+            },
+            "trigger": "minere:spawn_blue"
+          },
+          {
+            "filters": {
+              "test": "has_biome_tag",
+              "value": "frozen_ocean"
+            },
+            "trigger": "minere:spawn_black"
+          },
+          {
+            "filters": {
+              "test": "has_biome_tag",
+              "value": "stone_beach"
+            },
+            "trigger": "minere:spawn_macaroni"
+          },
+          {
+            "filters": {
+              "none_of": [
+                {
+                  "test": "has_biome_tag",
+                  "value": "ice_spikes"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "value": "frozen_ocean"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "value": "stone_beach"
+                }
+              ]
+            },
+            "randomize": [
+              {
+                "weight": 1,
+                "trigger": "minere:spawn_blue"
+              },
+              {
+                "weight": 1,
+                "trigger": "minere:spawn_black"
+              },
+              {
+                "weight": 1,
+                "trigger": "minere:spawn_macaroni"
+              }
+            ]
+          },
+          {
+            "randomize": [
+              {
+                "weight": 25,
+                "add": {
+                  "component_groups": [
+                    "minere:personality_default"
+                  ]
+                }
+              },
+              {
+                "weight": 25,
+                "add": {
+                  "component_groups": [
+                    "minere:personality_social"
+                  ]
+                }
+              },
+              {
+                "weight": 25,
+                "add": {
+                  "component_groups": [
+                    "minere:personality_playful"
+                  ]
+                }
+              },
+              {
+                "weight": 25,
+                "add": {
+                  "component_groups": [
+                    "minere:personality_fearful"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "trigger": "minere:penguin_update_personality_behavior"
+          },
+          {
+            "trigger": "minere:penguin_choose_habitat_preference"
+          },
+          {
+            "filters": {
+              "test": "random_chance",
+              "value": 10
+            },
+            "trigger": "minecraft:as_baby"
+          }
+        ]
+      },
+      "minecraft:entity_born": {
+        "sequence": [
+          {
+            "add": {
+              "component_groups": [
+                "minere:penguin_wild",
+                "minere:penguin_baby",
+                "penguin_slow"
+              ]
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 25,
+                "add": {
+                  "component_groups": [
+                    "minere:personality_default"
+                  ]
+                }
+              },
+              {
+                "weight": 25,
+                "add": {
+                  "component_groups": [
+                    "minere:personality_social"
+                  ]
+                }
+              },
+              {
+                "weight": 25,
+                "add": {
+                  "component_groups": [
+                    "minere:personality_playful"
+                  ]
+                }
+              },
+              {
+                "weight": 25,
+                "add": {
+                  "component_groups": [
+                    "minere:personality_fearful"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "trigger": "minere:penguin_update_personality_behavior"
+          },
+          {
+            "trigger": "minere:penguin_choose_habitat_preference"
+          }
+        ]
+      },
+      "minecraft:as_baby": {
+        "remove": {
+          "component_groups": [
+            "minere:penguin_adult"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:penguin_baby"
+          ]
+        }
+      },
+      "minecraft:ageable_grow_up": {
+        "remove": {
+          "component_groups": [
+            "minere:penguin_baby"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:penguin_adult"
+          ]
+        }
+      },
+      "minere:spawn_blue": {
+        "add": {
+          "component_groups": [
+            "minere:penguin_blue"
+          ]
+        }
+      },
+      "minere:spawn_black": {
+        "add": {
+          "component_groups": [
+            "minere:penguin_black"
+          ]
+        }
+      },
+      "minere:spawn_macaroni": {
+        "add": {
+          "component_groups": [
+            "minere:penguin_macaroni"
+          ]
+        }
+      },
+      "minere:penguin_become_fast": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "penguin_slow"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "penguin_fast"
+              ]
+            }
+          },
+          {
+            "trigger": "minere:penguin_update_personality_behavior"
+          },
+          {
+            "randomize": [
+              {
+                "weight": 3,
+                "trigger": "minere:penguin_choose_habitat_preference"
+              },
+              {
+                "weight": 13
+              }
+            ]
+          }
+        ]
+      },
+      "minere:penguin_become_slow": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "penguin_fast"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "penguin_slow"
+              ]
+            }
+          },
+          {
+            "trigger": "minere:penguin_update_personality_behavior"
+          },
+          {
+            "randomize": [
+              {
+                "weight": 3,
+                "trigger": "minere:penguin_choose_habitat_preference"
+              },
+              {
+                "weight": 13
+              }
+            ]
+          }
+        ]
+      },
+      "minere:penguin_choose_habitat_preference": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "minere:penguin_prefer_water",
+                "minere:penguin_prefer_land"
+              ]
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:penguin_prefer_water"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:penguin_prefer_land"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "minere:penguin_update_personality_behavior": {
+        "sequence": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_mark_variant",
+                  "subject": "self",
+                  "value": 1
+                },
+                {
+                  "test": "is_tamed",
+                  "subject": "self",
+                  "operator": "==",
+                  "value": false
+                }
+              ]
+            },
+            "randomize": [
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:penguin_move_to_players"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "remove": {
+                  "component_groups": [
+                    "minere:penguin_move_to_players"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_mark_variant",
+                  "subject": "self",
+                  "value": 3
+                },
+                {
+                  "test": "is_tamed",
+                  "subject": "self",
+                  "operator": "==",
+                  "value": false
+                }
+              ]
+            },
+            "randomize": [
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:penguin_avoid_players_monsters"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "remove": {
+                  "component_groups": [
+                    "minere:penguin_avoid_players_monsters"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "minere:on_tame": {
+        "remove": {
+          "component_groups": [
+            "minere:penguin_wild",
+            "minere:penguin_avoid_players_monsters",
+            "minere:penguin_move_to_players"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:penguin_tamed"
+          ]
+        }
+      }
+    }
+  }
+}

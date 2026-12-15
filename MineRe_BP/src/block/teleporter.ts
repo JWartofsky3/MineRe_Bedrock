@@ -24,9 +24,8 @@ const PARTICLE_DISTANCE = 2.5;
 const PARTICLE_COUNT = 50;
 const TELEPORT_PER_POWER = 8;
 const MAX_CONNECTED_ENDERON_DEPTH = 16;
-const TELEPORT_PARTICLE = "minere:indigon_magic_short";
+const TELEPORT_PARTICLE = "minere:phased_ender_pearl_particle";
 const ENDERON_BLOCK = "minere:enderon_block";
-const ACTIVATED_ENDERON_BLOCK = "minere:activated_enderon_block";
 const TELEPORTER_HINT_COOLDOWN_TICKS = 20 * 60 * 2;
 const TELEPORTER_PLACEMENT_HINT = "hint.minere:teleporter.placement";
 
@@ -276,7 +275,12 @@ function getConnectedEnderonBlocks(teleporter: Block): Block[] {
 function activateEnderonBlocks(blocks: Block[]): void {
   for (const block of blocks) {
     if (block.typeId === ENDERON_BLOCK) {
-      block.setPermutation(BlockPermutation.resolve(ACTIVATED_ENDERON_BLOCK));
+      block.setPermutation(
+        BlockPermutation.resolve(ENDERON_BLOCK, {
+          ...block.permutation.getAllStates(),
+          "minere:activated": true,
+        }),
+      );
     }
   }
 }
@@ -288,7 +292,11 @@ function deactivateConnectedEnderonBlocks(teleporter: Block): void {
 
   for (let index = 0; index < queue.length; index++) {
     for (const neighbor of getAdjacentBlocks(queue[index])) {
-      if (!neighbor.isValid || neighbor.typeId !== ACTIVATED_ENDERON_BLOCK) {
+      if (
+        !neighbor.isValid ||
+        neighbor.typeId !== ENDERON_BLOCK ||
+        neighbor.permutation.getAllStates()["minere:activated"] !== true
+      ) {
         continue;
       }
       const key = getBlockKey(neighbor);
@@ -302,14 +310,17 @@ function deactivateConnectedEnderonBlocks(teleporter: Block): void {
   }
 
   for (const block of activatedBlocks) {
-    block.setPermutation(BlockPermutation.resolve(ENDERON_BLOCK));
+    block.setPermutation(
+      BlockPermutation.resolve(ENDERON_BLOCK, {
+        ...block.permutation.getAllStates(),
+        "minere:activated": false,
+      }),
+    );
   }
 }
 
 function isEnderonBlock(block: Block): boolean {
-  return (
-    block.typeId === ENDERON_BLOCK || block.typeId === ACTIVATED_ENDERON_BLOCK
-  );
+  return block.typeId === ENDERON_BLOCK;
 }
 
 function getAdjacentBlocks(block: Block): Block[] {
