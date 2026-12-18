@@ -4,8 +4,8 @@ import {
   directionVector3,
   distVector3,
   multiplyVector3Number,
-} from "util/vector3Functions";
-import { isAlive } from "./mob_utils";
+} from "../util/vector3Functions.js";
+import { isAlive } from "./mob_utils.js";
 const IS_LEAPING = "is_leaping";
 export function rollLeap(
   attacker,

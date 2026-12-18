@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26",
+  "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:skeleton",
@@ -9,26 +9,38 @@
     },
     "component_groups": {
       "in_powder_snow": {
-        "minecraft:is_shaking": {},
-        "minecraft:timer": {
-          "looping": false,
-          "time": 20,
-          "time_down_event": {
-            "event": "become_stray_event"
-          }
-        },
         "minecraft:environment_sensor": {
           "triggers": [
             {
+              "event": "got_out_of_powder_snow",
               "filters": {
-                "test": "in_block",
-                "subject": "self",
-                "operator": "!=",
-                "value": "minecraft:powder_snow"
-              },
-              "event": "got_out_of_powder_snow"
+                "any_of": [
+                  {
+                    "operator": "not",
+                    "test": "in_block",
+                    "subject": "self",
+                    "value": "minecraft:powder_snow"
+                  },
+                  {
+                    "test": "has_equipment_tag",
+                    "domain": "armor",
+                    "value": "minecraft:leather_tier"
+                  }
+                ]
+              }
             }
           ]
+        },
+        "minecraft:is_shaking": {},
+        "minecraft:timer": {
+          "looping": false,
+          "time": {
+            "min": 20,
+            "max": 20
+          },
+          "time_down_event": {
+            "event": "become_stray_event"
+          }
         }
       },
       "got_out_of_powder_snow_environment_sensor": {
@@ -89,7 +101,7 @@
       "become_stray": {
         "minecraft:transformation": {
           "into": "minecraft:stray",
-          "transformation_sound": "convert_to_stray",
+          "transformation_sound": ["convert_to_stray"],
           "keep_level": true,
           "drop_inventory": true,
           "preserve_equipment": true
@@ -97,59 +109,75 @@
       },
       "minecraft:ranged_attack": {
         "minecraft:behavior.ranged_attack": {
-          "priority": 2,
-          "attack_interval_min": 2.0,
-          "attack_interval_max": 2.5,
-          "attack_radius": 15
-        },
-        "minecraft:shooter": {
-          "def": "minecraft:arrow",
-          "sound": "bow"
+          "attack_interval": {
+            "min": 2,
+            "max": 2.5
+          },
+          "attack_range": {
+            "min": 0,
+            "max": 15
+          },
+          "priority": 0
         },
         "minecraft:environment_sensor": {
           "triggers": [
             {
+              "event": "minecraft:melee_mode",
               "filters": {
-                "test": "is_underwater",
-                "subject": "self",
-                "operator": "==",
-                "value": true
-              },
-              "event": "minecraft:melee_mode"
+                "test": "is_underwater"
+              }
             },
             {
+              "event": "minecraft:melee_mode",
               "filters": {
                 "test": "has_ranged_weapon",
-                "subject": "self",
-                "operator": "==",
                 "value": false
-              },
-              "event": "minecraft:melee_mode"
+              }
             },
             {
+              "event": "got_in_powder_snow",
               "filters": {
-                "test": "in_block",
-                "subject": "self",
-                "operator": "==",
-                "value": "minecraft:powder_snow"
-              },
-              "event": "got_in_powder_snow"
+                "all_of": [
+                  {
+                    "subject": "self",
+                    "test": "in_block",
+                    "value": "minecraft:powder_snow"
+                  },
+                  {
+                    "test": "has_equipment_tag",
+                    "domain": "armor",
+                    "operator": "not",
+                    "value": "minecraft:leather_tier"
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:switch_to_hard_ranged",
+              "filters": {
+                "test": "is_difficulty",
+                "value": "hard"
+              }
             }
           ]
+        },
+        "minecraft:shooter": {
+          "def": "minecraft:arrow",
+          "sound": "bow"
         }
       },
       "minecraft:melee_attack": {
         "minecraft:behavior.use_kinetic_weapon": {
           "priority": 1,
           "track_target": true,
-          "approach_distance": 10.0,
+          "approach_distance": 10,
           "reposition_distance": {
-            "min": 6.0,
-            "max": 7.0
+            "min": 6,
+            "max": 7
           },
           "cooldown_distance": {
-            "min": 9.0,
-            "max": 11.0
+            "min": 9,
+            "max": 11
           },
           "weapon_reach_multiplier": 0.5,
           "weapon_min_speed_multiplier": 0.2
@@ -243,6 +271,66 @@
         "minecraft:knockback_resistance": {
           "value": 0.2
         }
+      },
+      "minecraft:ranged_attack_hard": {
+        "minecraft:behavior.ranged_attack": {
+          "attack_interval": {
+            "min": 2,
+            "max": 2
+          },
+          "attack_range": {
+            "min": 0,
+            "max": 15
+          },
+          "priority": 0
+        },
+        "minecraft:environment_sensor": {
+          "triggers": [
+            {
+              "event": "minecraft:melee_mode",
+              "filters": {
+                "test": "is_underwater"
+              }
+            },
+            {
+              "event": "minecraft:melee_mode",
+              "filters": {
+                "test": "has_ranged_weapon",
+                "value": false
+              }
+            },
+            {
+              "event": "got_in_powder_snow",
+              "filters": {
+                "all_of": [
+                  {
+                    "subject": "self",
+                    "test": "in_block",
+                    "value": "minecraft:powder_snow"
+                  },
+                  {
+                    "test": "has_equipment_tag",
+                    "domain": "armor",
+                    "operator": "not",
+                    "value": "minecraft:leather_tier"
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:switch_to_normal_ranged",
+              "filters": {
+                "test": "is_difficulty",
+                "operator": "!=",
+                "value": "hard"
+              }
+            }
+          ]
+        },
+        "minecraft:shooter": {
+          "def": "minecraft:arrow",
+          "sound": "bow"
+        }
       }
     },
     "components": {
@@ -324,13 +412,22 @@
             "event": "minecraft:melee_mode"
           },
           {
+            "event": "got_in_powder_snow",
             "filters": {
-              "test": "in_block",
-              "subject": "self",
-              "operator": "==",
-              "value": "minecraft:powder_snow"
-            },
-            "event": "got_in_powder_snow"
+              "all_of": [
+                {
+                  "subject": "self",
+                  "test": "in_block",
+                  "value": "minecraft:powder_snow"
+                },
+                {
+                  "test": "has_equipment_tag",
+                  "domain": "armor",
+                  "operator": "not",
+                  "value": "minecraft:leather_tier"
+                }
+              ]
+            }
           }
         ]
       },
@@ -731,16 +828,32 @@
         "priority": 10
       },
       "minecraft:physics": {},
-      "minecraft:pushable": {
-        "is_pushable": true,
-        "is_pushable_by_piston": true
-      },
-      "minecraft:conditional_bandwidth_optimization": {}
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:freezing_immune": {},
+      "minecraft:mob_effect_immunity": {
+        "mob_effects": ["freezing"]
+      }
     },
     "events": {
       "minecraft:entity_spawned": {
         "sequence": [
           {
+            "filters": {
+              "test": "is_difficulty",
+              "value": "hard"
+            },
+            "add": {
+              "component_groups": ["minecraft:ranged_attack_hard"]
+            }
+          },
+          {
+            "filters": {
+              "test": "is_difficulty",
+              "operator": "!=",
+              "value": "hard"
+            },
             "add": {
               "component_groups": ["minecraft:ranged_attack"]
             }
@@ -757,7 +870,10 @@
               {
                 "weight": 1,
                 "remove": {
-                  "component_groups": ["minecraft:ranged_attack"]
+                  "component_groups": [
+                    "minecraft:ranged_attack",
+                    "minecraft:ranged_attack_hard"
+                  ]
                 },
                 "add": {
                   "component_groups": [
@@ -783,7 +899,10 @@
               {
                 "weight": 1,
                 "remove": {
-                  "component_groups": ["minecraft:ranged_attack"]
+                  "component_groups": [
+                    "minecraft:ranged_attack",
+                    "minecraft:ranged_attack_hard"
+                  ]
                 },
                 "add": {
                   "component_groups": [
@@ -816,7 +935,10 @@
               ]
             },
             "remove": {
-              "component_groups": ["minecraft:ranged_attack"]
+              "component_groups": [
+                "minecraft:ranged_attack",
+                "minecraft:ranged_attack_hard"
+              ]
             }
           }
         ]
@@ -845,25 +967,68 @@
         }
       },
       "minecraft:melee_mode": {
+        "add": {
+          "component_groups": ["minecraft:melee_attack"]
+        },
         "remove": {
           "component_groups": [
             "minecraft:ranged_attack",
+            "minecraft:ranged_attack_hard",
             "got_out_of_powder_snow_environment_sensor"
           ]
-        },
-        "add": {
-          "component_groups": ["minecraft:melee_attack"]
         }
       },
       "minecraft:ranged_mode": {
-        "remove": {
-          "component_groups": [
-            "minecraft:melee_attack",
-            "got_out_of_powder_snow_environment_sensor"
-          ]
+        "sequence": [
+          {
+            "filters": {
+              "test": "is_difficulty",
+              "value": "hard"
+            },
+            "add": {
+              "component_groups": ["minecraft:ranged_attack_hard"]
+            },
+            "remove": {
+              "component_groups": [
+                "minecraft:melee_attack",
+                "minecraft:ranged_attack",
+                "got_out_of_powder_snow_environment_sensor"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "test": "is_difficulty",
+              "operator": "!=",
+              "value": "hard"
+            },
+            "add": {
+              "component_groups": ["minecraft:ranged_attack"]
+            },
+            "remove": {
+              "component_groups": [
+                "minecraft:melee_attack",
+                "minecraft:ranged_attack_hard",
+                "got_out_of_powder_snow_environment_sensor"
+              ]
+            }
+          }
+        ]
+      },
+      "minecraft:switch_to_hard_ranged": {
+        "add": {
+          "component_groups": ["minecraft:ranged_attack_hard"]
         },
+        "remove": {
+          "component_groups": ["minecraft:ranged_attack"]
+        }
+      },
+      "minecraft:switch_to_normal_ranged": {
         "add": {
           "component_groups": ["minecraft:ranged_attack"]
+        },
+        "remove": {
+          "component_groups": ["minecraft:ranged_attack_hard"]
         }
       }
     }

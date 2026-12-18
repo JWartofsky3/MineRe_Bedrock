@@ -18,6 +18,15 @@
         }
       ],
       "textures": ["Array.skins[query.variant]"]
+    },
+    "controller.render.minere.soul_stomp": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": ["Texture.default"]
     }
   }
 }

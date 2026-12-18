@@ -3,9 +3,9 @@ import {
   addVector3,
   multiplyVector3Number,
   getRandomAir,
-} from "util/vector3Functions";
-import { DEFAULT_TICK } from "main";
-import { isAlive } from "./mob_utils";
+} from "../util/vector3Functions.js";
+import { DEFAULT_TICK } from "../main.js";
+import { isAlive } from "./mob_utils.js";
 const VAMPIRE_HEAL_AMOUNT = 3;
 const GOLD_DAMAGE_BOUNUS = 6;
 export function vampireHeal(vampire, target) {

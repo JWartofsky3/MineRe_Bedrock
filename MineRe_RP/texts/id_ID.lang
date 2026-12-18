@@ -390,3 +390,11 @@ guide.minere.entity.penguin.spawning.2=Stony Shore
 guide.minere.entity.penguin.tame.0=Cod
 guide.minere.entity.penguin.breed.0=Cod Bucket
 guide.minere.entity.penguin.drops.0=Cod: 0-2
+
+guide.minere.section.vanilla_tweaks=Penyesuaian Game Dasar
+guide.minere.vanilla_tweaks.monsters.title=Monster
+guide.minere.vanilla_tweaks.monsters.body=• Kerangka dan laba-laba bisa mendeteksi pemain dari jarak hingga 24 blok.\n• Zombi, Husk, dan laba-laba bergerak lebih cepat saat menyerang dan menghasilkan lebih banyak kerusakan. Husk dan Wither Tengkorak juga memiliki lebih banyak kesehatan.\n• Kerangka bisa muncul dengan senjata jarak dekat. Kerangka, Stray, Bogged, dan Parched terkadang melangkah ke samping setelah menembak.\n• Beberapa Hantu lebih besar dan lebih kuat.\n• Serangan Enderman dan serangan jarak dekat Naga Ender bisa memindahkanmu seketika dalam jarak pendek.\n• Ghast menerima lebih sedikit kerusakan dari proyektil.
+guide.minere.vanilla_tweaks.animals.title=Hewan
+guide.minere.vanilla_tweaks.animals.body=• Gunakan tongkat pada kucing atau serigala yang sudah dijinakkan agar ia berkeliaran di sekitar.\n• Kuda dan unta bisa membawa barang. Keledai, bagal, dan lama punya lebih banyak ruang penyimpanan jika dipasangi peti.\n• Sniffer muncul di gua rimbun, rawa, dan rawa bakau. Mereka bisa menggali benih dan harta kecil.\n• Beruang kutub lebih tangguh dan menjatuhkan kulit.
+guide.minere.vanilla_tweaks.world.title=Dunia
+guide.minere.vanilla_tweaks.world.body=• Bijih berlian muncul sedikit lebih jarang. Proporsi bijih yang terpapar udara lebih besar. Bijih zamrud bisa membentuk urat besar bahkan di luar bioma pegunungan.\n• Banyak pohon tumbuh lebih tinggi.\n• Beberapa peti di bangunan dan hadiah dari Ruang Uji Coba berisi item MineRe.\n• Beberapa penduduk desa berdagang menggunakan pecahan zamrud atau berlian.\n• Badai di pulau-pulau terluar End membawa petir dan bisa memunculkan Hantu Ender.\n• Pemulihan kesehatan alami lebih lambat. Susu dan sup memulihkan kesehatan.

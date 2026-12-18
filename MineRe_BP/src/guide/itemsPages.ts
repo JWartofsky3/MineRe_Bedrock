@@ -192,10 +192,10 @@ const itemDefinitions: GuideItemPageDefinition[] = [
       {
         title: "guide.minere.crafting",
         entries: [
-          craftingIngredient("tile.blue_ice.name", 8),
+          craftingIngredient("item.ice_ball.name", 8),
           craftingIngredient("item.fireball.name"),
           "guide.minere.crafting.alternative",
-          craftingIngredient("tile.blue_ice.name"),
+          craftingIngredient("item.ice_ball.name"),
           craftingIngredient("item.wind_charge.name"),
         ],
       },

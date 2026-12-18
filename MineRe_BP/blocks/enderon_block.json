@@ -12,7 +12,6 @@
       }
     },
     "components": {
-      "minecraft:custom_components": ["minere:enderon_block"],
       "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
         "*": {
@@ -34,6 +33,7 @@
       {
         "condition": "q.block_state('minere:activated') == true",
         "components": {
+          "minecraft:custom_components": ["minere:enderon_block"],
           "minecraft:material_instances": {
             "*": {
               "texture": "minere:activated_enderon_block"

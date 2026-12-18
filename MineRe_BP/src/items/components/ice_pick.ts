@@ -2,7 +2,7 @@ import {
   ItemComponentMineBlockEvent,
   ItemCustomComponent,
 } from "@minecraft/server";
-import { rollFreeze } from "entities/functions/freeze";
+import { applyNativeFreezing, rollFreeze } from "entities/functions/freeze";
 import { isAlive } from "mob/mob_utils";
 
 const REPLACEMENTS = new Map<string, string>([
@@ -24,6 +24,7 @@ export const IcePick: ItemCustomComponent = {
     }
 
     rollFreeze(target, 0.075);
+    applyNativeFreezing(target);
   },
   onMineBlock(event: ItemComponentMineBlockEvent) {
     const dimension = event.source.dimension;

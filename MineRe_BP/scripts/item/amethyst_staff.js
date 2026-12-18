@@ -5,10 +5,10 @@ import {
   ItemComponentTypes,
   GameMode,
 } from "@minecraft/server";
-import { multiplyVector3Number } from "util/vector3Functions";
-import { reduceDurability } from "./reduce_durability";
-import { findItemInContainer } from "./item_utils";
-import { getRandomIntInclusive } from "util/mathFunctions";
+import { multiplyVector3Number } from "../util/vector3Functions.js";
+import { reduceDurability } from "./reduce_durability.js";
+import { findItemInContainer } from "./item_utils.js";
+import { getRandomIntInclusive } from "../util/mathFunctions.js";
 const SHIELD_RANGE = 4;
 const HEAL_DURATION = 5 * 20;
 const SHIELD_DURATION = 6 * 20;

@@ -5,9 +5,9 @@ import {
   directionVector3,
   distVector3,
   randomVector3,
-} from "util/vector3Functions";
-import { DEFAULT_TICK } from "main";
-import { isAlive } from "./mob_utils";
+} from "../util/vector3Functions.js";
+import { DEFAULT_TICK } from "../main.js";
+import { isAlive } from "./mob_utils.js";
 export function rollCastFire(caster, target, chance, delay = 0) {
   if (!isAlive(caster) || !isAlive(target)) {
     return;

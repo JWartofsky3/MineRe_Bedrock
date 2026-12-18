@@ -281,6 +281,7 @@ const friendlyWalkerPage = new EntityPage({
   maxHealth: 150,
   attack: [7, 10],
   description: { translate: "guide.minere.entity.friendly_walker.description" },
+  abilities: ["guide.minere.entity.friendly_walker.abilities.0"],
 });
 
 const entityPages = new Map<string, EntityPage>([
@@ -318,6 +319,7 @@ const guideImagePaths: Partial<Record<string, string>> = {
   "minere:squirrel": "textures/guide/animals/squirrel",
   "minere:whale": "textures/guide/animals/whale",
   "minere:indigon_golem": "textures/guide/golems/indigon_golem",
+  "minere:corrupted_indigon_golem": "textures/guide/golems/corrupted_indigon_golem",
   "minere:friendly_walker": "textures/guide/golems/friendly_walker",
   "minere:biter": "textures/guide/monsters/biter",
   "minere:cosmic_jelly": "textures/guide/monsters/cosmic_jelly",

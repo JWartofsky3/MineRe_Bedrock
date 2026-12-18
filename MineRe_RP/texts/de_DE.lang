@@ -387,3 +387,11 @@ guide.minere.entity.penguin.spawning.2=Stony Shore
 guide.minere.entity.penguin.tame.0=Cod
 guide.minere.entity.penguin.breed.0=Cod Bucket
 guide.minere.entity.penguin.drops.0=Cod: 0-2
+
+guide.minere.section.vanilla_tweaks=Änderungen am Grundspiel
+guide.minere.vanilla_tweaks.monsters.title=Monster
+guide.minere.vanilla_tweaks.monsters.body=• Skelette und Spinnen können Spieler aus bis zu 24 Blöcken Entfernung entdecken.\n• Zombies, Wüstenzombies und Spinnen bewegen sich beim Angreifen schneller und richten mehr Schaden an. Wüstenzombies und Wither-Skelette haben außerdem mehr Gesundheit.\n• Skelette können mit Nahkampfwaffen erscheinen. Skelette, Eiswanderer, Sumpfskelette und Trockenskelette weichen nach dem Schießen manchmal seitlich aus.\n• Manche Phantome sind größer und stärker.\n• Treffer von Endermen und Nahkampftreffer des Enderdrachen können dich ein kurzes Stück teleportieren.\n• Ghasts erleiden weniger Schaden durch Geschosse.
+guide.minere.vanilla_tweaks.animals.title=Tiere
+guide.minere.vanilla_tweaks.animals.body=• Benutze einen Stock bei einer gezähmten Katze oder einem gezähmten Wolf, damit das Tier in der Nähe umherstreift.\n• Pferde und Kamele können Gegenstände tragen. Esel, Maultiere und Lamas haben mit einer Truhe mehr Stauraum.\n• Schnüffler erscheinen in üppigen Höhlen, Sümpfen und Mangrovensümpfen. Sie können Samen und kleine Schätze ausgraben.\n• Eisbären sind widerstandsfähiger und lassen Leder fallen.
+guide.minere.vanilla_tweaks.world.title=Welt
+guide.minere.vanilla_tweaks.world.body=• Diamanterz entsteht etwas seltener. Ein größerer Anteil davon grenzt an Luft. Smaragderz kann auch außerhalb von Bergbiomen große Adern bilden.\n• Viele Bäume wachsen höher.\n• Manche Truhen in Bauwerken und Belohnungen in Prüfungskammern enthalten MineRe-Gegenstände.\n• Manche Dorfbewohner handeln mit Smaragd- oder Diamantscherben.\n• Stürme im äußeren Ende bringen Blitze und können Enderphantome erscheinen lassen.\n• Die natürliche Heilung ist langsamer. Milch und Eintöpfe stellen Gesundheit wieder her.

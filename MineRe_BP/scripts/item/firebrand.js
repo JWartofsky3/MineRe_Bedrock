@@ -1,7 +1,7 @@
 import { ItemComponentTypes, EntityComponentTypes } from "@minecraft/server";
-import { reduceDurability } from "./reduce_durability";
-import { multiplyVector3Number } from "util/vector3Functions";
-import { getEnchantmentLevel } from "./item_utils";
+import { reduceDurability } from "./reduce_durability.js";
+import { multiplyVector3Number } from "../util/vector3Functions.js";
+import { getEnchantmentLevel } from "./item_utils.js";
 const DURABILITY_COST = 3;
 const RESISTANCE_DURATION = 3;
 export const Firebrand = {

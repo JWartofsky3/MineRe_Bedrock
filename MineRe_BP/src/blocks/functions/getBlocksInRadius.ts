@@ -1,4 +1,5 @@
 import { Block, Dimension, Vector3 } from "@minecraft/server";
+import { getBlockIfAvailable } from "util/worldBounds";
 
 export function getBlocksInRadius(
   dimension: Dimension,
@@ -44,20 +45,13 @@ export function getBlocksInRadius(
           z: roundedCenter.z + z,
         };
 
-        if (
-          location.y <= dimension.heightRange.min ||
-          location.y >= dimension.heightRange.max
-        ) {
-          continue;
-        }
-
         const key = `${location.x},${location.y},${location.z}`;
         if (seen.has(key)) {
           continue;
         }
         seen.add(key);
 
-        const block = dimension.getBlock(location);
+        const block = getBlockIfAvailable(dimension, location);
         if (!block || !block.isValid) {
           continue;
         }
@@ -99,7 +93,7 @@ export function hasBlockInRadius(
 
     for (let y = -yRadius; y <= yRadius; y++) {
       const blockY = roundedCenter.y + y;
-      if (blockY <= minY || blockY >= maxY) {
+      if (blockY < minY || blockY >= maxY) {
         continue;
       }
 
@@ -113,7 +107,7 @@ export function hasBlockInRadius(
           continue;
         }
 
-        const block = dimension.getBlock({
+        const block = getBlockIfAvailable(dimension, {
           x: roundedCenter.x + x,
           y: blockY,
           z: roundedCenter.z + z,

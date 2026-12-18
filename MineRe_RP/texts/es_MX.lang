@@ -390,3 +390,11 @@ guide.minere.entity.penguin.spawning.2=Stony Shore
 guide.minere.entity.penguin.tame.0=Cod
 guide.minere.entity.penguin.breed.0=Cod Bucket
 guide.minere.entity.penguin.drops.0=Cod: 0-2
+
+guide.minere.section.vanilla_tweaks=Ajustes al juego base
+guide.minere.vanilla_tweaks.monsters.title=Monstruos
+guide.minere.vanilla_tweaks.monsters.body=• Los esqueletos y las arañas pueden detectar a los jugadores a una distancia de hasta 24 bloques.\n• Los zombis, los momificados y las arañas se mueven más rápido al atacar y hacen más daño. Los momificados y los esqueletos de Wither también tienen más salud.\n• Los esqueletos pueden aparecer con armas cuerpo a cuerpo. Los esqueletos, errantes, ciénagos y esqueletos áridos a veces se apartan hacia un lado después de disparar.\n• Algunos fantasmas son más grandes y fuertes.\n• Los golpes de los endermen y los ataques cuerpo a cuerpo de la dragona de Ender pueden teletransportarte a corta distancia.\n• Los ghasts reciben menos daño de los proyectiles.
+guide.minere.vanilla_tweaks.animals.title=Animales
+guide.minere.vanilla_tweaks.animals.body=• Usa un palo con un gato o lobo domesticado para dejar que deambule por los alrededores.\n• Los caballos y camellos pueden llevar objetos. Los burros, las mulas y las llamas tienen más espacio si les pones un cofre.\n• Los rastreadores aparecen en cuevas frondosas, pantanos y manglares. Pueden desenterrar semillas y pequeños tesoros.\n• Los osos polares son más resistentes y sueltan cuero.
+guide.minere.vanilla_tweaks.world.title=Mundo
+guide.minere.vanilla_tweaks.world.body=• El mineral de diamante se genera con un poco menos de frecuencia. Una mayor proporción queda expuesta al aire. El mineral de esmeralda puede formar vetas grandes incluso fuera de los biomas de montaña.\n• Muchos árboles crecen más altos.\n• Algunos cofres de estructuras y recompensas de las cámaras de pruebas contienen objetos de MineRe.\n• Algunos aldeanos comercian con fragmentos de esmeralda o diamante.\n• En las islas exteriores del End, las tormentas traen rayos y pueden hacer aparecer fantasmas del End.\n• La regeneración natural es más lenta. La leche y los estofados restauran la salud.

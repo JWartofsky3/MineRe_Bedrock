@@ -1,8 +1,8 @@
 import { world, system, EntityComponentTypes } from "@minecraft/server";
-import { distVector3 } from "util/vector3Functions";
-import { DEFAULT_TICK } from "main";
-import { unbreakableBlocks } from "block/blockUtils";
-import { isAlive } from "./mob_utils";
+import { distVector3 } from "../util/vector3Functions.js";
+import { DEFAULT_TICK } from "../main.js";
+import { unbreakableBlocks } from "../block/blockUtils.js";
+import { isAlive } from "./mob_utils.js";
 const ROAR_TIME = 25;
 export function rollOgreRoar(caster, target, chance, canBreakBlocks = false) {
   if (!isAlive(caster) || !isAlive(target)) {

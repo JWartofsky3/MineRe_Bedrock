@@ -1,6 +1,6 @@
 import { system, EntityComponentTypes, EquipmentSlot } from "@minecraft/server";
-import { isAlive } from "./mob_utils";
-import { replaceableBlocks } from "block/blockUtils";
+import { isAlive } from "./mob_utils.js";
+import { replaceableBlocks } from "../block/blockUtils.js";
 const MAX_SLOWNESS = 4;
 const CANNOT_BE_FROZEN = new Set();
 CANNOT_BE_FROZEN.add("minere:freeze");

@@ -1,8 +1,8 @@
 import { system } from "@minecraft/server";
-import { freezeEntity, rollFreeze } from "mob/freeze";
-import { spawnParticleCloud } from "particles/particleCloud";
-import { iceCharge } from "./ice_charge";
-import { distVector3 } from "util/vector3Functions";
+import { freezeEntity, rollFreeze } from "../mob/freeze.js";
+import { spawnParticleCloud } from "../particles/particleCloud.js";
+import { iceCharge } from "./ice_charge.js";
+import { distVector3 } from "../util/vector3Functions.js";
 const RADIUS = 6;
 const DURATION = 16;
 export const iceBomb = (data) => {

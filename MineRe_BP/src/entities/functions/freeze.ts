@@ -4,6 +4,7 @@ import {
   EntityComponentTypes,
   EntityEquippableComponent,
   EquipmentSlot,
+  world,
 } from "@minecraft/server";
 import { Inferno } from "../bosses/inferno/Inferno";
 import { isAlive } from "../../mob/mob_utils";
@@ -11,6 +12,29 @@ import { replaceableBlocks } from "block/blockUtils";
 import { isWearingIceCrown } from "items/armor/IceCrown";
 
 const MAX_SLOWNESS = 4;
+const NATIVE_FREEZING_TICKS = 3 * 20;
+const NATIVE_FREEZING = "minecraft:freezing";
+const ICE_MOBS = new Set(["minere:freeze", "minere:glacier", "minere:yeti"]);
+
+export function registerIceMobFreezingImmunity(): void {
+  world.beforeEvents.effectAdd.subscribe((event) => {
+    if (
+      (event.effectType === NATIVE_FREEZING || event.effectType === "freezing") &&
+      ICE_MOBS.has(event.entity.typeId)
+    ) {
+      event.cancel = true;
+    }
+  });
+}
+
+export function applyNativeFreezing(target: Entity): void {
+  if (!isAlive(target) || ICE_MOBS.has(target.typeId) || isWearingIceCrown(target)) {
+    return;
+  }
+  target.addEffect(NATIVE_FREEZING, NATIVE_FREEZING_TICKS, {
+    amplifier: 1,
+  });
+}
 
 const CANNOT_BE_FROZEN = new Set<string>();
 CANNOT_BE_FROZEN.add("minere:freeze");

@@ -3,7 +3,9 @@
   "minecraft:item": {
     "description": {
       "identifier": "minere:ice_charge",
-      "category": "Equipment"
+      "menu_category": {
+        "category": "equipment"
+      }
     },
     "components": {
       "minecraft:icon": {

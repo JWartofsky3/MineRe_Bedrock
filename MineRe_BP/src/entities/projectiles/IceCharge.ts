@@ -9,7 +9,7 @@ import {
   world,
 } from "@minecraft/server";
 import { BaseCustomEntity } from "entities/BaseCustomEntity";
-import { rollFreeze } from "entities/functions/freeze";
+import { applyNativeFreezing, rollFreeze } from "entities/functions/freeze";
 import { isFamily } from "entities/utilities/common";
 import { freezeArea, FreezeAreaOptions } from "functions/freezeArea";
 import { isAlive } from "mob/mob_utils";
@@ -72,7 +72,7 @@ export class IceCharge extends BaseCustomEntity {
 
   onEntityHurtEntity(data: EntityHurtAfterEvent): void {
     const target = data.hurtEntity;
-    if (!isAlive(target)) {
+    if (data.damageSource.cause !== EntityDamageCause.projectile || !isAlive(target)) {
       return;
     }
     let offset = 0.075;
@@ -80,6 +80,7 @@ export class IceCharge extends BaseCustomEntity {
       offset = -0.15;
     }
     rollFreeze(target, 0.075);
+    applyNativeFreezing(target);
     if (isFamily(target, "blaze") || isFamily(target, "inferno")) {
       target?.applyDamage(data.damage * FIRE_MOB_DAMAGE_MULTIPLIER, {
         damagingProjectile: data.damageSource.damagingProjectile,

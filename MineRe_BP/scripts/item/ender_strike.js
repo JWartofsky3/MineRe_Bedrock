@@ -3,8 +3,8 @@ import {
   EntityComponentTypes,
   EntityDamageCause,
 } from "@minecraft/server";
-import { addVector3, randomVector3 } from "util/vector3Functions";
-import { checkCooldown } from "./item_utils";
+import { addVector3, randomVector3 } from "../util/vector3Functions.js";
+import { checkCooldown } from "./item_utils.js";
 export const EnderStrike = {
   onHitEntity(arg) {
     applyEnderStrike(arg);

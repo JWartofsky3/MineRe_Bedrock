@@ -1,7 +1,9 @@
 import {
   world,
   system,
+  DataDrivenEntityTriggerAfterEvent,
   EntityComponentTypes,
+  EntityRideableComponent,
   EntityRidingComponent,
   PlayerInteractWithEntityAfterEvent,
   PlayerInteractWithEntityBeforeEvent,
@@ -28,6 +30,8 @@ import { isOffCooldown } from "entities/functions/checkCooldown";
 import { throwEntity } from "entities/functions/throw";
 import { isBaby, isTamed } from "entities/utilities/common";
 import { isAlive } from "mob/mob_utils";
+import { bodyEquipmentSlot } from "functions/optionalEngineApis";
+import { showHint } from "items/staves/staffHints";
 import {
   addVector3,
   distVector3,
@@ -38,6 +42,8 @@ const ELEPHANT_TYPE_ID = "minere:elephant";
 const CARPET_PROPERTY_ID = "minere:carpet";
 const ATTACK_COOLDOWN_PROPERTY_ID = "minere:attack_cooldown";
 const STOMP_COOLDOWN_PROPERTY_ID = "minere:stomp_cooldown";
+const ELEPHANT_ATTACK_HINT = "hint.minere:elephant.riding_attack";
+const ELEPHANT_ATTACK_HINT_COOLDOWN_TICKS = 20 * 60 * 2;
 
 const ATTACK_COOLDOWN = 20 * 1.25;
 const ATTACK_RANGE = 3;
@@ -147,6 +153,27 @@ export class Elephant extends BaseCustomEntity {
     super(ELEPHANT_TYPE_ID);
   }
 
+  onDataDrivenEntityTrigger(data: DataDrivenEntityTriggerAfterEvent): void {
+    if (data.eventId !== "minere:no_stroll") {
+      return;
+    }
+
+    const elephant = data.entity;
+    system.run(() => {
+      if (!elephant.isValid) {
+        return;
+      }
+      const rideable = elephant.getComponent(
+        EntityComponentTypes.Rideable,
+      ) as EntityRideableComponent | undefined;
+      for (const rider of rideable?.getRiders() ?? []) {
+        if (rider.isValid && rider.typeId === "minecraft:player") {
+          showHint(rider as Player, ELEPHANT_ATTACK_HINT, ELEPHANT_ATTACK_HINT_COOLDOWN_TICKS);
+        }
+      }
+    });
+  }
+
   onBeforePlayerInteractWithEntity(
     data: PlayerInteractWithEntityBeforeEvent,
   ): void {
@@ -203,15 +230,18 @@ export class Elephant extends BaseCustomEntity {
     const legacyArmorId = LEGACY_ARMOR_ID_BY_VALUE.get(
       elephant.getProperty("minere:armor") as number,
     );
-    if (!legacyArmorId) {
+    if (!legacyArmorId || bodyEquipmentSlot === undefined) {
       return;
     }
 
     const equipment = elephant.getComponent(
       EntityComponentTypes.Equippable,
     ) as EntityEquippableComponent;
-    if (!equipment.getEquipment(EquipmentSlot.Body)) {
-      equipment.setEquipment(EquipmentSlot.Body, new ItemStack(legacyArmorId));
+    if (
+      !equipment.getEquipment(bodyEquipmentSlot) &&
+      !equipment.setEquipment(bodyEquipmentSlot, new ItemStack(legacyArmorId))
+    ) {
+      return;
     }
 
     // Prevent legacy state from re-equipping armor after it is removed in the UI.
@@ -320,9 +350,8 @@ export class Elephant extends BaseCustomEntity {
     const equipment = elephant.getComponent(
       EntityComponentTypes.Equippable,
     ) as EntityEquippableComponent;
-    const isArmored = ELEPHANT_ARMOR_IDS.has(
-      equipment?.getEquipment(EquipmentSlot.Body)?.typeId ?? "",
-    );
+    const isArmored = bodyEquipmentSlot !== undefined &&
+      ELEPHANT_ARMOR_IDS.has(equipment?.getEquipment(bodyEquipmentSlot)?.typeId ?? "");
     const dimension = elephant.dimension;
     const ignoredEntities = new Set<string>();
     ignoredEntities.add(elephant.id);

@@ -10,7 +10,7 @@ import {
   EntityInventoryComponent,
   EntityDamageCause,
 } from "@minecraft/server";
-import { rollFreeze } from "entities/functions/freeze";
+import { applyNativeFreezing, rollFreeze } from "entities/functions/freeze";
 import { freezeArea } from "functions/freezeArea";
 import { particleWave } from "particles/particleWave";
 import { spawnParticleCloud } from "particles/particleCloud";
@@ -108,6 +108,7 @@ export const useIceStaff = (data: ItemUseBeforeEvent) => {
           continue;
         }
         rollFreeze(entity);
+        applyNativeFreezing(entity);
       }
       return;
     }
@@ -204,6 +205,7 @@ export const useIceStaff = (data: ItemUseBeforeEvent) => {
               }
               entitiesHit.add(entity.id);
               rollFreeze(entity);
+              applyNativeFreezing(entity);
               let damage = DAMAGE + piercingLevel * 2;
               if (isFireMob(entity)) {
                 damage *= 3;

@@ -1,5 +1,5 @@
 import { world, system } from "@minecraft/server";
-import { getRandomIntInclusive } from "util/mathFunctions";
+import { getRandomIntInclusive } from "../util/mathFunctions.js";
 const RUNNER_PROPERTY = "minere:inferno_runner";
 const RUNNER_TICK = 100;
 world.afterEvents.entityLoad.subscribe((data) => {});

@@ -14,9 +14,15 @@
         },
         "minecraft:rideable": {
           "seat_count": 1,
-          "family_types": ["skeleton"],
+          "family_types": [
+            "skeleton"
+          ],
           "seats": {
-            "position": [0, 0.3, -0.1]
+            "position": [
+              0,
+              0.3,
+              -0.1
+            ]
           }
         }
       },
@@ -26,9 +32,15 @@
         },
         "minecraft:rideable": {
           "seat_count": 1,
-          "family_types": ["skeleton"],
+          "family_types": [
+            "skeleton"
+          ],
           "seats": {
-            "position": [0, 0.3, -0.1]
+            "position": [
+              0,
+              0.3,
+              -0.1
+            ]
           }
         }
       },
@@ -38,9 +50,15 @@
         },
         "minecraft:rideable": {
           "seat_count": 1,
-          "family_types": ["skeleton"],
+          "family_types": [
+            "skeleton"
+          ],
           "seats": {
-            "position": [0, 0.25, -0.1]
+            "position": [
+              0,
+              0.25,
+              -0.1
+            ]
           }
         }
       },
@@ -260,6 +278,42 @@
           "effect_name": "poison",
           "effect_duration": 15
         }
+      },
+      "minecraft:spider_bogged_jockey": {
+        "minecraft:addrider": {
+          "entity_type": "minecraft:bogged"
+        },
+        "minecraft:rideable": {
+          "family_types": [
+            "skeleton"
+          ],
+          "seat_count": 1,
+          "seats": {
+            "position": [
+              0,
+              0.325,
+              -0.1
+            ]
+          }
+        }
+      },
+      "minecraft:spider_parched_jockey": {
+        "minecraft:addrider": {
+          "entity_type": "minecraft:parched"
+        },
+        "minecraft:rideable": {
+          "family_types": [
+            "skeleton"
+          ],
+          "seat_count": 1,
+          "seats": {
+            "position": [
+              0,
+              0.325,
+              -0.1
+            ]
+          }
+        }
       }
     },
     "components": {
@@ -268,7 +322,12 @@
         "on_death": "query.last_hit_by_player?5:0"
       },
       "minecraft:type_family": {
-        "family": ["cavespider", "monster", "arthropod", "mob"]
+        "family": [
+          "cavespider",
+          "monster",
+          "arthropod",
+          "mob"
+        ]
       },
       "minecraft:damage_sensor": {
         "triggers": {
@@ -310,8 +369,7 @@
         "value": 0.3
       },
       "minecraft:navigation.climb": {
-        "can_path_over_water": true,
-        "avoid_water": true
+        "can_path_over_water": true
       },
       "minecraft:movement.basic": {},
       "minecraft:jump.static": {},
@@ -341,13 +399,29 @@
         "priority": 7
       },
       "minecraft:behavior.hurt_by_target": {
-        "priority": 1
+        "priority": 1,
+        "entity_types": [
+          {
+            "filters": {
+              "operator": "!=",
+              "test": "is_family",
+              "subject": "other",
+              "value": "breeze"
+            }
+          }
+        ]
       },
       "minecraft:rideable": {
         "seat_count": 1,
-        "family_types": ["zombie"],
+        "family_types": [
+          "zombie"
+        ],
         "seats": {
-          "position": [0, 0.3, 0]
+          "position": [
+            0,
+            0.3,
+            0
+          ]
         }
       },
       "minecraft:physics": {},
@@ -355,84 +429,55 @@
         "is_pushable": true,
         "is_pushable_by_piston": true
       },
-      "minecraft:conditional_bandwidth_optimization": {}
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:behavior.avoid_mob_type": {
+        "entity_types": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "armadillo"
+                },
+                {
+                  "test": "enum_property",
+                  "subject": "other",
+                  "domain": "minecraft:armadillo_state",
+                  "value": "unrolled"
+                }
+              ]
+            },
+            "max_dist": 6,
+            "sprint_speed_multiplier": 1.2
+          }
+        ],
+        "priority": 2
+      }
     },
     "events": {
       "minecraft:entity_spawned": {
         "randomize": [
           {
-            "weight": 1,
             "randomize": [
               {
-                "weight": 80,
-                "filters": {
-                  "all_of": [
-                    {
-                      "test": "is_daytime",
-                      "value": false
-                    },
-                    {
-                      "test": "is_snow_covered",
-                      "value": true
-                    },
-                    {
-                      "test": "is_underground",
-                      "value": false
-                    }
-                  ]
-                },
-                "remove": {},
-                "add": {
-                  "component_groups": [
-                    "minecraft:spider_stray_jockey",
-                    "minecraft:spider_neutral"
-                  ]
-                }
+                "trigger": "minecraft:entity_spawned_with_biome_specific_jockey",
+                "weight": 80
               },
               {
-                "weight": 80,
-                "filters": {
-                  "test": "is_biome",
-                  "value": "the_nether"
-                },
-                "remove": {},
-                "add": {
-                  "component_groups": [
-                    "minecraft:spider_wither_jockey",
-                    "minecraft:spider_neutral"
-                  ]
-                }
-              },
-              {
-                "weight": 20,
-                "filters": {
-                  "all_of": [
-                    {
-                      "test": "is_daytime",
-                      "value": false
-                    },
-                    {
-                      "test": "is_underground",
-                      "value": true
-                    }
-                  ]
-                },
-                "remove": {},
-                "add": {
-                  "component_groups": [
-                    "minecraft:spider_jockey",
-                    "minecraft:spider_neutral"
-                  ]
-                }
+                "trigger": "minecraft:entity_spawned_with_default_jockey",
+                "weight": 20
               }
-            ]
+            ],
+            "weight": 99
           },
           {
-            "weight": 99,
-            "remove": {},
             "add": {
-              "component_groups": ["minecraft:spider_neutral"]
-            }
+              "component_groups": [
+                "minecraft:spider_neutral"
+              ]
+            },
+            "weight": 1
           }
         ]
       },
@@ -440,10 +485,14 @@
         "sequence": [
           {
             "remove": {
-              "component_groups": ["minecraft:spider_neutral"]
+              "component_groups": [
+                "minecraft:spider_neutral"
+              ]
             },
             "add": {
-              "component_groups": ["minecraft:spider_hostile"]
+              "component_groups": [
+                "minecraft:spider_hostile"
+              ]
             }
           },
           {
@@ -458,7 +507,9 @@
               ]
             },
             "add": {
-              "component_groups": ["minecraft:spider_poison_easy"]
+              "component_groups": [
+                "minecraft:spider_poison_easy"
+              ]
             }
           },
           {
@@ -473,7 +524,9 @@
               ]
             },
             "add": {
-              "component_groups": ["minecraft:spider_poison_normal"]
+              "component_groups": [
+                "minecraft:spider_poison_normal"
+              ]
             }
           },
           {
@@ -488,27 +541,37 @@
               ]
             },
             "add": {
-              "component_groups": ["minecraft:spider_poison_hard"]
+              "component_groups": [
+                "minecraft:spider_poison_hard"
+              ]
             }
           }
         ]
       },
       "minecraft:become_neutral": {
         "remove": {
-          "component_groups": ["minecraft:spider_hostile"]
+          "component_groups": [
+            "minecraft:spider_hostile"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:spider_neutral"]
+          "component_groups": [
+            "minecraft:spider_neutral"
+          ]
         }
       },
       "minecraft:become_angry": {
         "sequence": [
           {
             "remove": {
-              "component_groups": ["minecraft:spider_neutral"]
+              "component_groups": [
+                "minecraft:spider_neutral"
+              ]
             },
             "add": {
-              "component_groups": ["minecraft:spider_angry"]
+              "component_groups": [
+                "minecraft:spider_angry"
+              ]
             }
           },
           {
@@ -523,7 +586,9 @@
               ]
             },
             "add": {
-              "component_groups": ["minecraft:spider_poison_easy"]
+              "component_groups": [
+                "minecraft:spider_poison_easy"
+              ]
             }
           },
           {
@@ -538,7 +603,9 @@
               ]
             },
             "add": {
-              "component_groups": ["minecraft:spider_poison_normal"]
+              "component_groups": [
+                "minecraft:spider_poison_normal"
+              ]
             }
           },
           {
@@ -553,17 +620,142 @@
               ]
             },
             "add": {
-              "component_groups": ["minecraft:spider_poison_hard"]
+              "component_groups": [
+                "minecraft:spider_poison_hard"
+              ]
             }
           }
         ]
       },
       "minecraft:on_calm": {
         "remove": {
-          "component_groups": ["minecraft:spider_angry"]
+          "component_groups": [
+            "minecraft:spider_angry"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:spider_neutral"]
+          "component_groups": [
+            "minecraft:spider_neutral"
+          ]
+        }
+      },
+      "minecraft:entity_spawned_with_biome_specific_jockey": {
+        "first_valid": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_daytime",
+                  "value": false
+                },
+                {
+                  "test": "is_snow_covered",
+                  "value": true
+                },
+                {
+                  "test": "is_underground",
+                  "value": false
+                }
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "minecraft:spider_stray_jockey",
+                "minecraft:spider_neutral"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_daytime",
+                  "value": false
+                },
+                {
+                  "test": "is_underground",
+                  "value": false
+                },
+                {
+                  "any_of": [
+                    {
+                      "test": "has_biome_tag",
+                      "value": "swamp"
+                    },
+                    {
+                      "test": "has_biome_tag",
+                      "value": "mangrove_swamp"
+                    }
+                  ]
+                }
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "minecraft:spider_bogged_jockey",
+                "minecraft:spider_neutral"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "is_daytime",
+                  "value": false
+                },
+                {
+                  "test": "is_underground",
+                  "value": false
+                },
+                {
+                  "test": "has_biome_tag",
+                  "value": "desert"
+                }
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "minecraft:spider_parched_jockey",
+                "minecraft:spider_neutral"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "test": "has_biome_tag",
+              "value": "nether"
+            },
+            "add": {
+              "component_groups": [
+                "minecraft:spider_wither_jockey",
+                "minecraft:spider_neutral"
+              ]
+            }
+          },
+          {
+            "trigger": "minecraft:entity_spawned_with_default_jockey"
+          }
+        ]
+      },
+      "minecraft:entity_spawned_with_default_jockey": {
+        "filters": {
+          "any_of": [
+            {
+              "test": "is_daytime",
+              "value": false
+            },
+            {
+              "test": "is_underground",
+              "value": true
+            }
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minecraft:spider_jockey",
+            "minecraft:spider_neutral"
+          ]
         }
       }
     }

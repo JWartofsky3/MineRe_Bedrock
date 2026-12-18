@@ -7,7 +7,7 @@
     "tags": ["crafting_table"],
     "pattern": ["BBB", "BFB", "BBB"],
     "key": {
-      "B": "minecraft:blue_ice",
+      "B": "minecraft:ice_ball",
       "F": "minecraft:fire_charge"
     },
     "result": {

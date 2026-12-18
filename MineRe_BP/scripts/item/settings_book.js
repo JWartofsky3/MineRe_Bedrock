@@ -1,5 +1,5 @@
 import { ModalFormData } from "@minecraft/server-ui";
-import { getSettings, saveSettings } from "settings";
+import { getSettings, saveSettings } from "../settings.js";
 export const SettingsBook = {
   onUse(arg) {
     const player = arg.source;

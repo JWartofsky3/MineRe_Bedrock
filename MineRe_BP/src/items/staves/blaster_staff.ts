@@ -83,7 +83,7 @@ export const useBlasterStaff = (data: ItemUseBeforeEvent) => {
           y: source.location.y + 1.5 + source.getViewDirection().y * 1.5,
           z: source.location.z + source.getViewDirection().z * 1.5,
         };
-        let plasmaBolt = source.dimension.spawnEntity<string>(
+        let plasmaBolt = source.dimension.spawnEntity(
           "minere:plasma_bolt",
           loc,
         );

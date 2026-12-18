@@ -1,5 +1,5 @@
 import { system } from "@minecraft/server";
-import { isSolid } from "block/blockUtils";
+import { isSolid } from "../block/blockUtils.js";
 const LIFESPAN = 100;
 export function iceCharge(
   dimension,

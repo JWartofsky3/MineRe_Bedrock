@@ -5,10 +5,10 @@ import {
   BlockVolume,
   ItemComponentTypes,
 } from "@minecraft/server";
-import { Queue } from "util/queue";
-import { isValid, vector3ToString } from "util/vector3Functions";
-import { reduceDurability } from "./reduce_durability";
-import { customToolHandleDurability } from "./custom_tools";
+import { Queue } from "../util/queue.js";
+import { isValid, vector3ToString } from "../util/vector3Functions.js";
+import { reduceDurability } from "./reduce_durability.js";
+import { customToolHandleDurability } from "./custom_tools.js";
 // --- Constants (ADJUSTED FOR NON-SPREADING BEHAVIOR) ---
 // These control the overall bounding box of the tree from the origin block
 const LEAF_HORIZONTAL_DISTANCE = 12; // Maximum horizontal distance for leaves from the origin

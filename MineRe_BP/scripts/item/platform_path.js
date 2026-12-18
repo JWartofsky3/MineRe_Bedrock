@@ -1,5 +1,5 @@
 import { GameMode } from "@minecraft/server";
-import { replaceableBlocks } from "block/blockUtils";
+import { replaceableBlocks } from "../block/blockUtils.js";
 export const PlatformPath = {
   onUse(arg) {
     const player = arg.source;

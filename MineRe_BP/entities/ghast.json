@@ -7,7 +7,6 @@
       "is_spawnable": true,
       "is_summonable": true
     },
-
     "components": {
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:experience_reward": {
@@ -24,15 +23,15 @@
         "max": 10
       },
       "minecraft:collision_box": {
-        // The extra 0.02 prevents the Ghast from spawning in areas where it would suffocate.
         "width": 4.02,
-        "height": 4.0
+        "height": 4
       },
       "minecraft:movement": {
         "value": 0.03
       },
       "minecraft:navigation.float": {
-        "can_path_over_water": true
+        "can_path_over_water": true,
+        "using_door_annotation": true
       },
       "minecraft:behavior.float_wander": {
         "priority": 2,

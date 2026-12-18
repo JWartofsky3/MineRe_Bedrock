@@ -5,8 +5,8 @@ import {
   directionVector3,
   distVector3,
   randomVector3,
-} from "util/vector3Functions";
-import { DEFAULT_TICK } from "main";
+} from "../util/vector3Functions.js";
+import { DEFAULT_TICK } from "../main.js";
 export function rollWebAttack(spider, target, chance) {
   if (!spider || !target) {
     return;

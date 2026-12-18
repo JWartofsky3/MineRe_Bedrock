@@ -1,8 +1,8 @@
 import { EntityComponentTypes, world } from "@minecraft/server";
-import { getMainItem } from "item/item_utils";
-import { isFamily } from "mob/mob_utils";
-import { GOLD_XP_BONUS } from "settings";
-import { addVector3, randomVector3 } from "util/vector3Functions";
+import { getMainItem } from "../item/item_utils.js";
+import { isFamily } from "../mob/mob_utils.js";
+import { GOLD_XP_BONUS } from "../settings.js";
+import { addVector3, randomVector3 } from "../util/vector3Functions.js";
 const GOLD = 0.5;
 const COPPER = 0.1;
 const XP_VERTICAL_VELOCITY = 0.02;

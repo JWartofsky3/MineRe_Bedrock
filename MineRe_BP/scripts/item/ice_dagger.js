@@ -1,6 +1,6 @@
-import { checkCooldown } from "./item_utils";
-import { freezeEntity } from "entities/functions/freeze";
-import { isAlive } from "mob/mob_utils";
+import { checkCooldown } from "./item_utils.js";
+import { freezeEntity } from "../entities/functions/freeze.js";
+import { isAlive } from "../mob/mob_utils.js";
 export const IceDagger = {
   onHitEntity(arg) {
     if (!isAlive(arg.hitEntity)) {

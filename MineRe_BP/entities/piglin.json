@@ -82,7 +82,7 @@
         "minecraft:behavior.melee_box_attack": {
           "priority": 8,
           "horizontal_reach": 0.5,
-          "speed_multiplier": 1.0,
+          "speed_multiplier": 1,
           "track_target": true
         },
         "minecraft:attack": {
@@ -610,9 +610,17 @@
         "value": 32
       },
       "minecraft:shareables": {
+        "singular_pickup": true,
         "items": [
           {
             "item": "minecraft:golden_sword",
+            "priority": 2,
+            "admire": true,
+            "pickup_limit": 1,
+            "stored_in_inventory": true
+          },
+          {
+            "item": "minecraft:golden_spear",
             "priority": 2,
             "admire": true,
             "pickup_limit": 1,
@@ -641,13 +649,6 @@
           },
           {
             "item": "minecraft:golden_shovel",
-            "priority": 2,
-            "admire": true,
-            "pickup_limit": 1,
-            "stored_in_inventory": true
-          },
-          {
-            "item": "minecraft:golden_rail",
             "priority": 2,
             "admire": true,
             "pickup_limit": 1,
@@ -764,6 +765,13 @@
             "stored_in_inventory": true
           },
           {
+            "item": "minecraft:golden_nautilus_armor",
+            "priority": 2,
+            "admire": true,
+            "pickup_limit": 1,
+            "stored_in_inventory": true
+          },
+          {
             "item": "minecraft:crossbow",
             "priority": 2
           },
@@ -796,56 +804,60 @@
             "priority": 6
           },
           {
-            "item": "minecraft:leather_helmet",
+            "item": "minecraft:copper_helmet",
             "priority": 7
+          },
+          {
+            "item": "minecraft:leather_helmet",
+            "priority": 8
           },
           {
             "item": "minecraft:skull:0",
             "want_amount": 1,
             "surplus_amount": 1,
-            "priority": 8
+            "priority": 9
           },
           {
             "item": "minecraft:skull:1",
             "want_amount": 1,
             "surplus_amount": 1,
-            "priority": 8
+            "priority": 9
           },
           {
             "item": "minecraft:skull:2",
             "want_amount": 1,
             "surplus_amount": 1,
-            "priority": 8
+            "priority": 9
           },
           {
             "item": "minecraft:skull:3",
             "want_amount": 1,
             "surplus_amount": 1,
-            "priority": 8
+            "priority": 9
           },
           {
             "item": "minecraft:skull:4",
             "want_amount": 1,
             "surplus_amount": 1,
-            "priority": 8
+            "priority": 9
           },
           {
             "item": "minecraft:skull:5",
             "want_amount": 1,
             "surplus_amount": 1,
-            "priority": 8
+            "priority": 9
           },
           {
             "item": "minecraft:carved_pumpkin",
             "want_amount": 1,
             "surplus_amount": 1,
-            "priority": 8
+            "priority": 9
           },
           {
             "item": "minecraft:turtle_helmet",
             "want_amount": 1,
             "surplus_amount": 1,
-            "priority": 8
+            "priority": 9
           },
           {
             "item": "minecraft:netherite_chestplate",
@@ -864,12 +876,16 @@
             "priority": 6
           },
           {
-            "item": "minecraft:leather_chestplate",
+            "item": "minecraft:copper_chestplate",
             "priority": 7
           },
           {
+            "item": "minecraft:leather_chestplate",
+            "priority": 8
+          },
+          {
             "item": "minecraft:elytra",
-            "priority": 7
+            "priority": 8
           },
           {
             "item": "minecraft:netherite_leggings",
@@ -888,8 +904,12 @@
             "priority": 6
           },
           {
-            "item": "minecraft:leather_leggings",
+            "item": "minecraft:copper_leggings",
             "priority": 7
+          },
+          {
+            "item": "minecraft:leather_leggings",
+            "priority": 8
           },
           {
             "item": "minecraft:netherite_boots",
@@ -936,8 +956,12 @@
             "stored_in_inventory": true
           },
           {
-            "item": "minecraft:leather_boots",
+            "item": "minecraft:copper_boots",
             "priority": 7
+          },
+          {
+            "item": "minecraft:leather_boots",
+            "priority": 8
           },
           {
             "item": "minecraft:netherite_sword",
@@ -952,16 +976,51 @@
             "priority": 5
           },
           {
-            "item": "minecraft:stone_sword",
+            "item": "minecraft:copper_sword",
             "priority": 6
           },
           {
-            "item": "minecraft:wooden_sword",
+            "item": "minecraft:stone_sword",
             "priority": 7
           },
           {
-            "item": "minecraft:shield",
+            "item": "minecraft:wooden_sword",
+            "priority": 8
+          },
+          {
+            "item": "minecraft:netherite_spear",
+            "priority": 3
+          },
+          {
+            "item": "minecraft:diamond_spear",
+            "priority": 4
+          },
+          {
+            "item": "minecraft:iron_spear",
+            "priority": 5
+          },
+          {
+            "item": "minecraft:copper_spear",
+            "priority": 6
+          },
+          {
+            "item": "minecraft:stone_spear",
             "priority": 7
+          },
+          {
+            "item": "minecraft:wooden_spear",
+            "priority": 8
+          },
+          {
+            "item": "minecraft:shield",
+            "priority": 9
+          },
+          {
+            "item": "minecraft:golden_dandelion",
+            "priority": 2,
+            "admire": true,
+            "pickup_limit": 1,
+            "stored_in_inventory": true
           },
           {
             "item": "minecraft:gold_ingot",
@@ -971,7 +1030,13 @@
             "barter": true
           }
         ]
-      }
+      },
+      "minecraft:offspring": {
+        "offspring_pairs": {
+          "minecraft:piglin": "minecraft:piglin"
+        }
+      },
+      "minecraft:spawn_egg_interaction": {}
     },
     "events": {
       "minecraft:entity_spawned": {

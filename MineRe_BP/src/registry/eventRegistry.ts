@@ -10,8 +10,10 @@ import { HorseDieRemoveChestEvent } from "events/reaction/horseDieRemoveChest";
 import { BabySpawnMatchParentEvent } from "events/spawning/babySpawnMatchParent";
 import { PlayerInputEvent } from "events/player/playerInputEvent";
 import { BuildIndigonGolemEvent } from "events/spawning/buildIndigonGolem";
+import { registerIceMobFreezingImmunity } from "entities/functions/freeze";
 
 export function RegisterCustomEvents() {
+  registerIceMobFreezingImmunity();
   // spawn events
   new ReplacePlaceholderEntitiesEvent().register();
   new InfernoSpawnEvent().register();

@@ -185,6 +185,34 @@
         ],
         "volume": 1
       },
+      "minere:soul_stomp": {
+        "events": {
+          "ambient": "",
+          "attack": {
+            "pitch": [0.8, 1.2],
+            "sound": "mob.stomp.stone"
+          },
+          "death": {
+            "sound": "mob.stomp.stone",
+            "pitch": [0.7, 0.8],
+            "volume": 2
+          },
+          "hurt": {
+            "pitch": [0.8, 1.2],
+            "sound": "mob.stomp.stone"
+          },
+          "squish.big": {
+            "pitch": [0.64, 0.96],
+            "sound": "mob.stomp.sand"
+          },
+          "squish.small": {
+            "pitch": [0.64, 0.96],
+            "sound": "mob.stomp.sand"
+          }
+        },
+        "pitch": [0.8, 1.2],
+        "volume": 1
+      },
       "minere:queen_bee": {
         "events": {
           "ambient": {

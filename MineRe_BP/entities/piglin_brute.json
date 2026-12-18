@@ -8,7 +8,6 @@
       "is_summonable": true,
       "is_experimental": false
     },
-
     "component_groups": {
       "zombification_sensor": {
         "minecraft:environment_sensor": {
@@ -23,7 +22,6 @@
           }
         }
       },
-
       "start_zombification": {
         "minecraft:is_shaking": {},
         "minecraft:environment_sensor": {
@@ -45,7 +43,6 @@
           }
         }
       },
-
       "become_zombie": {
         "minecraft:transformation": {
           "into": "minecraft:zombie_pigman",
@@ -54,7 +51,6 @@
           "preserve_equipment": true
         }
       },
-
       "melee_unit": {
         "minecraft:behavior.melee_box_attack": {
           "priority": 4,
@@ -72,7 +68,6 @@
           "value": 1
         }
       },
-
       "angry": {
         "minecraft:angry": {
           "duration": 30,
@@ -80,9 +75,7 @@
           "broadcast_anger_on_attack": false,
           "broadcast_anger_on_being_attacked": true,
           "broadcast_range": 16,
-          "broadcast_targets": [
-            "piglin" // we want to broadcast to both normal piglins and piglin_brute
-          ],
+          "broadcast_targets": ["piglin"],
           "calm_event": {
             "event": "become_calm_event",
             "target": "self"
@@ -99,17 +92,16 @@
           },
           "angry_sound": "angry",
           "sound_interval": {
-            "range_min": 2.0,
-            "range_max": 5.0
+            "range_min": 2,
+            "range_max": 5
           }
         }
       },
-
       "alert_for_attack_targets": {
         "minecraft:behavior.nearest_prioritized_attackable_target": {
           "priority": 3,
-          "within_radius": 12.0,
-          "persist_time": 2.0,
+          "within_radius": 12,
+          "persist_time": 2,
           "must_see": true,
           "entity_types": [
             {
@@ -133,7 +125,6 @@
           ]
         }
       },
-
       "take_target_as_response_to_block_break": {
         "minecraft:behavior.nearest_attackable_target": {
           "priority": 3,
@@ -154,7 +145,7 @@
           "priority": 6,
           "interval": 200,
           "speed_multiplier": 0.6,
-          "goal_radius": 4.0,
+          "goal_radius": 4,
           "on_failed": [
             {
               "event": "go_back_to_spawn_failed",
@@ -164,7 +155,6 @@
         }
       }
     },
-
     "components": {
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:collision_box": {
@@ -179,7 +169,6 @@
       "minecraft:experience_reward": {
         "on_death": "query.last_hit_by_player ? 20 : 0"
       },
-
       "minecraft:on_target_acquired": {
         "event": "become_angry_event",
         "target": "self"
@@ -213,8 +202,9 @@
         "value": 0.35
       },
       "minecraft:navigation.walk": {
-        "can_path_over_water": true,
-        "can_open_doors": true
+        "can_open_doors": true,
+        "using_door_annotation": true,
+        "can_path_over_water": true
       },
       "minecraft:annotation.open_door": {},
       "minecraft:movement.basic": {},
@@ -284,7 +274,6 @@
         "value": 64
       }
     },
-
     "events": {
       "minecraft:entity_spawned": {
         "add": {

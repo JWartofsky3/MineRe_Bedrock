@@ -10,6 +10,7 @@ import {
   world,
 } from "@minecraft/server";
 import { findValidLocation } from "functions/area/findValidLocation";
+import { isInGeneratedStructure } from "functions/optionalEngineApis";
 
 const MAX_SPAWN_ATTEMPTS = 30;
 const MIN_SPAWN_DISTANCE = 8;
@@ -101,7 +102,7 @@ export const BossTotem: ItemCustomComponent = {
 
     system.runTimeout(() => {
       try {
-        const boss = dimension.spawnEntity<string>(
+        const boss = dimension.spawnEntity(
           definition.bossId,
           spawnLocation,
         );
@@ -145,10 +146,11 @@ function isInRequiredLocation(
   definition: BossTotemDefinition,
 ): boolean {
   try {
-    if (!!definition.structureId) {
-      if (!dimension.getGeneratedStructures(location).includes(definition.structureId)) {
-        return false;
-      }
+    if (
+      definition.structureId &&
+      !isInGeneratedStructure(dimension, location, definition.structureId)
+    ) {
+      return false;
     }
     if (definition.biomeTags !== undefined) {
       if (!dimension.getBiome(location).hasTags(definition.biomeTags)) {

@@ -3,9 +3,9 @@ import {
   EntityComponentTypes,
   EquipmentSlot,
 } from "@minecraft/server";
-import { reduceDurability } from "./reduce_durability";
-import { consumeXp } from "entities/functions/consumeXp";
-import { isFamilySet } from "mob/mob_utils";
+import { reduceDurability } from "./reduce_durability.js";
+import { consumeXp } from "../entities/functions/consumeXp.js";
+import { isFamilySet } from "../mob/mob_utils.js";
 const DURABILITY_COST = 4;
 const SHADOW_TIME_MIN = 5;
 const SHADOW_TIME_MAX = 20;

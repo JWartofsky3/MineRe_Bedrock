@@ -15,6 +15,8 @@ import {
   multiplyVector3Number,
   randomVector3,
 } from "util/vector3Functions";
+import { getBlockIfAvailable, isWithinBuildHeight } from "util/worldBounds";
+import { spawnParticleIfInBounds } from "particles/spawnParticleIfInBounds";
 
 export type ParticleWave = {
   index: number;
@@ -98,7 +100,8 @@ export function particleWave(options: ParticleWaveOptions) {
 
     emitParticles(options.dimension, particles, step.location);
 
-    if (options.soundEffect) {
+    const withinBuildHeight = isWithinBuildHeight(options.dimension, step.location.y);
+    if (withinBuildHeight && options.soundEffect) {
       options.dimension.playSound(
         options.soundEffect,
         step.location,
@@ -121,7 +124,7 @@ export function particleWave(options: ParticleWaveOptions) {
       options.onStart(step);
     }
 
-    if (options.effect) {
+    if (withinBuildHeight && options.effect) {
       options.effect(step);
     }
 
@@ -129,7 +132,7 @@ export function particleWave(options: ParticleWaveOptions) {
       options.onStep(step);
     }
 
-    if (options.entityOptions?.effect) {
+    if (withinBuildHeight && options.entityOptions?.effect) {
       const foundEntities = getStepEntities(options.dimension, step, options);
       for (let i = 0; i < foundEntities.length; i++) {
         const entity = foundEntities[i];
@@ -148,7 +151,7 @@ export function particleWave(options: ParticleWaveOptions) {
     }
 
     if (options.blockOptions?.effect) {
-      const block = options.dimension.getBlock(step.location);
+      const block = getBlockIfAvailable(options.dimension, step.location);
       if (block && block.isValid) {
         options.blockOptions.effect(block, step);
       }
@@ -183,7 +186,7 @@ function emitParticles(
 ) {
   for (let i = 0; i < particles.length; i++) {
     try {
-      dimension.spawnParticle(particles[i], location);
+      spawnParticleIfInBounds(dimension, particles[i], location);
     } catch (ignored) {
       // Skip invalid particle ids to keep the wave running.
     }
@@ -207,7 +210,7 @@ function emitParticleCloud(
     // Each cloud spawn gets one random particle choice and its own random position.
     const particle = particles[Math.floor(Math.random() * particles.length)];
     try {
-      dimension.spawnParticle(particle, cloudLocation);
+      spawnParticleIfInBounds(dimension, particle, cloudLocation);
     } catch (ignored) {
       // Skip invalid particle ids to keep the wave running.
     }

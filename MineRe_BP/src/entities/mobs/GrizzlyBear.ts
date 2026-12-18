@@ -5,11 +5,11 @@ import {
   EntityIsChestedComponent,
   EntityLoadAfterEvent,
   EntityMarkVariantComponent,
-  EquipmentSlot,
   ItemStack,
   PlayerInteractWithEntityAfterEvent,
 } from "@minecraft/server";
 import { BaseCustomEntity } from "entities/BaseCustomEntity";
+import { bodyEquipmentSlot } from "functions/optionalEngineApis";
 
 const GRIZZLY_BEAR_TYPE_ID = "minere:grizzly_bear";
 
@@ -36,7 +36,7 @@ export class GrizzlyBear extends BaseCustomEntity {
     const legacyArmorId = LEGACY_ARMOR_ID_BY_MARK_VARIANT.get(
       markVariant?.value,
     );
-    if (!legacyArmorId) {
+    if (!legacyArmorId || bodyEquipmentSlot === undefined) {
       return;
     }
 
@@ -47,8 +47,8 @@ export class GrizzlyBear extends BaseCustomEntity {
     const equipment = bear.getComponent(
       EntityComponentTypes.Equippable,
     ) as EntityEquippableComponent;
-    if (!equipment.getEquipment(EquipmentSlot.Body)) {
-      equipment.setEquipment(EquipmentSlot.Body, new ItemStack(legacyArmorId));
+    if (!equipment.getEquipment(bodyEquipmentSlot)) {
+      equipment.setEquipment(bodyEquipmentSlot, new ItemStack(legacyArmorId));
     }
 
     bear.triggerEvent("minere:refresh_bear_body_armor");

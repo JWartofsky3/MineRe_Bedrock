@@ -5,7 +5,7 @@ import {
 } from "@minecraft/server";
 import { Inferno } from "entities/bosses/inferno/Inferno";
 import { checkCooldown } from "./item_utils";
-import { freezeEntity } from "entities/functions/freeze";
+import { applyNativeFreezing, freezeEntity } from "entities/functions/freeze";
 import { isAlive } from "mob/mob_utils";
 import { spawnParticleCloud } from "particles/particleCloud";
 
@@ -24,6 +24,7 @@ export const IceDagger: ItemCustomComponent = {
     target.addEffect("slowness", 160, {
       amplifier: 0,
     });
+    applyNativeFreezing(target);
     if (!checkCooldown(arg.itemStack, arg.attackingEntity)) {
       return;
     }

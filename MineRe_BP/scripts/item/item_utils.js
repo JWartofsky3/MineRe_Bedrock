@@ -4,7 +4,7 @@ import {
   ItemComponentTypes,
   EquipmentSlot,
 } from "@minecraft/server";
-import { isAlive } from "mob/mob_utils";
+import { isAlive } from "../mob/mob_utils.js";
 export function findAnyPlanks(container) {
   for (let i = 0; i < container.size; i++) {
     const item = container.getItem(i);

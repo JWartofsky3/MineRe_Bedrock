@@ -6,8 +6,8 @@ import {
   EquipmentSlot,
   GameMode,
 } from "@minecraft/server";
-import { multiplyVector3Number } from "util/vector3Functions";
-import { reduceDurability } from "./reduce_durability";
+import { multiplyVector3Number } from "../util/vector3Functions.js";
+import { reduceDurability } from "./reduce_durability.js";
 export const useBlasterStaff = (data) => {
   const itemStack = data.itemStack;
   const source = data.source;

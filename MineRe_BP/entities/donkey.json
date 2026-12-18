@@ -12,7 +12,7 @@
         "minecraft:is_baby": {},
         "minecraft:scale_by_age": {
           "start_scale": 0.5,
-          "end_scale": 1.0
+          "end_scale": 1
         },
         "minecraft:ageable": {
           "duration": 1200,
@@ -53,10 +53,9 @@
         },
         "minecraft:behavior.follow_parent": {
           "priority": 4,
-          "speed_multiplier": 1.0
+          "speed_multiplier": 1
         }
       },
-
       "minecraft:donkey_adult": {
         "minecraft:experience_reward": {
           "on_bred": "Math.Random(1,7)",
@@ -71,23 +70,30 @@
         },
         "minecraft:behavior.breed": {
           "priority": 2,
-          "speed_multiplier": 1.0
+          "speed_multiplier": 1
         }
       },
-
       "minecraft:donkey_wild": {
         "minecraft:rideable": {
           "seat_count": 1,
-          "family_types": ["player", "zombie"],
+          "family_types": [
+            "player",
+            "zombie",
+            "baby_undead"
+          ],
           "interact_text": "action.interact.mount",
           "seats": {
-            "position": [0.0, 0.925, -0.2]
+            "position": [
+              0,
+              0.925,
+              -0.2
+            ]
           }
         },
         "minecraft:behavior.mount_pathing": {
           "priority": 2,
           "speed_multiplier": 1.5,
-          "target_dist": 0.0,
+          "target_dist": 0,
           "track_target": true
         },
         "minecraft:tamemount": {
@@ -144,7 +150,6 @@
           }
         }
       },
-
       "minecraft:donkey_tamed": {
         "minecraft:is_tamed": {},
         "minecraft:equippable": {
@@ -152,7 +157,9 @@
             {
               "slot": 0,
               "item": "saddle",
-              "accepted_items": ["saddle"],
+              "accepted_items": [
+                "saddle"
+              ],
               "on_equip": {
                 "event": "minecraft:donkey_saddled"
               },
@@ -204,10 +211,16 @@
         "minecraft:rideable": {
           "seat_count": 1,
           "crouching_skip_interact": true,
-          "family_types": ["player"],
+          "family_types": [
+            "player"
+          ],
           "interact_text": "action.interact.ride.horse",
           "seats": {
-            "position": [0.0, 0.925, -0.2]
+            "position": [
+              0,
+              0.925,
+              -0.2
+            ]
           }
         },
         "minecraft:behavior.player_ride_tamed": {},
@@ -216,7 +229,9 @@
           "container_type": "horse"
         },
         "minecraft:breedable": {
-          "parent_centric_attribute_blending": ["minecraft:health"],
+          "parent_centric_attribute_blending": [
+            "minecraft:health"
+          ],
           "require_tame": true,
           "inherit_tamed": false,
           "breeds_with": [
@@ -237,7 +252,11 @@
               }
             }
           ],
-          "breed_items": ["golden_carrot", "golden_apple", "appleEnchanted"]
+          "breed_items": [
+            "golden_carrot",
+            "golden_apple",
+            "appleEnchanted"
+          ]
         }
       },
       "minecraft:donkey_unchested": {
@@ -310,7 +329,6 @@
           ]
         }
       },
-
       "minecraft:donkey_chested": {
         "minecraft:is_chested": {},
         "minecraft:interact": {
@@ -353,18 +371,19 @@
           ]
         }
       },
-
       "minecraft:donkey_saddled": {
         "minecraft:is_saddled": {},
         "minecraft:input_ground_controlled": {},
         "minecraft:can_power_jump": {}
       }
     },
-
     "components": {
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:type_family": {
-        "family": ["donkey", "mob"]
+        "family": [
+          "donkey",
+          "mob"
+        ]
       },
       "minecraft:breathable": {
         "total_supply": 15,
@@ -409,9 +428,9 @@
         "value": 0.5
       },
       "minecraft:leashable": {
-        "soft_distance": 4.0,
-        "hard_distance": 6.0,
-        "max_distance": 10.0
+        "soft_distance": 4,
+        "hard_distance": 6,
+        "max_distance": 10
       },
       "minecraft:balloonable": {},
       "minecraft:healable": {
@@ -451,8 +470,8 @@
       },
       "minecraft:behavior.float": {
         "priority": 0,
-        "chance_per_tick_to_float": 1.0,
-        "time_under_water_to_dismount_passengers": 2.0
+        "chance_per_tick_to_float": 1,
+        "time_under_water_to_dismount_passengers": 2
       },
       "minecraft:behavior.panic": {
         "priority": 1,
@@ -461,7 +480,11 @@
       "minecraft:behavior.tempt": {
         "priority": 5,
         "speed_multiplier": 1.2,
-        "items": ["golden_apple", "appleEnchanted", "golden_carrot"]
+        "items": [
+          "golden_apple",
+          "appleEnchanted",
+          "golden_carrot"
+        ]
       },
       "minecraft:behavior.random_stroll": {
         "priority": 6,
@@ -469,7 +492,7 @@
       },
       "minecraft:behavior.look_at_player": {
         "priority": 7,
-        "look_distance": 6.0,
+        "look_distance": 6,
         "probability": 0.02
       },
       "minecraft:behavior.random_look_around": {
@@ -480,9 +503,21 @@
         "is_pushable": true,
         "is_pushable_by_piston": true
       },
-      "minecraft:conditional_bandwidth_optimization": {}
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:buoyant": {
+        "base_buoyancy": 1,
+        "apply_gravity": false,
+        "can_auto_step_from_liquid": true,
+        "movement_type": "bobbing",
+        "liquid_blocks": [
+          "minecraft:water",
+          "minecraft:flowing_water",
+          "minecraft:lava",
+          "minecraft:flowing_lava"
+        ]
+      },
+      "minecraft:ambient_sound_interval": {}
     },
-
     "events": {
       "minecraft:entity_spawned": {
         "randomize": [
@@ -498,21 +533,25 @@
           {
             "weight": 20,
             "add": {
-              "component_groups": ["minecraft:donkey_baby"]
+              "component_groups": [
+                "minecraft:donkey_baby"
+              ]
             }
           }
         ]
       },
-
       "minecraft:entity_born": {
         "add": {
-          "component_groups": ["minecraft:donkey_baby"]
+          "component_groups": [
+            "minecraft:donkey_baby"
+          ]
         }
       },
-
       "minecraft:on_tame": {
         "remove": {
-          "component_groups": ["minecraft:donkey_wild"]
+          "component_groups": [
+            "minecraft:donkey_wild"
+          ]
         },
         "add": {
           "component_groups": [
@@ -521,10 +560,11 @@
           ]
         }
       },
-
       "minecraft:ageable_grow_up": {
         "remove": {
-          "component_groups": ["minecraft:donkey_baby"]
+          "component_groups": [
+            "minecraft:donkey_baby"
+          ]
         },
         "add": {
           "component_groups": [
@@ -533,24 +573,30 @@
           ]
         }
       },
-
       "minecraft:on_chest": {
         "remove": {
-          "component_groups": ["minecraft:donkey_unchested"]
+          "component_groups": [
+            "minecraft:donkey_unchested"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:donkey_chested"]
+          "component_groups": [
+            "minecraft:donkey_chested"
+          ]
         }
       },
-
       "minecraft:donkey_saddled": {
         "add": {
-          "component_groups": ["minecraft:donkey_saddled"]
+          "component_groups": [
+            "minecraft:donkey_saddled"
+          ]
         }
       },
       "minecraft:donkey_unsaddled": {
         "remove": {
-          "component_groups": ["minecraft:donkey_saddled"]
+          "component_groups": [
+            "minecraft:donkey_saddled"
+          ]
         }
       }
     }

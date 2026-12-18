@@ -3,8 +3,8 @@ import {
   ItemComponentTypes,
   EntityComponentTypes,
 } from "@minecraft/server";
-import { reduceDurability } from "./reduce_durability";
-import { addVector3, randomVector3 } from "util/vector3Functions";
+import { reduceDurability } from "./reduce_durability.js";
+import { addVector3, randomVector3 } from "../util/vector3Functions.js";
 const UP_DURATION = 20;
 const LEVITATION_AMPLIFIER = 9;
 const SLOW_FALLING_DELAY = 30;

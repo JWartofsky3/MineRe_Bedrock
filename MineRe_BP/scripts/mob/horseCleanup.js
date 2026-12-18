@@ -4,7 +4,7 @@ import {
   EntityComponentTypes,
   ItemStack,
 } from "@minecraft/server";
-import { getItem } from "../item/item_utils";
+import { getItem } from "../item/item_utils.js";
 export const horseRemoveChest = (data) => {
   if (data.deadEntity.typeId !== "minecraft:horse") {
     return;

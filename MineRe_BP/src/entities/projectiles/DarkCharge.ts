@@ -24,7 +24,9 @@ import {
 import { BaseCustomEntity } from "entities/BaseCustomEntity";
 import { getHealth, isAlive, isFamily } from "entities/utilities/common";
 import { particleWave } from "particles/particleWave";
+import { spawnParticleIfInBounds } from "particles/spawnParticleIfInBounds";
 import { distVector3 } from "util/vector3Functions";
+import { getBlockIfAvailable, isWithinBuildHeight } from "util/worldBounds";
 import { throwEntity } from "entities/functions/throw";
 
 const DARK_CHARGE_TYPE_ID = "minere:dark_charge";
@@ -195,6 +197,9 @@ export function triggerDarkChargeEffect(
   powerLevel = 0,
   punchLevel = 0,
 ): void {
+  if (!isWithinBuildHeight(dimension, location.y)) {
+    return;
+  }
   const radius = options.radius ?? RADIUS;
   const verticalRadius = options.verticalRadius ?? VERTICAL_RADIUS;
   spawnDarkFieldRings(dimension, location, radius);
@@ -260,7 +265,7 @@ function spawnDarkFieldRings(
     Math.max(1, Math.floor(radius)),
   );
   for (let ringIndex = 0; ringIndex < ringCount; ringIndex++) {
-    dimension.spawnParticle(DARK_FIELD_PARTICLE_IDS[ringIndex], location);
+    spawnParticleIfInBounds(dimension, DARK_FIELD_PARTICLE_IDS[ringIndex], location);
   }
 }
 
@@ -308,7 +313,7 @@ function affectEntities(
         (1 - horizontalDistance / radius) *
         damageMultiplier +
       powerLevel;
-    dimension.spawnParticle(DARK_PARTICLE_ID, entity.location);
+    spawnParticleIfInBounds(dimension, DARK_PARTICLE_ID, entity.location);
     if (isFamily(entity, "corrupted")) {
       const health = getHealth(entity);
       health.setCurrentValue(
@@ -477,8 +482,12 @@ function getConvertedBlockType(
 }
 
 function tryPlaceFireAbove(block: Block, chance: number): void {
-  const blockAbove = block.above();
-  if (Math.random() < chance && blockAbove?.isValid && blockAbove.isAir) {
+  if (Math.random() >= chance) {
+    return;
+  }
+  const { x, y, z } = block.location;
+  const blockAbove = getBlockIfAvailable(block.dimension, { x, y: y + 1, z });
+  if (blockAbove?.isValid && blockAbove.isAir) {
     blockAbove.setType("minecraft:fire");
   }
 }

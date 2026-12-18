@@ -63,8 +63,8 @@
           "weight": 5,
           "functions": [
             {
-              "function": "set_data",
-              "data": 22
+              "function": "set_potion",
+              "id": "strong_healing"
             }
           ]
         },
@@ -74,8 +74,8 @@
           "weight": 5,
           "functions": [
             {
-              "function": "set_data",
-              "data": 22
+              "function": "set_potion",
+              "id": "strong_healing"
             }
           ]
         },

@@ -1,32 +1,32 @@
-import { PhasedEnderPearl } from "item/phased_ender_pearl";
-import { EnderStrike } from "item/ender_strike";
-import { fireflyLamp } from "block/firefly_lamp";
-import { IceDagger } from "item/ice_dagger";
-import { VenomShank } from "item/venom_shank";
-import { customOre } from "block/custom_ore";
-import { teleporter } from "block/teleporter";
-import { Treecapitator } from "item/treecapitator";
+import { PhasedEnderPearl } from "./item/phased_ender_pearl.js";
+import { EnderStrike } from "./item/ender_strike.js";
+import { fireflyLamp } from "./block/firefly_lamp.js";
+import { IceDagger } from "./item/ice_dagger.js";
+import { VenomShank } from "./item/venom_shank.js";
+import { customOre } from "./block/custom_ore.js";
+import { teleporter } from "./block/teleporter.js";
+import { Treecapitator } from "./item/treecapitator.js";
 import {
   CustomAxe,
   CustomSword,
   CustomShovel,
   CustomPickaxe,
   CustomHoe,
-} from "item/custom_tools";
-import { RoyalJelly } from "item/royal_jelly";
-import { Illumina } from "item/illumina";
-import { PlatformPath } from "item/platform_path";
-import { ghostPot } from "block/ghost_pot";
-import { Windforce } from "item/windforce";
-import { Firebrand } from "item/firebrand";
-import { Darkheart } from "item/darkheart";
-import { ElixirOfExperience } from "item/elixir_of_experience";
-import { SettingsBook } from "item/settings_book";
-import { Helper0 } from "item/helpers/helper0";
-import { Helper1 } from "item/helpers/helper1";
-import { Helper2 } from "item/helpers/helper2";
-import { Ghostwalker } from "item/ghostwalker";
-import { despawnBlock } from "block/despawnBlock";
+} from "./item/custom_tools.js";
+import { RoyalJelly } from "./item/royal_jelly.js";
+import { Illumina } from "./item/illumina.js";
+import { PlatformPath } from "./item/platform_path.js";
+import { ghostPot } from "./block/ghost_pot.js";
+import { Windforce } from "./item/windforce.js";
+import { Firebrand } from "./item/firebrand.js";
+import { Darkheart } from "./item/darkheart.js";
+import { ElixirOfExperience } from "./item/elixir_of_experience.js";
+import { SettingsBook } from "./item/settings_book.js";
+import { Helper0 } from "./item/helpers/helper0.js";
+import { Helper1 } from "./item/helpers/helper1.js";
+import { Helper2 } from "./item/helpers/helper2.js";
+import { Ghostwalker } from "./item/ghostwalker.js";
+import { despawnBlock } from "./block/despawnBlock.js";
 export function registerItems(data) {
   data.itemComponentRegistry.registerCustomComponent(
     "minere:elixir_of_experience",

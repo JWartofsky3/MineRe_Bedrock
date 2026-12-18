@@ -33,7 +33,6 @@
         }
       }
     },
-
     "component_groups": {
       "minecraft:wolf_baby": {
         "minecraft:is_baby": {},
@@ -67,7 +66,6 @@
           "speed_multiplier": 1.25
         }
       },
-
       "minecraft:wolf_adult": {
         "minecraft:experience_reward": {
           "on_bred": "Math.Random(1,7)",
@@ -105,7 +103,6 @@
           ]
         }
       },
-
       "minecraft:wolf_angry": {
         "minecraft:angry": {
           "duration": 25,
@@ -120,13 +117,18 @@
         "minecraft:on_target_acquired": {},
         "minecraft:rideable": {
           "seat_count": 1,
-          "family_types": ["zombie"],
+          "family_types": [
+            "zombie"
+          ],
           "seats": {
-            "position": [0.0, 0.675, -0.1]
+            "position": [
+              0,
+              0.675,
+              -0.1
+            ]
           }
         }
       },
-
       "minecraft:wolf_wild": {
         "minecraft:behavior.avoid_mob_type": {
           "priority": 3,
@@ -233,13 +235,18 @@
         },
         "minecraft:rideable": {
           "seat_count": 1,
-          "family_types": ["zombie"],
+          "family_types": [
+            "zombie"
+          ],
           "seats": {
-            "position": [0.0, 0.675, -0.1]
+            "position": [
+              0,
+              0.675,
+              -0.1
+            ]
           }
         }
       },
-
       "minere:wolf_following": {
         "minecraft:behavior.follow_owner": {
           "priority": 6,
@@ -248,7 +255,6 @@
           "stop_distance": 2
         }
       },
-
       "minere:wolf_go_home": {
         "minecraft:home": {},
         "minecraft:behavior.go_home": {
@@ -260,20 +266,17 @@
           "priority": 1
         }
       },
-
       "minecraft:wolf_increased_max_health": {
         "minecraft:health": {
           "value": 40,
           "max": 40
         }
       },
-
       "minecraft:on_tame_collar_color": {
         "minecraft:color": {
           "value": 14
         }
       },
-
       "minecraft:wolf_tame": {
         "minecraft:is_tamed": {},
         "minecraft:attack": {
@@ -284,7 +287,7 @@
         },
         "minecraft:behavior.breed": {
           "priority": 2,
-          "speed_multiplier": 1.0
+          "speed_multiplier": 1
         },
         "minecraft:behavior.owner_hurt_target": {
           "priority": 2
@@ -324,7 +327,9 @@
                     "operator": ">",
                     "value": 12
                   },
-                  { "test": "is_panicking" }
+                  {
+                    "test": "is_panicking"
+                  }
                 ]
               },
               {
@@ -334,7 +339,9 @@
                     "operator": ">",
                     "value": 24
                   },
-                  { "test": "has_target" }
+                  {
+                    "test": "has_target"
+                  }
                 ]
               }
             ]
@@ -352,7 +359,6 @@
           "interact_text": "action.interact.dye"
         }
       },
-
       "minecraft:wolf_armorable": {
         "minecraft:interact": {
           "interactions": [
@@ -493,7 +499,11 @@
                       "subject": "other",
                       "value": "player"
                     },
-                    { "test": "is_owner", "subject": "other", "value": true }
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    }
                   ],
                   "any_of": [
                     {
@@ -514,67 +524,57 @@
           ]
         }
       },
-
       "minecraft:wolf_pale": {
         "minecraft:variant": {
           "value": 0
         }
       },
-
       "minecraft:wolf_ashen": {
         "minecraft:variant": {
           "value": 1
         }
       },
-
       "minecraft:wolf_black": {
         "minecraft:variant": {
           "value": 2
         }
       },
-
       "minecraft:wolf_chestnut": {
         "minecraft:variant": {
           "value": 3
         }
       },
-
       "minecraft:wolf_rusty": {
         "minecraft:variant": {
           "value": 4
         }
       },
-
       "minecraft:wolf_snowy": {
         "minecraft:variant": {
           "value": 5
         }
       },
-
       "minecraft:wolf_spotted": {
         "minecraft:variant": {
           "value": 6
         }
       },
-
       "minecraft:wolf_striped": {
         "minecraft:variant": {
           "value": 7
         }
       },
-
       "minecraft:wolf_woods": {
         "minecraft:variant": {
           "value": 8
         }
       }
     },
-
     "components": {
       "minecraft:leashable": {
-        "soft_distance": 4.0,
-        "hard_distance": 6.0,
-        "max_distance": 10.0,
+        "soft_distance": 4,
+        "hard_distance": 6,
+        "max_distance": 10,
         "on_leash": {
           "event": "minecraft:on_leash",
           "target": "self"
@@ -590,7 +590,10 @@
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:nameable": {},
       "minecraft:type_family": {
-        "family": ["wolf", "mob"]
+        "family": [
+          "wolf",
+          "mob"
+        ]
       },
       "minecraft:breathable": {
         "total_supply": 15,
@@ -624,11 +627,7 @@
       "minecraft:navigation.walk": {
         "can_path_over_water": true,
         "avoid_damage_blocks": true,
-        "blocks_to_avoid": [
-          {
-            "name": "minecraft:powder_snow"
-          }
-        ]
+        "using_door_annotation": true
       },
       "minecraft:movement.basic": {},
       "minecraft:jump.static": {},
@@ -723,9 +722,6 @@
       "minecraft:environment_sensor": {
         "triggers": [
           {
-            // Pre 1.20.70, we overwrote the "health" attribute in "wolf_tame". In 1.20.70, we tweaked its values. As attributes are applied
-            // to pre-existing runtime entities only after composition changes, this alone wouldn't have affected old Wolves. To ensure all
-            // Wolves receive the adjustment, we now overwrite the "health" attribute via a separate component group, applying it at runtime.
             "filters": {
               "all_of": [
                 {
@@ -742,8 +738,6 @@
             "event": "minecraft:increase_max_health"
           },
           {
-            // We apply "wolf_armorable" this way instead of reacting to "ageable_grow_up" and "on_tame" as that will fail if
-            // the events are emittied in the same tick. Moreover, this takes care of upgrading pre-existing adult tame Wolves.
             "filters": {
               "all_of": [
                 {
@@ -811,17 +805,20 @@
       },
       "minecraft:behavior.look_at_player": {
         "priority": 6,
-        "target_distance": 6.0,
+        "target_distance": 6,
         "probability": 0.02
       },
       "minecraft:behavior.random_stroll": {
         "priority": 8,
-        "speed_multiplier": 1.0
+        "speed_multiplier": 1
       },
       "minecraft:behavior.beg": {
         "priority": 9,
         "look_distance": 8,
-        "look_time": [2, 4],
+        "look_time": [
+          2,
+          4
+        ],
         "items": [
           "bone",
           "porkchop",
@@ -838,9 +835,19 @@
           "rabbit",
           "cooked_rabbit"
         ]
+      },
+      "minecraft:ambient_sound_interval": {
+        "event_name": "ambient",
+        "event_names": [
+          {
+            "condition": "query.is_baby",
+            "event_name": "ambient.baby"
+          }
+        ],
+        "range": 16,
+        "value": 6
       }
     },
-
     "events": {
       "minecraft:entity_spawned": {
         "sequence": [
@@ -848,7 +855,6 @@
             "trigger": "minecraft:spawn_wild_baby_or_adult"
           },
           {
-            // Pale Wolf: every non-cold Taiga, except Old Growth Pine Taiga and Old Growth Spruce Taiga.
             "filters": {
               "all_of": [
                 {
@@ -873,11 +879,12 @@
               ]
             },
             "add": {
-              "component_groups": ["minecraft:wolf_pale"]
+              "component_groups": [
+                "minecraft:wolf_pale"
+              ]
             }
           },
           {
-            // Ashen Wolf: every cold Taiga.
             "filters": {
               "all_of": [
                 {
@@ -891,11 +898,12 @@
               ]
             },
             "add": {
-              "component_groups": ["minecraft:wolf_ashen"]
+              "component_groups": [
+                "minecraft:wolf_ashen"
+              ]
             }
           },
           {
-            // Black Wolf: Old Growth Pine Taiga only.
             "filters": {
               "all_of": [
                 {
@@ -918,11 +926,12 @@
               ]
             },
             "add": {
-              "component_groups": ["minecraft:wolf_black"]
+              "component_groups": [
+                "minecraft:wolf_black"
+              ]
             }
           },
           {
-            // Chestnut Wolf: Old Growth Spruce Taiga only.
             "filters": {
               "all_of": [
                 {
@@ -944,51 +953,56 @@
               ]
             },
             "add": {
-              "component_groups": ["minecraft:wolf_chestnut"]
+              "component_groups": [
+                "minecraft:wolf_chestnut"
+              ]
             }
           },
           {
-            // Rusty Wolf: every Jungle, which is broader than the variant's spawn rule.
             "filters": {
               "test": "has_biome_tag",
               "value": "jungle"
             },
             "add": {
-              "component_groups": ["minecraft:wolf_rusty"]
+              "component_groups": [
+                "minecraft:wolf_rusty"
+              ]
             }
           },
           {
-            // Snowy Wolf: Grove only.
             "filters": {
               "test": "has_biome_tag",
               "value": "grove"
             },
             "add": {
-              "component_groups": ["minecraft:wolf_snowy"]
+              "component_groups": [
+                "minecraft:wolf_snowy"
+              ]
             }
           },
           {
-            // Spotted Wolf: every Savanna, which is broader than the variant's spawn rule.
             "filters": {
               "test": "has_biome_tag",
               "value": "savanna"
             },
             "add": {
-              "component_groups": ["minecraft:wolf_spotted"]
+              "component_groups": [
+                "minecraft:wolf_spotted"
+              ]
             }
           },
           {
-            // Striped Wolf: every Badland, which is broader than the variant's spawn rule.
             "filters": {
               "test": "has_biome_tag",
               "value": "mesa"
             },
             "add": {
-              "component_groups": ["minecraft:wolf_striped"]
+              "component_groups": [
+                "minecraft:wolf_striped"
+              ]
             }
           },
           {
-            // Woods Wolf: Forest only.
             "filters": {
               "all_of": [
                 {
@@ -1023,79 +1037,88 @@
               ]
             },
             "add": {
-              "component_groups": ["minecraft:wolf_woods"]
+              "component_groups": [
+                "minecraft:wolf_woods"
+              ]
             }
           }
         ]
       },
-
       "minecraft:entity_born": {
         "trigger": "minecraft:spawn_tame_baby"
       },
-
       "minecraft:spawn_wild_pale": {
         "add": {
-          "component_groups": ["minecraft:wolf_pale"]
+          "component_groups": [
+            "minecraft:wolf_pale"
+          ]
         },
         "trigger": "minecraft:spawn_wild_baby_or_adult"
       },
-
       "minecraft:spawn_wild_ashen": {
         "add": {
-          "component_groups": ["minecraft:wolf_ashen"]
+          "component_groups": [
+            "minecraft:wolf_ashen"
+          ]
         },
         "trigger": "minecraft:spawn_wild_baby_or_adult"
       },
-
       "minecraft:spawn_wild_black": {
         "add": {
-          "component_groups": ["minecraft:wolf_black"]
+          "component_groups": [
+            "minecraft:wolf_black"
+          ]
         },
         "trigger": "minecraft:spawn_wild_baby_or_adult"
       },
-
       "minecraft:spawn_wild_chestnut": {
         "add": {
-          "component_groups": ["minecraft:wolf_chestnut"]
+          "component_groups": [
+            "minecraft:wolf_chestnut"
+          ]
         },
         "trigger": "minecraft:spawn_wild_baby_or_adult"
       },
-
       "minecraft:spawn_wild_rusty": {
         "add": {
-          "component_groups": ["minecraft:wolf_rusty"]
+          "component_groups": [
+            "minecraft:wolf_rusty"
+          ]
         },
         "trigger": "minecraft:spawn_wild_baby_or_adult"
       },
-
       "minecraft:spawn_wild_snowy": {
         "add": {
-          "component_groups": ["minecraft:wolf_snowy"]
+          "component_groups": [
+            "minecraft:wolf_snowy"
+          ]
         },
         "trigger": "minecraft:spawn_wild_baby_or_adult"
       },
-
       "minecraft:spawn_wild_spotted": {
         "add": {
-          "component_groups": ["minecraft:wolf_spotted"]
+          "component_groups": [
+            "minecraft:wolf_spotted"
+          ]
         },
         "trigger": "minecraft:spawn_wild_baby_or_adult"
       },
-
       "minecraft:spawn_wild_striped": {
         "add": {
-          "component_groups": ["minecraft:wolf_striped"]
+          "component_groups": [
+            "minecraft:wolf_striped"
+          ]
         },
         "trigger": "minecraft:spawn_wild_baby_or_adult"
       },
-
       "minecraft:spawn_wild_woods": {
         "add": {
-          "component_groups": ["minecraft:wolf_woods"]
+          "component_groups": [
+            "minecraft:wolf_woods"
+          ]
         },
         "trigger": "minecraft:spawn_wild_baby_or_adult"
       },
-
       "minecraft:spawn_wild_baby_or_adult": {
         "sequence": [
           {
@@ -1112,21 +1135,24 @@
           }
         ]
       },
-
       "minecraft:spawn_wild_baby": {
         "add": {
-          "component_groups": ["minecraft:wolf_baby", "minecraft:wolf_wild"]
+          "component_groups": [
+            "minecraft:wolf_baby",
+            "minecraft:wolf_wild"
+          ]
         },
         "trigger": "minecraft:randomize_sound_variant"
       },
-
       "minecraft:spawn_wild_adult": {
         "add": {
-          "component_groups": ["minecraft:wolf_adult", "minecraft:wolf_wild"]
+          "component_groups": [
+            "minecraft:wolf_adult",
+            "minecraft:wolf_wild"
+          ]
         },
         "trigger": "minecraft:randomize_sound_variant"
       },
-
       "minecraft:spawn_tame_baby": {
         "add": {
           "component_groups": [
@@ -1137,7 +1163,6 @@
         },
         "trigger": "minecraft:randomize_sound_variant"
       },
-
       "minecraft:spawn_tame_adult": {
         "add": {
           "component_groups": [
@@ -1148,28 +1173,35 @@
         },
         "trigger": "minecraft:randomize_sound_variant"
       },
-
       "minecraft:ageable_grow_up": {
         "remove": {
-          "component_groups": ["minecraft:wolf_baby"]
+          "component_groups": [
+            "minecraft:wolf_baby"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:wolf_adult"]
+          "component_groups": [
+            "minecraft:wolf_adult"
+          ]
         }
       },
-
       "minecraft:ageable_set_baby": {
         "remove": {
-          "component_groups": ["minecraft:wolf_adult"]
+          "component_groups": [
+            "minecraft:wolf_adult"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:wolf_baby"]
+          "component_groups": [
+            "minecraft:wolf_baby"
+          ]
         }
       },
-
       "minecraft:on_tame": {
         "remove": {
-          "component_groups": ["minecraft:wolf_wild"]
+          "component_groups": [
+            "minecraft:wolf_wild"
+          ]
         },
         "add": {
           "component_groups": [
@@ -1179,43 +1211,50 @@
           ]
         }
       },
-
       "minecraft:increase_max_health": {
         "add": {
-          "component_groups": ["minecraft:wolf_increased_max_health"]
+          "component_groups": [
+            "minecraft:wolf_increased_max_health"
+          ]
         },
         "set_property": {
           "minecraft:has_increased_max_health": true
         }
       },
-
       "minecraft:become_angry": {
         "remove": {
-          "component_groups": ["minecraft:wolf_wild"]
+          "component_groups": [
+            "minecraft:wolf_wild"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:wolf_angry"]
+          "component_groups": [
+            "minecraft:wolf_angry"
+          ]
         }
       },
-
       "minecraft:on_calm": {
         "remove": {
-          "component_groups": ["minecraft:wolf_angry"]
+          "component_groups": [
+            "minecraft:wolf_angry"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:wolf_wild"]
+          "component_groups": [
+            "minecraft:wolf_wild"
+          ]
         }
       },
-
       "minecraft:become_armorable": {
         "add": {
-          "component_groups": ["minecraft:wolf_armorable"]
+          "component_groups": [
+            "minecraft:wolf_armorable"
+          ]
         },
         "set_property": {
           "minecraft:is_armorable": true
         }
       },
-
       "minecraft:randomize_sound_variant": {
         "randomize": [
           {
@@ -1262,22 +1301,28 @@
           }
         ]
       },
-
       "minere:go_play": {
         "remove": {
-          "component_groups": ["minere:wolf_following"]
+          "component_groups": [
+            "minere:wolf_following"
+          ]
         },
         "add": {
-          "component_groups": ["minere:wolf_go_home"]
+          "component_groups": [
+            "minere:wolf_go_home"
+          ]
         }
       },
-
       "minere:follow": {
         "remove": {
-          "component_groups": ["minere:wolf_go_home"]
+          "component_groups": [
+            "minere:wolf_go_home"
+          ]
         },
         "add": {
-          "component_groups": ["minere:wolf_following"]
+          "component_groups": [
+            "minere:wolf_following"
+          ]
         }
       }
     }

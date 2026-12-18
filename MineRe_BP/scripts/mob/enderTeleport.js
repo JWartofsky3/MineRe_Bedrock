@@ -1,6 +1,6 @@
 import { world, system, EntityComponentTypes } from "@minecraft/server";
-import { spawnParticleCloud } from "particles/particleCloud";
-import { addVector3, randomVector3 } from "util/vector3Functions";
+import { spawnParticleCloud } from "../particles/particleCloud.js";
+import { addVector3, randomVector3 } from "../util/vector3Functions.js";
 export const enderRandomTeleport = (target, dist, chance, delay) => {
   if (Math.random() > chance) {
     return;

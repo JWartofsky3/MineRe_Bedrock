@@ -6,7 +6,6 @@
       "is_spawnable": true,
       "is_summonable": true
     },
-
     "component_groups": {
       "minecraft:player_created": {
         "minecraft:behavior.hurt_by_target": {
@@ -33,8 +32,16 @@
           "entity_types": {
             "filters": {
               "any_of": [
-                { "test": "is_family", "subject": "other", "value": "mob" },
-                { "test": "is_family", "subject": "other", "value": "player" }
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "mob"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                }
               ]
             }
           }
@@ -50,7 +57,6 @@
         }
       }
     },
-
     "components": {
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:type_family": {
@@ -138,15 +144,15 @@
         }
       },
       "minecraft:knockback_resistance": {
-        "value": 1.0
+        "value": 1
       },
       "minecraft:leashable": {
-        "soft_distance": 4.0,
-        "hard_distance": 6.0,
-        "max_distance": 10.0
+        "soft_distance": 4,
+        "hard_distance": 6,
+        "max_distance": 10
       },
       "minecraft:balloonable": {
-        "mass": 2.0
+        "mass": 2
       },
       "minecraft:preferred_path": {
         "max_fall_blocks": 1,
@@ -324,7 +330,7 @@
       },
       "minecraft:behavior.target_when_pushed": {
         "priority": 1,
-        "percent_chance": 5.0,
+        "percent_chance": 5,
         "entity_types": [
           {
             "filters": {
@@ -356,7 +362,12 @@
       "minecraft:behavior.offer_flower": {
         "priority": 5,
         "filters": {
-          "all_of": [{ "test": "is_daytime", "value": true }]
+          "all_of": [
+            {
+              "test": "is_daytime",
+              "value": true
+            }
+          ]
         }
       },
       "minecraft:behavior.random_stroll": {
@@ -366,7 +377,7 @@
       },
       "minecraft:behavior.look_at_player": {
         "priority": 7,
-        "look_distance": 6.0,
+        "look_distance": 6,
         "probability": 0.02
       },
       "minecraft:behavior.random_look_around": {
@@ -376,7 +387,6 @@
         "priority": 3,
         "must_reach": true,
         "must_see": true,
-
         "entity_types": [
           {
             "filters": {
@@ -434,9 +444,18 @@
       "minecraft:follow_range": {
         "value": 64
       },
-      "minecraft:conditional_bandwidth_optimization": {}
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:apply_knockback_rules": {
+        "presets": [
+          {
+            "horizontal_power": 0.52,
+            "vertical_power": 0.39,
+            "vertical_velocity_cap": 0.8
+          }
+        ]
+      },
+      "minecraft:leashable_to": {}
     },
-
     "events": {
       "minecraft:from_player": {
         "add": {

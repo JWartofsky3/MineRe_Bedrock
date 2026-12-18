@@ -1,6 +1,6 @@
 import { world, GameMode } from "@minecraft/server";
-import { isAlive } from "mob/mob_utils";
-import { distVector3 } from "util/vector3Functions";
+import { isAlive } from "../mob/mob_utils.js";
+import { distVector3 } from "../util/vector3Functions.js";
 export const BOSS_TARGET_ID = "minere:boss_target";
 const MAX_TARGET_DISTANCE = 64;
 export function SetBossTarget(boss, target) {

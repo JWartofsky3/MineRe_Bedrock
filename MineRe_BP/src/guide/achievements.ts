@@ -139,6 +139,14 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
     rewardItems: [],
   },
   {
+    id: "terminated",
+    title: "guide.minere.achievement.defeat_corrupted_indigon_golem.title",
+    objective: "guide.minere.achievement.defeat_corrupted_indigon_golem.objective",
+    iconPath: "textures/guide/golems/corrupted_indigon_golem",
+    experience: 100,
+    rewardItems: [],
+  },
+  {
     id: "discover_all_monsters",
     title: "guide.minere.achievement.discover_all_monsters.title",
     objective: "guide.minere.achievement.discover_all_monsters.objective",
@@ -218,6 +226,7 @@ const TAMING_ACHIEVEMENTS = new Map<string, string>([
 const DEFEAT_ACHIEVEMENTS = new Map<string, string>([
   ["minere:inferno", "into_fire"],
   ["minere:glacier", "frozen"],
+  ["minere:corrupted_indigon_golem", "terminated"],
   ["minere:demon", "defeat_demon"],
   ["minere:vampire", "defeat_vampire"],
 ]);

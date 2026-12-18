@@ -1,5 +1,5 @@
 {
-  "format_version": "1.19.20",
+  "format_version": "1.26.50",
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:phantom",
@@ -23,7 +23,10 @@
           "max": 50
         },
         "minecraft:attack": {
-          "damage": [9, 13]
+          "damage": [
+            9,
+            13
+          ]
         }
       },
       "minere:big_phantom": {
@@ -41,7 +44,10 @@
           "max": 26
         },
         "minecraft:attack": {
-          "damage": [8, 9]
+          "damage": [
+            8,
+            9
+          ]
         }
       }
     },
@@ -51,7 +57,12 @@
         "on_death": "query.last_hit_by_player?5:0"
       },
       "minecraft:type_family": {
-        "family": ["phantom", "undead", "monster", "mob"]
+        "family": [
+          "phantom",
+          "undead",
+          "monster",
+          "mob"
+        ]
       },
       "minecraft:loot": {
         "table": "loot_tables/entities/phantom.json"
@@ -78,10 +89,8 @@
       "minecraft:physics": {
         "has_gravity": false
       },
-      "minecraft:pushable": {
-        "is_pushable": true,
-        "is_pushable_by_piston": true
-      },
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
       "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:game_event_movement_tracking": {
         "emit_flap": true
@@ -175,7 +184,7 @@
         "priority": 2,
         "damage_reach": 0.15,
         "speed_multiplier": 1.5,
-        "delay_range": [5, 10]
+        "delay_range": { "min": 5, "max": 10 }
       },
       "minecraft:behavior.circle_around_anchor": {
         "priority": 3,
@@ -184,10 +193,16 @@
         "height_adjustment_chance": 0.002857,
         "goal_radius": 1,
         "angle_change": 15,
-        "radius_range": [5, 15],
-        "height_offset_range": [-4, 5],
-        "height_above_target_range": [20, 40],
+        "radius_range": { "min": 5, "max": 15 },
+        "height_offset_range": { "min": -4, "max": 5 },
+        "height_above_target_range": { "min": 20, "max": 40 },
         "speed_multiplier": 1
+      },
+      "minecraft:freezing_immune": {},
+      "minecraft:mob_effect_immunity": {
+        "mob_effects": [
+          "freezing"
+        ]
       }
     },
     "events": {
@@ -199,13 +214,17 @@
           {
             "weight": 3,
             "add": {
-              "component_groups": ["minere:big_phantom"]
+              "component_groups": [
+                "minere:big_phantom"
+              ]
             }
           },
           {
             "weight": 1,
             "add": {
-              "component_groups": ["minere:colossal_phantom"]
+              "component_groups": [
+                "minere:colossal_phantom"
+              ]
             }
           }
         ]

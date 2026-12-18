@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "build": "tsc --noEmitOnError && tsc-alias --resolve-full-paths",
+    "typecheck": "tsc --noEmit",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -10,14 +12,16 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@minecraft/server": "^2.3.0-beta.1.26.50-preview.27",
-    "@minecraft/server-ui": "^2.11.0-beta.1.26.50-preview.27",
-    "@minecraft/vanilla-data": "^1.26.40",
+    "@minecraft/server": "2.12.0",
+    "@minecraft/server-ui": "2.4.0",
+    "@minecraft/vanilla-data": "1.26.70",
     "csv-parser": "^3.2.0",
     "prettier": "^3.2.5",
     "url": "^0.11.4"
   },
   "devDependencies": {
-    "@types/node": "^24.1.0"
+    "@types/node": "^24.1.0",
+    "tsc-alias": "1.8.16",
+    "typescript": "5.9.3"
   }
 }

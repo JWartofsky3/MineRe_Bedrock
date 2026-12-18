@@ -7,11 +7,11 @@ import {
   oceanRuinBlocks,
   ruinedPortalBlocks,
   shipwreckBlocks,
-} from "block/blockUtils";
-import { distVector3 } from "util/vector3Functions";
-import { isUnderground } from "./mob_utils";
-import { isDay } from "weather/world_utils";
-import { REDUCE_DAYLIGHT_DROWNED } from "settings";
+} from "../block/blockUtils.js";
+import { distVector3 } from "../util/vector3Functions.js";
+import { isUnderground } from "./mob_utils.js";
+import { isDay } from "../weather/world_utils.js";
+import { REDUCE_DAYLIGHT_DROWNED } from "../settings.js";
 const DENSITY_DISTANCE = 128;
 const placeholderMap = new Map();
 // ---------------- SPAWN RULES ---------------------

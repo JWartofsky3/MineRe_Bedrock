@@ -24,16 +24,8 @@
     "textures": "minere:enderon_block",
     "sound": "stone"
   },
-  "minere:activated_enderon_block": {
-    "textures": "minere:activated_enderon_block",
-    "sound": "stone"
-  },
   "minere:ender_sorter": {
     "textures": "minere:ender_sorter",
-    "sound": "metal"
-  },
-  "minere:ender_sorter_off": {
-    "textures": "minere:ender_sorter_off",
     "sound": "metal"
   },
   "minere:indigon_block": {

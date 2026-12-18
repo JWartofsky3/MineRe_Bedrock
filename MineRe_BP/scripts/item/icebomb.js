@@ -1,7 +1,7 @@
 import { system } from "@minecraft/server";
-import { freezeEntity } from "mob/freeze";
-import { spawnParticleCloud } from "particles/particleCloud";
-import { iceCharge } from "./ice_charge";
+import { freezeEntity } from "../mob/freeze.js";
+import { spawnParticleCloud } from "../particles/particleCloud.js";
+import { iceCharge } from "./ice_charge.js";
 const RADIUS = 7;
 const DURATION = 16;
 export const ice_bomb = (data) => {

@@ -1,5 +1,5 @@
 import { GameMode } from "@minecraft/server";
-import { reduceDurability } from "./reduce_durability";
+import { reduceDurability } from "./reduce_durability.js";
 export function handleItemDurability(player, itemAfter) {
   if (player.getGameMode() === GameMode.Creative) {
     return;

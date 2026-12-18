@@ -4,8 +4,14 @@
     "description": {
       "identifier": "minere:indigon_ingot_from_dark_charge"
     },
-    "tags": ["crafting_table"],
-    "pattern": ["DDD", "DID", "DDD"],
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "DDD",
+      "DID",
+      "DDD"
+    ],
     "key": {
       "D": {
         "item": "minere:dark_charge"
@@ -16,6 +22,11 @@
     },
     "result": {
       "item": "minere:indigon_ingot"
-    }
+    },
+    "unlock": [
+      {
+        "item": "minere:dark_charge"
+      }
+    ]
   }
 }

@@ -18,7 +18,6 @@
           "value": 0.3
         }
       },
-
       "minecraft:enderman_angry": {
         "minecraft:angry": {
           "duration": 25,
@@ -35,7 +34,6 @@
           "horizontal_reach": 0.5
         }
       },
-
       "minecraft:enderman_angry_search": {
         "minecraft:angry": {
           "duration": 30,
@@ -65,9 +63,43 @@
             }
           ]
         }
+      },
+      "minecraft:riding": {
+        "minecraft:environment_sensor": {
+          "triggers": {
+            "filters": {
+              "test": "is_riding",
+              "subject": "self",
+              "operator": "==",
+              "value": false
+            },
+            "event": "minecraft:stopped_riding"
+          }
+        }
+      },
+      "minecraft:not_riding": {
+        "minecraft:environment_sensor": {
+          "triggers": {
+            "filters": {
+              "test": "is_riding",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "event": "minecraft:started_riding"
+          }
+        },
+        "minecraft:teleport": {
+          "random_teleports": true,
+          "max_random_teleport_time": 30,
+          "random_teleport_cube": [32, 32, 32],
+          "target_distance": 16,
+          "target_teleport_chance": 0.05,
+          "light_teleport_chance": 0.05,
+          "teleports_on_projectile_hit": true
+        }
       }
     },
-
     "components": {
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:experience_reward": {
@@ -134,9 +166,9 @@
         "light_teleport_chance": 0.05
       },
       "minecraft:lookat": {
-        "search_radius": 64.0,
+        "search_radius": 64,
         "set_target": true,
-        "look_cooldown": 5.0,
+        "look_cooldown": 5,
         "filters": {
           "all_of": [
             {
@@ -184,12 +216,12 @@
       },
       "minecraft:behavior.random_stroll": {
         "priority": 7,
-        "speed_multiplier": 1.0
+        "speed_multiplier": 1
       },
       "minecraft:behavior.look_at_player": {
         "priority": 8,
-        "look_distance": 8.0,
-        "probability": 8.0
+        "look_distance": 8,
+        "probability": 8
       },
       "minecraft:behavior.random_look_around": {
         "priority": 8
@@ -210,17 +242,100 @@
       },
       "minecraft:conditional_bandwidth_optimization": {
         "default_values": {
-          "max_optimized_distance": 80.0,
+          "max_optimized_distance": 80,
           "max_dropped_ticks": 10,
           "use_motion_prediction_hints": true
         }
       },
       "minecraft:variable_max_auto_step": {
-        "base_value": 1.0625, // 1 block + 1 pixel
-        "jump_prevented_value": 0.5625 // 0.5 blocks + 1 pixel
+        "base_value": 1.0625,
+        "jump_prevented_value": 0.5625
+      },
+      "minecraft:looked_at": {
+        "search_radius": 64,
+        "set_target": "once_and_stop_scanning",
+        "find_players_only": true,
+        "min_looked_at_duration": 0.25,
+        "filters": {
+          "test": "has_equipment",
+          "domain": "head",
+          "subject": "other",
+          "operator": "not",
+          "value": "carved_pumpkin"
+        }
+      },
+      "minecraft:behavior.place_block": {
+        "priority": 10,
+        "xz_range": {
+          "min": -1,
+          "max": 1
+        },
+        "y_range": {
+          "min": 0,
+          "max": 2
+        },
+        "chance": 0.0005
+      },
+      "minecraft:behavior.take_block": {
+        "priority": 11,
+        "xz_range": {
+          "min": -2,
+          "max": 2
+        },
+        "y_range": {
+          "min": 0,
+          "max": 3
+        },
+        "chance": 0.05,
+        "blocks": [
+          "dirt",
+          "grass_block",
+          "podzol",
+          "coarse_dirt",
+          "mycelium",
+          "dirt_with_roots",
+          "moss_block",
+          "pale_moss_block",
+          "muddy_mangrove_roots",
+          "mud",
+          "sand",
+          "red_sand",
+          "gravel",
+          "brown_mushroom",
+          "red_mushroom",
+          "tnt",
+          "cactus",
+          "cactus_flower",
+          "clay",
+          "pumpkin",
+          "carved_pumpkin",
+          "melon_block",
+          "crimson_fungus",
+          "crimson_nylium",
+          "crimson_roots",
+          "warped_fungus",
+          "warped_nylium",
+          "warped_roots",
+          "dandelion",
+          "open_eyeblossom",
+          "closed_eyeblossom",
+          "poppy",
+          "blue_orchid",
+          "allium",
+          "azure_bluet",
+          "red_tulip",
+          "orange_tulip",
+          "white_tulip",
+          "pink_tulip",
+          "oxeye_daisy",
+          "cornflower",
+          "lily_of_the_valley",
+          "wither_rose",
+          "torchflower",
+          "golden_dandelion"
+        ]
       }
     },
-
     "events": {
       "minecraft:entity_spawned": {
         "remove": {},
@@ -253,6 +368,22 @@
         },
         "add": {
           "component_groups": ["minecraft:enderman_angry_search"]
+        }
+      },
+      "minecraft:started_riding": {
+        "add": {
+          "component_groups": ["minecraft:riding"]
+        },
+        "remove": {
+          "component_groups": ["minecraft:not_riding"]
+        }
+      },
+      "minecraft:stopped_riding": {
+        "add": {
+          "component_groups": ["minecraft:not_riding"]
+        },
+        "remove": {
+          "component_groups": ["minecraft:riding"]
         }
       }
     }

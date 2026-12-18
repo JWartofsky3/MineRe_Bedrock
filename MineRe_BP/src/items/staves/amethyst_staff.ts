@@ -140,7 +140,7 @@ function shootAmethystProjectile(
     y: source.location.y + 1.5 + source.getViewDirection().y * 1.5,
     z: source.location.z + source.getViewDirection().z * 1.5,
   };
-  const projectile = source.dimension.spawnEntity<string>(
+  const projectile = source.dimension.spawnEntity(
     "minere:amethyst_projectile",
     loc,
   );

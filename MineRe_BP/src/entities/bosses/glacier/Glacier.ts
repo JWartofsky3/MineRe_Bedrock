@@ -3,6 +3,7 @@ import {
   Entity,
   EntityComponentTypes,
   EntityDamageCause,
+  EntityHitEntityAfterEvent,
   EntityHurtAfterEvent,
   EntityQueryOptions,
   Vector3,
@@ -12,6 +13,7 @@ import {
 import { isSolid } from "block/blockUtils";
 import { BaseCustomEntity } from "entities/BaseCustomEntity";
 import { isOffCooldown } from "entities/functions/checkCooldown";
+import { applyNativeFreezing } from "entities/functions/freeze";
 import { throwEntity } from "entities/functions/throw";
 import { freezeArea } from "functions/freezeArea";
 import { isAlive } from "mob/mob_utils";
@@ -191,6 +193,10 @@ export class Glacier extends BaseCustomEntity {
         });
       }, ROAR_PROPERTIES.ACTIVATION_DELAY);
     }
+  }
+
+  onEntityHitEntity(data: EntityHitEntityAfterEvent): void {
+    applyNativeFreezing(data.hitEntity);
   }
 
   private getWeightsForDistance(distance: number): Map<GlacierMode, number> {

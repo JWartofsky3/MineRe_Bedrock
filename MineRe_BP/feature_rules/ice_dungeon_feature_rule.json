@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.20",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "minere:ice_dungeon_feature_rule",
+      "places_feature": "minere:ice_dungeon_feature"
+    },
+    "conditions": {
+      "placement_pass": "after_underground_pass",
+      "minecraft:biome_filter": {
+        "test": "has_biome_tag",
+        "operator": "==",
+        "value": "ice_caves"
+      }
+    },
+    "distribution": {
+      "iterations": 1,
+      "x": {
+        "distribution": "uniform",
+        "extent": [0, 16]
+      },
+      "y": {
+        "extent": [0, "query.heightmap(variable.worldx, variable.worldz) - 8"],
+        "distribution": "uniform"
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [0, 16]
+      },
+      "scatter_chance": {
+        "numerator": 1,
+        "denominator": 50
+      }
+    }
+  }
+}

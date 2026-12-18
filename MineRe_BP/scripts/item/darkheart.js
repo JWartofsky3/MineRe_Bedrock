@@ -1,4 +1,4 @@
-import { lifesteal } from "entities/functions/lifesteal";
+import { lifesteal } from "../entities/functions/lifesteal.js";
 const LIFESTEAL = 1.0;
 const LIFESTEAL_KILL = 3.0;
 export const Darkheart = {

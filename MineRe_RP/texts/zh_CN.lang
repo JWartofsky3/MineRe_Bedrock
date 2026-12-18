@@ -392,3 +392,11 @@ guide.minere.entity.penguin.spawning.2=Stony Shore
 guide.minere.entity.penguin.tame.0=Cod
 guide.minere.entity.penguin.breed.0=Cod Bucket
 guide.minere.entity.penguin.drops.0=Cod: 0-2
+
+guide.minere.section.vanilla_tweaks=原版调整
+guide.minere.vanilla_tweaks.monsters.title=怪物
+guide.minere.vanilla_tweaks.monsters.body=• 骷髅和蜘蛛最远能在 24 格外发现玩家。\n• 僵尸、尸壳和蜘蛛攻击时移动更快，造成的伤害也更高。尸壳和凋灵骷髅的生命值也更高。\n• 骷髅生成时可能携带近战武器。骷髅、流浪者、沼骸和焦骷髅有时会在射击后向侧面移动。\n• 有些幻翼体型更大，实力也更强。\n• 被末影人击中或被末影龙近身击中时，你可能会被传送一小段距离。\n• 恶魂受到的弹射物伤害更低。
+guide.minere.vanilla_tweaks.animals.title=动物
+guide.minere.vanilla_tweaks.animals.body=• 对已驯服的猫或狼使用木棍，可以让它在附近自由走动。\n• 马和骆驼能携带物品。给驴、骡或羊驼装上箱子后，它们的储物空间更大。\n• 嗅探兽会在繁茂洞穴、沼泽和红树林沼泽中生成。它们能挖出种子和小宝物。\n• 北极熊更耐打，并会掉落皮革。
+guide.minere.vanilla_tweaks.world.title=世界
+guide.minere.vanilla_tweaks.world.body=• 钻石矿石生成得略少一些，暴露在空气中的比例更高。即使在山地生物群系之外，绿宝石矿石也能形成大型矿脉。\n• 许多树木会长得更高。\n• 部分结构中的箱子和试炼密室的奖励包含 MineRe 物品。\n• 一些村民使用绿宝石碎片或钻石碎片进行交易。\n• 末地外岛的风暴会带来闪电，也可能生成末影幻翼。\n• 生命值的自然恢复速度更慢。牛奶和炖菜能恢复生命值。

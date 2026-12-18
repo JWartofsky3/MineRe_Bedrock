@@ -3,8 +3,8 @@ import {
   EntityComponentTypes,
   system,
 } from "@minecraft/server";
-import { reduceDurability } from "./reduce_durability";
-import { multiplyVector3Number, rotateVectorY } from "util/vector3Functions";
+import { reduceDurability } from "./reduce_durability.js";
+import { multiplyVector3Number, rotateVectorY } from "../util/vector3Functions.js";
 const DURABILITY_COST = 2;
 export const Windforce = {
   onHitEntity(arg) {

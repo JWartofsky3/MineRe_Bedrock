@@ -88,7 +88,7 @@ export const GUIDE_CREATURES: readonly GuideCreature[] = [
 
 export const GUIDE_DISCOVERY_TOTALS: Record<DiscoveryCategory, number> = {
   animals: 16,
-  golems: 2,
+  golems: GOLEMS.length,
   monsters: 25,
   bosses: 2,
 };

@@ -13,7 +13,7 @@
         "minecraft:input_ground_controlled": {},
         "minecraft:dash": {
           "cooldown_time": 2.75,
-          "horizontal_momentum": 20.0,
+          "horizontal_momentum": 20,
           "vertical_momentum": 0.6
         },
         "minecraft:behavior.player_ride_tamed": {}
@@ -46,7 +46,9 @@
             {
               "slot": 0,
               "item": "saddle",
-              "accepted_items": ["saddle"],
+              "accepted_items": [
+                "saddle"
+              ],
               "on_equip": {
                 "event": "minecraft:camel_saddled"
               },
@@ -97,7 +99,7 @@
         },
         "minecraft:behavior.breed": {
           "priority": 2,
-          "speed_multiplier": 1.0
+          "speed_multiplier": 1
         },
         "minecraft:experience_reward": {
           "on_bred": "Math.Random(1,7)",
@@ -115,24 +117,36 @@
               }
             }
           ],
-          "breed_items": ["cactus"]
+          "breed_items": [
+            "cactus"
+          ]
         },
         "minecraft:rideable": {
           "seat_count": 2,
           "crouching_skip_interact": true,
           "pull_in_entities": true,
-          "family_types": ["player"],
+          "family_types": [
+            "player"
+          ],
           "interact_text": "action.interact.ride.horse",
           "seats": [
             {
               "min_rider_count": 0,
               "max_rider_count": 2,
-              "position": [0.0, 1.905, 0.5]
+              "position": [
+                0,
+                1.905,
+                0.5
+              ]
             },
             {
               "min_rider_count": 1,
               "max_rider_count": 2,
-              "position": [0.0, 1.905, -0.5]
+              "position": [
+                0,
+                1.905,
+                -0.5
+              ]
             }
           ]
         }
@@ -170,13 +184,16 @@
         ]
       },
       "minecraft:leashable": {
-        "soft_distance": 4.0,
-        "hard_distance": 6.0,
-        "max_distance": 10.0
+        "soft_distance": 4,
+        "hard_distance": 6,
+        "max_distance": 10
       },
       "minecraft:balloonable": {},
       "minecraft:type_family": {
-        "family": ["camel", "mob"]
+        "family": [
+          "camel",
+          "mob"
+        ]
       },
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:breathable": {
@@ -221,8 +238,8 @@
       "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:behavior.float": {
         "priority": 0,
-        "chance_per_tick_to_float": 1.0,
-        "time_under_water_to_dismount_passengers": 2.0
+        "chance_per_tick_to_float": 1,
+        "time_under_water_to_dismount_passengers": 2
       },
       "minecraft:behavior.panic": {
         "priority": 1,
@@ -232,7 +249,9 @@
         "priority": 3,
         "speed_multiplier": 2.5,
         "can_tempt_vertically": true,
-        "items": ["cactus"]
+        "items": [
+          "cactus"
+        ]
       },
       "minecraft:behavior.random_look_around_and_sit": {
         "priority": 4,
@@ -253,7 +272,7 @@
       },
       "minecraft:behavior.look_at_player": {
         "priority": 7,
-        "target_distance": 6.0,
+        "target_distance": 6,
         "probability": 0.02
       },
       "minecraft:behavior.random_look_around": {
@@ -263,6 +282,17 @@
         "base_value": 1.5625,
         "controlled_value": 1.5625,
         "jump_prevented_value": 0.5625
+      },
+      "minecraft:collision_box": {
+        "width": 1.7,
+        "height": 2.375
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "fall",
+          "deals_damage": "yes",
+          "damage_modifier": -4
+        }
       }
     },
     "events": {
@@ -296,36 +326,52 @@
       },
       "minecraft:ageable_grow_up": {
         "remove": {
-          "component_groups": ["minecraft:camel_baby"]
+          "component_groups": [
+            "minecraft:camel_baby"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:camel_adult"]
+          "component_groups": [
+            "minecraft:camel_adult"
+          ]
         }
       },
       "minecraft:camel_saddled": {
         "add": {
-          "component_groups": ["minecraft:camel_saddled"]
+          "component_groups": [
+            "minecraft:camel_saddled"
+          ]
         }
       },
       "minecraft:camel_unsaddled": {
         "remove": {
-          "component_groups": ["minecraft:camel_saddled"]
+          "component_groups": [
+            "minecraft:camel_saddled"
+          ]
         }
       },
       "minecraft:start_sitting": {
         "add": {
-          "component_groups": ["minecraft:camel_sitting"]
+          "component_groups": [
+            "minecraft:camel_sitting"
+          ]
         },
         "remove": {
-          "component_groups": ["minecraft:camel_standing"]
+          "component_groups": [
+            "minecraft:camel_standing"
+          ]
         }
       },
       "minecraft:stop_sitting": {
         "add": {
-          "component_groups": ["minecraft:camel_standing"]
+          "component_groups": [
+            "minecraft:camel_standing"
+          ]
         },
         "remove": {
-          "component_groups": ["minecraft:camel_sitting"]
+          "component_groups": [
+            "minecraft:camel_sitting"
+          ]
         }
       }
     }

@@ -7,7 +7,6 @@
       "is_spawnable": true,
       "is_summonable": true
     },
-
     "component_groups": {
       "minere:persistent": {
         "minecraft:persistent": {}
@@ -17,14 +16,14 @@
           "priority": 5,
           "celebration_sound": "celebrate",
           "sound_interval": {
-            "range_min": 2.0,
-            "range_max": 7.0
+            "range_min": 2,
+            "range_max": 7
           },
           "jump_interval": {
-            "range_min": 1.0,
+            "range_min": 1,
             "range_max": 3.5
           },
-          "duration": 30.0,
+          "duration": 30,
           "on_celebration_end_event": {
             "event": "minecraft:stop_celebrating",
             "target": "self"
@@ -34,9 +33,9 @@
       "minecraft:ranged_attack": {
         "minecraft:behavior.ranged_attack": {
           "priority": 4,
-          "attack_interval_min": 1.0,
-          "attack_interval_max": 1.0,
-          "attack_radius": 15.0
+          "attack_interval_min": 1,
+          "attack_interval_max": 1,
+          "attack_radius": 15
         },
         "minecraft:shooter": {
           "def": "minecraft:arrow"
@@ -87,14 +86,14 @@
           "table": "loot_tables/entities/pillager_raid.json"
         },
         "minecraft:ambient_sound_interval": {
-          "value": 2.0,
-          "range": 4.0,
+          "value": 2,
+          "range": 4,
           "event_name": "ambient.in.raid"
         },
         "minecraft:behavior.move_to_village": {
           "priority": 5,
-          "speed_multiplier": 1.0,
-          "goal_radius": 2.0
+          "speed_multiplier": 1,
+          "goal_radius": 2
         }
       },
       "minecraft:raid_persistence": {
@@ -110,7 +109,7 @@
           "slot_drop_chance": [
             {
               "slot": "slot.armor.chest",
-              "drop_chance": 1.0
+              "drop_chance": 1
             }
           ]
         },
@@ -136,7 +135,7 @@
           "slot_drop_chance": [
             {
               "slot": "slot.armor.chest",
-              "drop_chance": 1.0
+              "drop_chance": 1
             }
           ]
         },
@@ -203,7 +202,6 @@
         }
       }
     },
-
     "components": {
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:experience_reward": {
@@ -251,9 +249,9 @@
         "items": [
           {
             "item": "minecraft:banner:15",
-            "want_amount": 1,
+            "priority": 0,
             "surplus_amount": 1,
-            "priority": 0
+            "want_amount": 1
           }
         ]
       },
@@ -261,7 +259,8 @@
         "value": 0.35
       },
       "minecraft:navigation.walk": {
-        "can_path_over_water": true
+        "can_path_over_water": true,
+        "using_door_annotation": true
       },
       "minecraft:movement.basic": {},
       "minecraft:jump.static": {},
@@ -313,12 +312,16 @@
         "priority": 2,
         "must_see": true,
         "reselect_targets": true,
-        "within_radius": 16.0,
+        "within_radius": 16,
         "entity_types": [
           {
             "filters": {
               "any_of": [
-                { "test": "is_family", "subject": "other", "value": "player" },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                },
                 {
                   "test": "is_family",
                   "subject": "other",
@@ -364,7 +367,7 @@
         "priority": 7,
         "max_dist": 3,
         "goal_radius": 2,
-        "speed_multiplier": 1.0
+        "speed_multiplier": 1
       },
       "minecraft:behavior.random_stroll": {
         "priority": 8,
@@ -378,7 +381,6 @@
         "priority": 10
       }
     },
-
     "events": {
       "minecraft:entity_spawned": {
         "add": {
@@ -438,33 +440,54 @@
         }
       },
       "minecraft:melee_mode": {
-        "remove": { "component_groups": ["minecraft:ranged_attack"] },
-        "add": { "component_groups": ["minecraft:melee_attack"] }
+        "remove": {
+          "component_groups": ["minecraft:ranged_attack"]
+        },
+        "add": {
+          "component_groups": ["minecraft:melee_attack"]
+        }
       },
       "minecraft:ranged_mode": {
-        "remove": { "component_groups": ["minecraft:melee_attack"] },
-        "add": { "component_groups": ["minecraft:ranged_attack"] }
+        "remove": {
+          "component_groups": ["minecraft:melee_attack"]
+        },
+        "add": {
+          "component_groups": ["minecraft:ranged_attack"]
+        }
       },
       "minecraft:start_celebrating": {
-        // Event must be called exactly this for village to fire it when a raid is lost
         "sequence": [
           {
-            "add": { "component_groups": ["minecraft:celebrate"] }
+            "add": {
+              "component_groups": ["minecraft:celebrate"]
+            }
           },
           {
-            "filters": { "test": "has_nametag", "value": false },
-            "remove": { "component_groups": ["minecraft:raid_persistence"] }
+            "filters": {
+              "test": "has_nametag",
+              "value": false
+            },
+            "remove": {
+              "component_groups": ["minecraft:raid_persistence"]
+            }
           }
         ]
       },
       "minecraft:stop_celebrating": {
-        "remove": { "component_groups": ["minecraft:celebrate"] }
+        "remove": {
+          "component_groups": ["minecraft:celebrate"]
+        }
       },
       "minecraft:raid_expired": {
         "sequence": [
           {
-            "filters": { "test": "has_nametag", "value": false },
-            "remove": { "component_groups": ["minecraft:raid_persistence"] }
+            "filters": {
+              "test": "has_nametag",
+              "value": false
+            },
+            "remove": {
+              "component_groups": ["minecraft:raid_persistence"]
+            }
           }
         ]
       },

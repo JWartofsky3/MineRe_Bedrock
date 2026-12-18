@@ -4,8 +4,8 @@ import {
   GameMode,
   ItemComponentTypes,
 } from "@minecraft/server";
-import { enderTeleport } from "entities/functions/enderTeleport";
-import { addVector3, multiplyVector3Number } from "util/vector3Functions";
+import { enderTeleport } from "../entities/functions/enderTeleport.js";
+import { addVector3, multiplyVector3Number } from "../util/vector3Functions.js";
 const ENDERON = "enderon";
 const MULTIPLIER = 1.5;
 const GROUND_LOOK_DISTANCE = 16;

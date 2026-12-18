@@ -1,4 +1,5 @@
 import { Block, Vector3 } from "@minecraft/server";
+import { spawnParticleIfInBounds } from "particles/spawnParticleIfInBounds";
 
 /** Replaces a valid block and emits its conversion particle. */
 export function replaceBlockWithParticle(
@@ -12,6 +13,6 @@ export function replaceBlockWithParticle(
   }
 
   block.setType(replacement);
-  block.dimension.spawnParticle(particleId, particleLocation);
+  spawnParticleIfInBounds(block.dimension, particleId, particleLocation);
   return true;
 }

@@ -7,7 +7,6 @@
       "is_spawnable": false,
       "is_summonable": true
     },
-
     "component_groups": {
       "minecraft:exploding": {
         "minecraft:explode": {
@@ -20,7 +19,6 @@
         }
       }
     },
-
     "components": {
       "minecraft:collision_box": {
         "width": 0.31,
@@ -41,15 +39,15 @@
             }
           }
         },
-        "power": 2.0,
-        "gravity": 0.0,
+        "power": 2,
+        "gravity": 0,
         "inertia": 1,
         "anchor": 2,
         "offset": [0, 0.5, 0],
         "reflect_on_hurt": true,
         "catch_fire": false,
         "spawn_aoe_cloud": {
-          "radius": 6.0,
+          "radius": 6,
           "radius_on_use": 0,
           "potion": 23,
           "particle": "dragonbreath",
@@ -67,13 +65,15 @@
       },
       "minecraft:conditional_bandwidth_optimization": {
         "default_values": {
-          "max_optimized_distance": 80.0,
+          "max_optimized_distance": 80,
           "max_dropped_ticks": 7,
           "use_motion_prediction_hints": true
         }
+      },
+      "minecraft:type_family": {
+        "family": ["projectile", "dragon_fireball"]
       }
     },
-
     "events": {
       "minecraft:explode": {
         "add": {

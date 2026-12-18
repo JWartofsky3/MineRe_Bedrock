@@ -1,7 +1,7 @@
 import { system } from "@minecraft/server";
-import { throwByPos } from "mob/throwBy";
-import { spawnParticleCloud } from "particles/particleCloud";
-import { distVector3 } from "util/vector3Functions";
+import { throwByPos } from "../mob/throwBy.js";
+import { spawnParticleCloud } from "../particles/particleCloud.js";
+import { distVector3 } from "../util/vector3Functions.js";
 export const windBomb = (data) => {
   const location = data.removedEntity.location;
   const dimension = data.removedEntity.dimension;

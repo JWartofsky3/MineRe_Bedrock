@@ -1,4 +1,4 @@
-import { reduceDurability } from "./reduce_durability";
+import { reduceDurability } from "./reduce_durability.js";
 const instantMineSet = new Set();
 // grasses
 instantMineSet.add("minecraft:short_grass");

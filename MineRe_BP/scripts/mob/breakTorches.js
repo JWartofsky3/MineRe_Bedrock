@@ -1,6 +1,6 @@
 import { world } from "@minecraft/server";
-import { getBlock } from "block/blockUtils";
-import { GREMLIN_BREAKS_TORCHES } from "settings";
+import { getBlock } from "../block/blockUtils.js";
+import { GREMLIN_BREAKS_TORCHES } from "../settings.js";
 const torchSet = new Set();
 torchSet.add("minecraft:torch");
 torchSet.add("minecraft:copper_torch");

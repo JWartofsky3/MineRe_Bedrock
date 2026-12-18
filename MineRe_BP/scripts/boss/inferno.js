@@ -1,5 +1,5 @@
 import { system, EntityDamageCause, Player } from "@minecraft/server";
-import { GetBossTarget, SetBossTarget } from "./boss_utils";
+import { GetBossTarget, SetBossTarget } from "./boss_utils.js";
 import {
   addVector3,
   directionVector3,
@@ -7,9 +7,9 @@ import {
   getRandomAir,
   magnitudeVector3,
   multiplyVector3Number,
-} from "util/vector3Functions";
-import { isAlive } from "mob/mob_utils";
-import { spawnParticleCloud } from "particles/particleCloud";
+} from "../util/vector3Functions.js";
+import { isAlive } from "../mob/mob_utils.js";
+import { spawnParticleCloud } from "../particles/particleCloud.js";
 // ====== CONSTANTS & CONFIG ======
 const INFERNO_TYPE_ID = "minere:inferno";
 const BOSS_MODE_PROPERTY = "minere:phase";

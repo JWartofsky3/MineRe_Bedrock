@@ -115,7 +115,12 @@
             }
           ],
           "breeds_with": {
-            "minere:penguin": {}
+            "mate_type": "minere:penguin",
+            "baby_type": "minere:penguin",
+            "breed_event": {
+              "event": "minecraft:entity_born",
+              "target": "baby"
+            }
           }
         },
         "minecraft:behavior.breed": {
@@ -363,7 +368,7 @@
         "triggers": [
           {
             "cause": "fall",
-            "deals_damage": false
+            "deals_damage": "no"
           }
         ]
       },

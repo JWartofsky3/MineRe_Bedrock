@@ -6,15 +6,15 @@ import {
   EntityComponentTypes,
   EquipmentSlot,
 } from "@minecraft/server";
-import { reduceDurability } from "./reduce_durability";
-import { DEFAULT_TICK } from "main";
-import { consumeXp } from "entities/functions/consumeXp";
+import { reduceDurability } from "./reduce_durability.js";
+import { DEFAULT_TICK } from "../main.js";
+import { consumeXp } from "../entities/functions/consumeXp.js";
 import {
   addVector3,
   distVector3,
   multiplyVector3Number,
-} from "util/vector3Functions";
-import { isAlive } from "mob/mob_utils";
+} from "../util/vector3Functions.js";
+import { isAlive } from "../mob/mob_utils.js";
 const SHADOW_COOLDOWN = "echo_shadow_cooldown";
 const SHADOW_TIME = 8 * 20;
 const SHADOW_XP_COST = 10; // xp

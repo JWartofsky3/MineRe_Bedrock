@@ -4,7 +4,7 @@ import {
   EquipmentSlot,
   GameMode,
 } from "@minecraft/server";
-import { getEnchantmentLevel } from "./item_utils";
+import { getEnchantmentLevel } from "./item_utils.js";
 export function reduceDurability(
   source,
   item,

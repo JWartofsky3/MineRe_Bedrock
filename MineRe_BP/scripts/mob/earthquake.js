@@ -1,8 +1,8 @@
 import { system, EntityDamageCause } from "@minecraft/server";
-import { isFamily, isFamilySet } from "./mob_utils";
-import { distVector3 } from "util/vector3Functions";
-import { throwBy } from "./throwBy";
-import { getBlock } from "block/blockUtils";
+import { isFamily, isFamilySet } from "./mob_utils.js";
+import { distVector3 } from "../util/vector3Functions.js";
+import { throwBy } from "./throwBy.js";
+import { getBlock } from "../block/blockUtils.js";
 const RANGE = 1.35;
 const EARTHQUAKE_DAMAGE = 5;
 const earthquakeSummoners = new Set();

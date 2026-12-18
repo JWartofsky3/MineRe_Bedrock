@@ -23,6 +23,7 @@ import {
 import { showPreferencesPage } from "guide/preferences";
 import { showSettingsPage } from "guide/settings";
 import { showAboutPage } from "guide/about";
+import { showVanillaTweaksPage } from "guide/vanillaTweaks";
 
 const sections = [
   "animals",
@@ -32,6 +33,7 @@ const sections = [
   "equipment",
   "blocks",
   "items",
+  "vanilla_tweaks",
   "achievements",
 ] as const;
 
@@ -43,6 +45,7 @@ const sectionIcons: Partial<Record<(typeof sections)[number], string>> = {
   equipment: "textures/items/minere/emerald_staff",
   blocks: "textures/guide/blocks/indigon_block",
   items: "textures/items/minere/ender_plasma",
+  vanilla_tweaks: "textures/items/bucket_milk",
   achievements: "textures/items/minere/ice_crown",
 };
 
@@ -166,6 +169,10 @@ export function showGuide(player: Player) {
       }
       if (section === "items") {
         showItemsPage(player, onBack);
+        return;
+      }
+      if (section === "vanilla_tweaks") {
+        showVanillaTweaksPage(player, onBack);
         return;
       }
       if (section === "achievements") {

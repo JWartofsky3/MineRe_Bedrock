@@ -1,5 +1,5 @@
 {
-  "format_version": "1.18.10",
+  "format_version": "1.26.50",
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:polar_bear",
@@ -69,7 +69,9 @@
         "minecraft:angry": {
           "duration": 1,
           "broadcast_anger": true,
-          "broadcast_targets": ["polarbear"],
+          "broadcast_targets": [
+            "polarbear"
+          ],
           "broadcast_range": 25,
           "calm_event": {
             "event": "minecraft:baby_on_calm",
@@ -139,7 +141,10 @@
       },
       "minecraft:adult_hostile": {
         "minecraft:attack": {
-          "damage": [7, 8]
+          "damage": [
+            7,
+            8
+          ]
         },
         "minecraft:angry": {
           "duration": 75,
@@ -163,7 +168,11 @@
     "components": {
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:type_family": {
-        "family": ["polarbear", "mob", "bear"]
+        "family": [
+          "polarbear",
+          "mob",
+          "bear"
+        ]
       },
       "minecraft:breathable": {
         "total_supply": 15,
@@ -221,24 +230,26 @@
       },
       "minecraft:behavior.look_at_player": {
         "priority": 6,
-        "target_distance": 6,
+        "look_distance": 6,
         "probability": 0.02
       },
       "minecraft:behavior.random_look_around": {
         "priority": 7
       },
       "minecraft:physics": {},
-      "minecraft:pushable": {
-        "is_pushable": true,
-        "is_pushable_by_piston": true
-      },
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
       "minecraft:leashable": {
-        "soft_distance": 4,
-        "hard_distance": 6,
-        "max_distance": 10
+        "unleash_on_removal": false
       },
       "minecraft:balloonable": {},
-      "minecraft:conditional_bandwidth_optimization": {}
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:freezing_immune": {},
+      "minecraft:mob_effect_immunity": {
+        "mob_effects": [
+          "freezing"
+        ]
+      }
     },
     "events": {
       "minecraft:entity_spawned": {
@@ -246,20 +257,29 @@
           {
             "weight": 9,
             "add": {
-              "component_groups": ["minecraft:adult", "minecraft:adult_wild"]
+              "component_groups": [
+                "minecraft:adult",
+                "minecraft:adult_wild"
+              ]
             }
           },
           {
             "weight": 1,
             "add": {
-              "component_groups": ["minecraft:baby", "minecraft:baby_wild"]
+              "component_groups": [
+                "minecraft:baby",
+                "minecraft:baby_wild"
+              ]
             }
           }
         ]
       },
       "minecraft:entity_born": {
         "add": {
-          "component_groups": ["minecraft:baby", "minecraft:baby_wild"]
+          "component_groups": [
+            "minecraft:baby",
+            "minecraft:baby_wild"
+          ]
         }
       },
       "minecraft:ageable_grow_up": {
@@ -271,39 +291,58 @@
           ]
         },
         "add": {
-          "component_groups": ["minecraft:adult", "minecraft:adult_wild"]
+          "component_groups": [
+            "minecraft:adult",
+            "minecraft:adult_wild"
+          ]
         }
       },
       "minecraft:on_calm": {
         "remove": {
-          "component_groups": ["minecraft:adult_hostile"]
+          "component_groups": [
+            "minecraft:adult_hostile"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:adult_wild"]
+          "component_groups": [
+            "minecraft:adult_wild"
+          ]
         }
       },
       "minecraft:on_anger": {
         "remove": {
-          "component_groups": ["minecraft:adult_wild"]
+          "component_groups": [
+            "minecraft:adult_wild"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:adult_hostile"]
+          "component_groups": [
+            "minecraft:adult_hostile"
+          ]
         }
       },
       "minecraft:baby_on_calm": {
         "remove": {
-          "component_groups": ["minecraft:baby_scared"]
+          "component_groups": [
+            "minecraft:baby_scared"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:baby_wild"]
+          "component_groups": [
+            "minecraft:baby_wild"
+          ]
         }
       },
       "minecraft:on_scared": {
         "remove": {
-          "component_groups": ["minecraft:baby_wild"]
+          "component_groups": [
+            "minecraft:baby_wild"
+          ]
         },
         "add": {
-          "component_groups": ["minecraft:baby_scared"]
+          "component_groups": [
+            "minecraft:baby_scared"
+          ]
         }
       }
     }

@@ -37,7 +37,7 @@ function buildIndigonGolem(data: PlayerPlaceBlockAfterEvent): void {
   }
 
   const location = pumpkin.location;
-  const golem = pumpkin.dimension.spawnEntity<string>(INDIGON_GOLEM, {
+  const golem = pumpkin.dimension.spawnEntity(INDIGON_GOLEM, {
     x: location.x,
     y: location.y - 2,
     z: location.z,

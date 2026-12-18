@@ -108,78 +108,6 @@
         }
       },
       {
-        "minecraft:spawns_underground": {},
-        "minecraft:height_filter": {
-          "min": -16
-        },
-        "minecraft:brightness_filter": {
-          "min": 0,
-          "max": 7,
-          "adjust_for_weather": true
-        },
-        "minecraft:weight": {
-          "default": 20
-        },
-        "minecraft:difficulty_filter": {
-          "min": "easy",
-          "max": "hard"
-        },
-        "minecraft:density_limit": {
-          "underground": 3
-        },
-        "minecraft:biome_filter": {
-          "any_of": [
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "cold"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "frozen"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "taiga"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "mountain"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "mountains"
-            }
-          ],
-          "none_of": [
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "meadow"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "cherry_grove"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "warm"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "desert"
-            }
-          ]
-        }
-      },
-      {
         "minecraft:spawns_on_surface": {},
         "minecraft:height_filter": {
           "min": 100
@@ -259,34 +187,19 @@
           "adjust_for_weather": true
         },
         "minecraft:weight": {
-          "default": 75
+          "default": 30
         },
-        "minecraft:spawns_on_block_filter": [
-          "minecraft:ice",
-          "minecraft:packed_ice",
-          "minecraft:blue_ice",
-          "minecraft:snow"
-        ],
         "minecraft:difficulty_filter": {
           "min": "easy",
           "max": "hard"
         },
         "minecraft:density_limit": {
-          "underground": 5
+          "underground": 4
         },
         "minecraft:biome_filter": {
-          "any_of": [
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "cold"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "frozen"
-            }
-          ]
+          "test": "has_biome_tag",
+          "operator": "==",
+          "value": "ice_caves"
         }
       }
     ]

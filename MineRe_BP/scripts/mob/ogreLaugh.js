@@ -1,5 +1,5 @@
 import { system, EntityComponentTypes } from "@minecraft/server";
-import { isAlive } from "./mob_utils";
+import { isAlive } from "./mob_utils.js";
 export function ogreLaugh(ogre, deadEntity) {
   if (!ogre || ogre.typeId !== "minere:ogre") {
     return;

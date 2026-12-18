@@ -2,9 +2,9 @@ import {
   EntityComponentTypes,
   EntityEquippableComponent,
   EntityInventoryComponent,
-  EquipmentSlot,
   world,
 } from "@minecraft/server";
+import { bodyEquipmentSlot } from "functions/optionalEngineApis";
 
 const ANIMAL_ARMOR_IDS = new Set<string>([
   "minere:copper_bear_armor",
@@ -27,14 +27,20 @@ const ANIMAL_ARMOR_IDS = new Set<string>([
 
 /** Moves equipped MineRe animal armor into inventory, or drops it when full. */
 export function removePlayerBodyArmor(): void {
+  if (bodyEquipmentSlot === undefined) {
+    return;
+  }
   for (const player of world.getAllPlayers()) {
     const equippable = player.getComponent(
       EntityComponentTypes.Equippable,
     ) as EntityEquippableComponent | undefined;
-    const bodyItem = equippable?.getEquipment(EquipmentSlot.Body);
-    if (!bodyItem || !ANIMAL_ARMOR_IDS.has(bodyItem.typeId)) continue;
-
-    equippable.setEquipment(EquipmentSlot.Body, undefined);
+    const bodyItem = equippable?.getEquipment(bodyEquipmentSlot);
+    if (!bodyItem || !ANIMAL_ARMOR_IDS.has(bodyItem.typeId)) {
+      continue;
+    }
+    if (!equippable.setEquipment(bodyEquipmentSlot, undefined)) {
+      continue;
+    }
 
     const inventory = player.getComponent(
       EntityComponentTypes.Inventory,

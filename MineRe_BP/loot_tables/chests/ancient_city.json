@@ -3,7 +3,7 @@
     {
       "rolls": {
         "min": 5,
-        "max": 10.0
+        "max": 10
       },
       "bonus_rolls": 0,
       "entries": [
@@ -14,7 +14,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 2.0
+                "max": 2
               },
               "add": false
             }
@@ -47,7 +47,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 2.0
+                "max": 2
               },
               "add": false
             }
@@ -117,7 +117,7 @@
               "function": "set_damage",
               "damage": {
                 "min": 0.8,
-                "max": 1.0
+                "max": 1
               },
               "add": false
             },
@@ -125,7 +125,7 @@
               "function": "enchant_with_levels",
               "levels": {
                 "min": 30,
-                "max": 50.0
+                "max": 50
               },
               "treasure": true
             }
@@ -145,7 +145,7 @@
               "function": "set_damage",
               "damage": {
                 "min": 0.8,
-                "max": 1.0
+                "max": 1
               },
               "add": false
             },
@@ -153,7 +153,7 @@
               "function": "enchant_with_levels",
               "levels": {
                 "min": 30,
-                "max": 50.0
+                "max": 50
               },
               "treasure": true
             }
@@ -202,7 +202,7 @@
               "function": "enchant_with_levels",
               "levels": {
                 "min": 30,
-                "max": 50.0
+                "max": 50
               },
               "treasure": true
             }
@@ -217,7 +217,7 @@
               "function": "enchant_with_levels",
               "levels": {
                 "min": 30,
-                "max": 50.0
+                "max": 50
               },
               "treasure": true
             }
@@ -248,7 +248,7 @@
               "function": "set_count",
               "count": {
                 "min": 4,
-                "max": 10.0
+                "max": 10
               },
               "add": false
             }
@@ -263,7 +263,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 3.0
+                "max": 3
               },
               "add": false
             }
@@ -278,7 +278,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 4.0
+                "max": 4
               },
               "add": false
             }
@@ -293,7 +293,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 15.0
+                "max": 15
               },
               "add": false
             }
@@ -308,7 +308,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 3.0
+                "max": 3
               },
               "add": false
             }
@@ -323,7 +323,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 15.0
+                "max": 15
               },
               "add": false
             }
@@ -338,7 +338,7 @@
               "function": "enchant_with_levels",
               "levels": {
                 "min": 20,
-                "max": 39.0
+                "max": 39
               },
               "treasure": true
             }
@@ -353,7 +353,7 @@
               "function": "enchant_with_levels",
               "levels": {
                 "min": 20,
-                "max": 39.0
+                "max": 39
               },
               "treasure": true
             }
@@ -368,7 +368,7 @@
               "function": "enchant_with_levels",
               "levels": {
                 "min": 20,
-                "max": 39.0
+                "max": 39
               },
               "treasure": true
             }
@@ -383,7 +383,7 @@
               "function": "enchant_with_levels",
               "levels": {
                 "min": 20,
-                "max": 39.0
+                "max": 39
               },
               "treasure": true
             }
@@ -398,7 +398,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 3.0
+                "max": 3
               },
               "add": false
             }
@@ -413,7 +413,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 3.0
+                "max": 3
               },
               "add": false
             }
@@ -428,13 +428,13 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 3.0
+                "max": 3
               },
               "add": false
             },
             {
-              "function": "set_data",
-              "data": 30
+              "function": "set_potion",
+              "id": "strong_regeneration"
             }
           ],
           "name": "minecraft:potion"
@@ -457,7 +457,7 @@
               "function": "set_count",
               "count": {
                 "min": 3,
-                "max": 10.0
+                "max": 10
               },
               "add": false
             }
@@ -472,7 +472,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 15.0
+                "max": 15
               },
               "add": false
             }
@@ -487,7 +487,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 15.0
+                "max": 15
               },
               "add": false
             }
@@ -502,12 +502,17 @@
               "function": "set_count",
               "count": {
                 "min": 6,
-                "max": 15.0
+                "max": 15
               },
               "add": false
             }
           ],
           "name": "minecraft:coal"
+        },
+        {
+          "type": "item",
+          "name": "minecraft:chiseled_soulshale",
+          "weight": 3
         }
       ]
     },
@@ -578,7 +583,7 @@
               "function": "set_count",
               "count": {
                 "min": 1,
-                "max": 3.0
+                "max": 3
               },
               "add": false
             }

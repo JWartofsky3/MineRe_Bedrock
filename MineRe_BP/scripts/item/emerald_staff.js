@@ -4,14 +4,14 @@ import {
   EntityDamageCause,
   ItemComponentTypes,
 } from "@minecraft/server";
-import { consumeXp } from "entities/functions/consumeXp";
+import { consumeXp } from "../entities/functions/consumeXp.js";
 import {
   addVector3,
   distVector3,
   multiplyVector3Number,
-} from "util/vector3Functions";
-import { isAlive, isFamily } from "mob/mob_utils";
-import { reduceDurability } from "./reduce_durability";
+} from "../util/vector3Functions.js";
+import { isAlive, isFamily } from "../mob/mob_utils.js";
+import { reduceDurability } from "./reduce_durability.js";
 const MONSTER_DAMAGE = 8;
 const UNDEAD_DAMAGE = 12;
 const XP_COST = 6;

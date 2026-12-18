@@ -1,5 +1,5 @@
 import { EntityComponentTypes } from "@minecraft/server";
-import { isAlive } from "mob/mob_utils";
+import { isAlive } from "../mob/mob_utils.js";
 /**
  * Calculates the damage multiplier based on max health.
  */

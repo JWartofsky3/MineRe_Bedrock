@@ -1,6 +1,6 @@
 import { system, InvalidEntityError, world } from "@minecraft/server";
-import { throwByPos } from "mob/throwBy";
-import { spawnParticleCloud } from "particles/particleCloud";
+import { throwByPos } from "../mob/throwBy.js";
+import { spawnParticleCloud } from "../particles/particleCloud.js";
 export const wind_bomb = (data) => {
   const location = data.removedEntity.location;
   const dimension = data.removedEntity.dimension;

@@ -31,6 +31,7 @@
         "look_at": "animation.minere.grizzly_bear.look_at",
         "bite": "animation.minere.grizzly_bear.bite",
         "jaw_closed": "animation.minere.grizzly_bear.jaw_closed",
+        "sit": "animation.minere.grizzly_bear.sit",
         "controller": "controller.animation.minere.grizzly_bear"
       },
       "scripts": {

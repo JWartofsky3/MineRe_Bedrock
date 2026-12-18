@@ -82,6 +82,7 @@
           "adjust_for_weather": false
         },
         "minecraft:height_filter": {
+          "min": 0,
           "max": 0
         },
         "minecraft:weight": {

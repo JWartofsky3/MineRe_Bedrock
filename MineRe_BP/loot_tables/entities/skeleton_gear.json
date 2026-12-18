@@ -27,7 +27,7 @@
       "conditions": [
         {
           "condition": "random_difficulty_chance",
-          "default_chance": 1.0,
+          "default_chance": 1,
           "peaceful": 0,
           "easy": 0
         },
@@ -41,11 +41,14 @@
         "bonus_rolls": 3,
         "bonus_chance": 0.095
       },
-
       "entries": [
         {
           "type": "loot_table",
           "name": "loot_tables/entities/armor_set_leather.json"
+        },
+        {
+          "type": "loot_table",
+          "name": "loot_tables/entities/armor_set_copper.json"
         },
         {
           "type": "loot_table",

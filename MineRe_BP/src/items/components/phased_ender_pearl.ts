@@ -17,6 +17,7 @@ import {
   multiplyVector3Number,
 } from "util/vector3Functions";
 import { getTeleporterMaxDistance } from "settings";
+import { bodyEquipmentSlot } from "functions/optionalEngineApis";
 import {
   hasAnyIdentifierKeyword,
   hasIdentifierKeywords,
@@ -84,9 +85,8 @@ export const PhasedEnderPearl: ItemCustomComponent = {
     const mountEquippable = mount?.getComponent(
       EntityComponentTypes.Equippable,
     ) as EntityEquippableComponent | undefined;
-    const mountHasEnderonArmor = isEnderonArmor(
-      mountEquippable?.getEquipment(EquipmentSlot.Body)?.typeId,
-    );
+    const mountHasEnderonArmor = bodyEquipmentSlot !== undefined &&
+      isEnderonArmor(mountEquippable?.getEquipment(bodyEquipmentSlot)?.typeId);
 
     const standingOnEnderonBlock = isStandingOnEnderonBlock(player);
     const offset = multiplyVector3Number(

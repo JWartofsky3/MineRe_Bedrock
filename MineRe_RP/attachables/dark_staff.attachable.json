@@ -4,8 +4,7 @@
     "description": {
       "identifier": "minere:dark_staff",
       "render_controllers": [
-        "controller.render.minere.dark_staff_base",
-        "controller.render.minere.dark_staff_fire"
+        "controller.render.minere.dark_staff_base"
       ],
       "materials": {
         "default": "entity_emissive_alpha",

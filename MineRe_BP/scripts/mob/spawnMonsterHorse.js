@@ -1,5 +1,5 @@
-import { getBlock } from "block/blockUtils";
-import { getRandomIntInclusive } from "util/mathFunctions";
+import { getBlock } from "../block/blockUtils.js";
+import { getRandomIntInclusive } from "../util/mathFunctions.js";
 const monsterHorseMap = new Map();
 monsterHorseMap.set("minecraft:zombie", "minecraft:zombie_horse");
 monsterHorseMap.set("minecraft:skeleton", "minecraft:skeleton_horse");

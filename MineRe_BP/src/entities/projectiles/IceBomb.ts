@@ -11,7 +11,7 @@ import {
 import { BaseCustomEntity } from "entities/BaseCustomEntity";
 import { applyBombDamageBonus } from "entities/functions/applyDamageBonus";
 import { freezeArea } from "functions/freezeArea";
-import { freezeEntity, rollFreeze } from "entities/functions/freeze";
+import { applyNativeFreezing, freezeEntity, rollFreeze } from "entities/functions/freeze";
 import { isAlive } from "entities/utilities/common";
 import { spawnParticleCloud } from "particles/particleCloud";
 import { distVector3 } from "util/vector3Functions";
@@ -78,6 +78,7 @@ function iceBombBurst(entity: Entity) {
       const distance = distVector3(nearby.location, location);
       if (distance < RADIUS * 0.6) {
         freezeEntity(nearby, DURATION);
+        applyNativeFreezing(nearby);
       } else {
         rollFreeze(nearby, 0.075);
       }

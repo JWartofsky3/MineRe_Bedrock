@@ -8,6 +8,7 @@ import {
 } from "@minecraft/server";
 import { hasBlockInRadius } from "blocks/functions/getBlocksInRadius";
 import { RegisterableEvent } from "events/CustomEvent";
+import { isInGeneratedStructure } from "functions/optionalEngineApis";
 
 const SPAWN_CHANCE_MIN = 0.05;
 const SPAWN_CHANCE_MAX = 0.15;
@@ -36,7 +37,7 @@ function handleInfernoSpawn(data: EntitySpawnAfterEvent) {
   const dimension = entity.dimension;
   const location = entity.location;
 
-  if (!isInNetherFortress(dimension, location)) {
+  if (!isInGeneratedStructure(dimension, location, NETHER_FORTRESS_STRUCTURE_ID)) {
     return;
   }
 
@@ -95,7 +96,7 @@ function handleInfernoSpawn(data: EntitySpawnAfterEvent) {
 
   challenger.player.setDynamicProperty(INFERNO_SPAWN_PROP, system.currentTick);
   entity.remove();
-  dimension.spawnEntity<string>("minere:inferno", location);
+  dimension.spawnEntity("minere:inferno", location);
 }
 
 function hasNearbyMobSpawner(dimension: Dimension, location: Vector3): boolean {
@@ -107,14 +108,4 @@ function hasNearbyMobSpawner(dimension: Dimension, location: Vector3): boolean {
       return block.typeId === "minecraft:mob_spawner";
     },
   );
-}
-
-function isInNetherFortress(dimension: Dimension, location: Vector3): boolean {
-  try {
-    return dimension
-      .getGeneratedStructures(location)
-      .includes(NETHER_FORTRESS_STRUCTURE_ID);
-  } catch {
-    return false;
-  }
 }

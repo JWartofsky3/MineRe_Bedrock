@@ -14,6 +14,7 @@ import {
 import { particleWave } from "particles/particleWave";
 import { spawnParticleCloud } from "particles/particleCloud";
 import { showHint } from "items/staves/staffHints";
+import { getBlockIfAvailable } from "util/worldBounds";
 
 const ENDERON_BLOCK = "minere:enderon_block";
 const MAX_STACKS_PER_PULSE = 3;
@@ -89,7 +90,7 @@ function scanPulseSource(pulse: SorterPulse): void {
     return;
   }
   if (!pulse.source) {
-    pulse.source = getInventoryAbove(pulse.sorter);
+    pulse.source = getVerticalInventory(pulse.sorter, 1);
   }
 }
 
@@ -140,7 +141,7 @@ function finishPulse(
     BASE_SEARCH_RADIUS +
     (adjacentEnderon.length > 0 ? ENDERON_RADIUS_BONUS : 0);
   const destinations = getNearbyBlockInventories(pulse.sorter, radius);
-  const fallback = getInventoryBelow(pulse.sorter);
+  const fallback = getVerticalInventory(pulse.sorter, -1);
 
   let processedStacks = 0;
   for (
@@ -228,18 +229,14 @@ function isPowered(block: Block): boolean {
   return false;
 }
 
-function getInventoryAbove(block: Block): Container | undefined {
-  return (
-    getBlockInventory(block.above(1)) ??
-    getEntityInventoryAt(block.above(1).location, block)
-  );
-}
-
-function getInventoryBelow(block: Block): Container | undefined {
-  return (
-    getBlockInventory(block.below(1)) ??
-    getEntityInventoryAt(block.below(1).location, block)
-  );
+function getVerticalInventory(sorter: Block, offset: number): Container | undefined {
+  const { x, y, z } = sorter.location;
+  const location = { x, y: y + offset, z };
+  const block = getBlockIfAvailable(sorter.dimension, location);
+  if (!block?.isValid) {
+    return undefined;
+  }
+  return getBlockInventory(block) ?? getEntityInventoryAt(location, sorter);
 }
 
 function getNearbyBlockInventories(
@@ -264,7 +261,7 @@ function getNearbyBlockInventories(
           continue;
         }
 
-        const block = sorter.dimension.getBlock({
+        const block = getBlockIfAvailable(sorter.dimension, {
           x: sorterLocation.x + x,
           y: sorterLocation.y + y,
           z: sorterLocation.z + z,
@@ -344,14 +341,18 @@ function getAdjacentEnderonBlocks(sorter: Block): Block[] {
 }
 
 function getAdjacentBlocks(block: Block): Block[] {
+  const { x, y, z } = block.location;
+  const dimension = block.dimension;
   return [
-    block.above(1),
-    block.below(1),
-    block.east(1),
-    block.west(1),
-    block.north(1),
-    block.south(1),
-  ];
+    { x, y: y + 1, z },
+    { x, y: y - 1, z },
+    { x: x + 1, y, z },
+    { x: x - 1, y, z },
+    { x, y, z: z - 1 },
+    { x, y, z: z + 1 },
+  ]
+    .map((location) => getBlockIfAvailable(dimension, location))
+    .filter((neighbor): neighbor is Block => neighbor !== undefined);
 }
 
 function setEnderonActivated(blocks: Block[], activated: boolean): void {

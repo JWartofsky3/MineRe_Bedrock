@@ -1,5 +1,5 @@
 {
-  "format_version": "1.16.0",
+  "format_version": "1.26.50",
   "minecraft:entity": {
     "description": {
       "identifier": "minecraft:wither_skeleton",
@@ -575,14 +575,24 @@
         "priority": 8
       },
       "minecraft:type_family": {
-        "family": ["wither", "monster", "undead", "skeleton", "mob"]
+        "family": [
+          "wither",
+          "monster",
+          "undead",
+          "skeleton",
+          "mob"
+        ]
       },
       "minecraft:physics": {},
-      "minecraft:pushable": {
-        "is_pushable": true,
-        "is_pushable_by_piston": true
-      },
-      "minecraft:conditional_bandwidth_optimization": {}
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:freezing_immune": {},
+      "minecraft:mob_effect_immunity": {
+        "mob_effects": [
+          "freezing"
+        ]
+      }
     },
     "events": {
       "minecraft:entity_spawned": {}

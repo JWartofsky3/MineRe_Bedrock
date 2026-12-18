@@ -4,9 +4,9 @@ import {
   ItemComponentTypes,
   EquipmentSlot,
 } from "@minecraft/server";
-import { getEnchantmentLevel } from "item/item_utils";
-import { isAlive } from "mob/mob_utils";
-import { getSettings } from "settings";
+import { getEnchantmentLevel } from "../item/item_utils.js";
+import { isAlive } from "../mob/mob_utils.js";
+import { getSettings } from "../settings.js";
 const defenseMap = new Map();
 // helmets
 defenseMap.set("minecraft:leather_helmet", 1);

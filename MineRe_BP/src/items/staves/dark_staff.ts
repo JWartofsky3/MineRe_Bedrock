@@ -98,7 +98,7 @@ export const useDarkStaff = (data: ItemUseBeforeEvent) => {
       y: source.getHeadLocation().y - 0.5 + direction.y * 1.5,
       z: source.getHeadLocation().z + direction.z * 1.5,
     };
-    const darkCharge = source.dimension.spawnEntity<string>(
+    const darkCharge = source.dimension.spawnEntity(
       DARK_CHARGE_PROJECTILE_ID,
       spawnLocation,
     );

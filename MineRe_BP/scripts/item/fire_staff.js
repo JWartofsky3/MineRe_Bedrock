@@ -9,10 +9,10 @@ import {
   multiplyVector3Number,
   addVector3,
   randomVector3,
-} from "util/vector3Functions";
-import { reduceDurability } from "./reduce_durability";
-import { replaceableBlocks } from "block/blockUtils";
-import { findItemInContainer } from "./item_utils";
+} from "../util/vector3Functions.js";
+import { reduceDurability } from "./reduce_durability.js";
+import { replaceableBlocks } from "../block/blockUtils.js";
+import { findItemInContainer } from "./item_utils.js";
 const AMMO_CONSUME_CHANCE = 0.64;
 export const useFireStaff = (data) => {
   const itemStack = data.itemStack;

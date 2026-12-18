@@ -1,5 +1,5 @@
 import { world, system } from "@minecraft/server";
-import { distVector3 } from "util/vector3Functions";
+import { distVector3 } from "../util/vector3Functions.js";
 const COSMIC_JELLY_CAP = 2;
 export const handleEndSpawn = (entity) => {
   system.run(() => {

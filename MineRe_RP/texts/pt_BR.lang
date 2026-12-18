@@ -392,3 +392,11 @@ guide.minere.entity.penguin.spawning.2=Stony Shore
 guide.minere.entity.penguin.tame.0=Cod
 guide.minere.entity.penguin.breed.0=Cod Bucket
 guide.minere.entity.penguin.drops.0=Cod: 0-2
+
+guide.minere.section.vanilla_tweaks=Ajustes no Jogo Base
+guide.minere.vanilla_tweaks.monsters.title=Monstros
+guide.minere.vanilla_tweaks.monsters.body=• Esqueletos e aranhas podem detectar jogadores a até 24 blocos de distância.\n• Zumbis, zumbis-múmia e aranhas se movem mais rápido ao atacar e causam mais dano. Zumbis-múmia e esqueletos Wither também têm mais vida.\n• Esqueletos podem surgir com armas corpo a corpo. Esqueletos, errantes, pantanosos e ressecados às vezes se movem para o lado depois de atirar.\n• Alguns fantasmas são maiores e mais fortes.\n• Golpes de Endermen e ataques corpo a corpo do Dragão Ender podem teleportar você por uma curta distância.\n• Ghasts sofrem menos dano de projéteis.
+guide.minere.vanilla_tweaks.animals.title=Animais
+guide.minere.vanilla_tweaks.animals.body=• Use um graveto em um gato ou lobo domesticado para deixá-lo perambular por perto.\n• Cavalos e camelos podem carregar itens. Burros, mulas e lhamas têm mais espaço quando equipados com um baú.\n• Farejadores surgem em cavernas exuberantes, pântanos e manguezais. Eles podem desenterrar sementes e pequenos tesouros.\n• Ursos-polares são mais resistentes e deixam couro.
+guide.minere.vanilla_tweaks.world.title=Mundo
+guide.minere.vanilla_tweaks.world.body=• O minério de diamante é gerado com um pouco menos de frequência. Uma proporção maior fica exposta ao ar. O minério de esmeralda pode formar veios grandes até fora dos biomas montanhosos.\n• Muitas árvores crescem mais altas.\n• Alguns baús de estruturas e recompensas das câmaras do desafio contêm itens do MineRe.\n• Alguns aldeões negociam com fragmentos de esmeralda ou diamante.\n• Tempestades nas ilhas externas do End trazem raios e podem fazer surgir fantasmas do End.\n• A regeneração natural é mais lenta. Leite e ensopados recuperam a saúde.

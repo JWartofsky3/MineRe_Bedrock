@@ -391,3 +391,11 @@ guide.minere.entity.penguin.spawning.2=Stony Shore
 guide.minere.entity.penguin.tame.0=Cod
 guide.minere.entity.penguin.breed.0=Cod Bucket
 guide.minere.entity.penguin.drops.0=Cod: 0-2
+
+guide.minere.section.vanilla_tweaks=Ajustements au jeu de base
+guide.minere.vanilla_tweaks.monsters.title=Monstres
+guide.minere.vanilla_tweaks.monsters.body=• Les squelettes et les araignées peuvent repérer les joueurs à une distance allant jusqu’à 24 blocs.\n• Les zombies, les zombies desséchés et les araignées se déplacent plus vite quand ils attaquent et font plus de dégâts. Les zombies desséchés et les squelettes Wither ont aussi plus de points de vie.\n• Les squelettes peuvent apparaître avec des armes de mêlée. Les squelettes, les rôdeurs, les envasés et les desséchés se décalent parfois sur le côté après avoir tiré.\n• Certains revenants sont plus gros et plus forts.\n• Les coups des Endermen et les attaques de mêlée du dragon Ender peuvent te téléporter à courte distance.\n• Les ghasts subissent moins de dégâts des projectiles.
+guide.minere.vanilla_tweaks.animals.title=Animaux
+guide.minere.vanilla_tweaks.animals.body=• Utilise un bâton sur un chat ou un loup apprivoisé pour le laisser se promener dans les environs.\n• Les chevaux et les chameaux peuvent transporter des objets. Les ânes, les mules et les lamas ont plus de place si tu les équipes d’un coffre.\n• Les renifleurs apparaissent dans les cavernes luxuriantes, les marais et les mangroves. Ils peuvent déterrer des graines et de petits trésors.\n• Les ours polaires sont plus résistants et donnent du cuir.
+guide.minere.vanilla_tweaks.world.title=Monde
+guide.minere.vanilla_tweaks.world.body=• Le minerai de diamant se forme un peu moins souvent. Une plus grande proportion est exposée à l’air. Le minerai d’émeraude peut former de gros filons, même en dehors des biomes montagneux.\n• Beaucoup d’arbres poussent plus haut.\n• Certains coffres de structures et certaines récompenses des chambres d’épreuve contiennent des objets de MineRe.\n• Certains villageois font du commerce avec des éclats d’émeraude ou de diamant.\n• Les tempêtes sur les îles extérieures de l’End apportent de la foudre et peuvent faire apparaître des fantômes de l’End.\n• La régénération naturelle est plus lente. Le lait et les ragoûts redonnent de la santé.
