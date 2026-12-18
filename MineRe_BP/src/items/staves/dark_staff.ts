@@ -6,12 +6,15 @@ import {
   ItemComponentTypes,
   ItemCooldownComponent,
   ItemUseBeforeEvent,
+  Player,
   system,
 } from "@minecraft/server";
 import {
   findItemInContainer,
   getEnchantmentLevel,
 } from "items/components/item_utils";
+import { isAlive } from "mob/mob_utils";
+import { spawnParticleIfInBounds } from "particles/spawnParticleIfInBounds";
 import { multiplyVector3Number } from "util/vector3Functions";
 import { reduceDurability } from "../components/reduce_durability";
 import { showHint } from "./staffHints";
@@ -21,9 +24,47 @@ const DARK_CHARGE_PROJECTILE_ID = "minere:dark_charge";
 const AMMO_CONSUME_CHANCE = 0.67;
 const INFINITY_AMMO_CONSUMPTION_MULTIPLIER = 0.25;
 const SHADOW_TIME = 8 * 20;
+const SHADOW_PARTICLE = "minere:dark_shadow_particles";
+const SHADOW_PARTICLE_INTERVAL = 5;
 const DARK_CHARGE_FLAME_PROPERTY = "minere:dark_charge_flame";
 const DARK_CHARGE_POWER_PROPERTY = "minere:dark_charge_power";
 const DARK_CHARGE_PUNCH_PROPERTY = "minere:dark_charge_punch";
+
+const shadowParticleRuns = new Map<string, number>();
+
+function startShadowParticles(player: Player): void {
+  const playerId = player.id;
+  const previousRun = shadowParticleRuns.get(playerId);
+  if (previousRun !== undefined) {
+    system.clearRun(previousRun);
+  }
+
+  const endTick = system.currentTick + SHADOW_TIME;
+  const emitParticles = () => {
+    const location = player.location;
+    spawnParticleIfInBounds(player.dimension, SHADOW_PARTICLE, {
+      ...location,
+      y: (location.y + player.getHeadLocation().y) / 2,
+    });
+  };
+
+  const run = system.runInterval(() => {
+    if (
+      system.currentTick >= endTick ||
+      !isAlive(player) ||
+      !player.getEffect("invisibility") ||
+      !player.getEffect("blindness")
+    ) {
+      system.clearRun(run);
+      shadowParticleRuns.delete(playerId);
+      return;
+    }
+    emitParticles();
+  }, SHADOW_PARTICLE_INTERVAL);
+
+  shadowParticleRuns.set(playerId, run);
+  emitParticles();
+}
 
 export const useDarkStaff = (data: ItemUseBeforeEvent) => {
   if (!data.source || data.itemStack.typeId !== "minere:dark_staff") {
@@ -58,6 +99,7 @@ export const useDarkStaff = (data: ItemUseBeforeEvent) => {
       source.addEffect("slow_falling", SHADOW_TIME, { showParticles: false });
       source.addEffect("regeneration", SHADOW_TIME, { showParticles: false });
       source.addEffect("weakness", SHADOW_TIME, { showParticles: false });
+      startShadowParticles(source);
       source.dimension.playSound("item.echo_staff.whoosh", source.location);
       reduceDurability(source, item, 5);
       return;

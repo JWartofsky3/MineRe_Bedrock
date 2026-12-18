@@ -52,8 +52,7 @@
       },
       "transforming_to_friendly": {
         "minecraft:transformation": {
-          "into": "minere:friendly_walker",
-          "transformation_sound": "mob.walker.reprogram_complete",
+          "into": "minere:friendly_walker<minere:reprogrammed>",
           "delay": {
             "value": 0
           }

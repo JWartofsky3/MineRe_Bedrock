@@ -7,7 +7,7 @@ export const fireflyLamp = {
             return;
         }
         const dimension = player.dimension;
-        const typeId = arg.brokenBlockPermutation.getItemStack().typeId;
+        const typeId = arg.brokenBlockPermutation.type.id;
         const equipment = player.getComponent(EntityComponentTypes.Equippable);
         if (!equipment) {
             return;
@@ -39,8 +39,10 @@ export const fireflyLamp = {
                     break;
             }
             if (fireflyLamp) {
+                dimension.spawnEntity("minere:firefly", arg.block.location, {
+                    spawnEvent,
+                });
                 fireflyLamp.remove();
-                dimension.runCommand(`summon minere:firefly ${arg.block.location.x} ${arg.block.location.y} ${arg.block.location.z} 0 0 ${spawnEvent}`);
             }
         }
     },

@@ -5,6 +5,7 @@ const categories = [
   { id: "monsters", icon: "textures/items/bone" },
   { id: "animals", icon: "textures/items/porkchop_raw" },
   { id: "world", icon: "textures/guide/blocks/grass_block" },
+  { id: "trading", icon: "textures/items/emerald" },
 ] as const;
 
 export function showVanillaTweaksPage(

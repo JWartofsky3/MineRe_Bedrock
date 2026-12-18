@@ -344,6 +344,7 @@ function setAttackMode(walker: Entity, mode: AttackMode): void {
 }
 
 function syncCommandState(walker: Entity): void {
+  walker.triggerEvent("minere:initialize_movement");
   if (isFollowingOwner(walker)) {
     walker.triggerEvent(FOLLOW_OWNER_EVENT);
     return;

@@ -491,30 +491,70 @@
         ]
       },
       "spawn_green": {
+        "remove": {
+          "component_groups": [
+            "minere:yellow_firefly",
+            "minere:purple_firefly",
+            "minere:blue_firefly",
+            "minere:red_firefly"
+          ]
+        },
         "add": {
           "component_groups": ["minere:green_firefly"]
         },
         "trigger": "add_base_components"
       },
       "spawn_yellow": {
+        "remove": {
+          "component_groups": [
+            "minere:green_firefly",
+            "minere:purple_firefly",
+            "minere:blue_firefly",
+            "minere:red_firefly"
+          ]
+        },
         "add": {
           "component_groups": ["minere:yellow_firefly"]
         },
         "trigger": "add_base_components"
       },
       "spawn_purple": {
+        "remove": {
+          "component_groups": [
+            "minere:green_firefly",
+            "minere:yellow_firefly",
+            "minere:blue_firefly",
+            "minere:red_firefly"
+          ]
+        },
         "add": {
           "component_groups": ["minere:purple_firefly"]
         },
         "trigger": "add_base_components"
       },
       "spawn_blue": {
+        "remove": {
+          "component_groups": [
+            "minere:green_firefly",
+            "minere:yellow_firefly",
+            "minere:purple_firefly",
+            "minere:red_firefly"
+          ]
+        },
         "add": {
           "component_groups": ["minere:blue_firefly"]
         },
         "trigger": "add_base_components"
       },
       "spawn_red": {
+        "remove": {
+          "component_groups": [
+            "minere:green_firefly",
+            "minere:yellow_firefly",
+            "minere:purple_firefly",
+            "minere:blue_firefly"
+          ]
+        },
         "add": {
           "component_groups": ["minere:red_firefly"]
         },

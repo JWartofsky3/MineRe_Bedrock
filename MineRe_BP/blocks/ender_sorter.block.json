@@ -21,6 +21,12 @@
           "ambient_occlusion": true,
           "face_dimming": false,
           "render_method": "alpha_test"
+        },
+        "solid": {
+          "texture": "minere:ender_sorter_off_solid",
+          "ambient_occlusion": true,
+          "face_dimming": false,
+          "render_method": "alpha_test"
         }
       },
       "minecraft:loot": "loot_tables/blocks/ender_sorter.json",
@@ -52,6 +58,12 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "minere:ender_sorter",
+              "ambient_occlusion": true,
+              "face_dimming": false,
+              "render_method": "alpha_test"
+            },
+            "solid": {
+              "texture": "minere:ender_sorter_solid",
               "ambient_occlusion": true,
               "face_dimming": false,
               "render_method": "alpha_test"
