@@ -10,6 +10,7 @@ import { HorseDieRemoveChestEvent } from "events/reaction/horseDieRemoveChest";
 import { BabySpawnMatchParentEvent } from "events/spawning/babySpawnMatchParent";
 import { PlayerInputEvent } from "events/player/playerInputEvent";
 import { BuildIndigonGolemEvent } from "events/spawning/buildIndigonGolem";
+import { SummonWitherEvent } from "events/spawning/summonWither";
 import { registerIceMobFreezingImmunity } from "entities/functions/freeze";
 
 export function RegisterCustomEvents() {
@@ -20,6 +21,7 @@ export function RegisterCustomEvents() {
   new GlacierSpawnEvent().register();
   new BabySpawnMatchParentEvent().register();
   new BuildIndigonGolemEvent().register();
+  new SummonWitherEvent().register();
 
   // reaction events
   new EndCrystalDestructionEvent().register();

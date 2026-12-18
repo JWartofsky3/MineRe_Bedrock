@@ -1,7 +1,5 @@
 import { ItemCustomComponent, Player } from "@minecraft/server";
-import { takeCommand } from "entities/helpers/commandableCompanion";
-
-const INDIGON_GOLEM = "minere:indigon_golem";
+import { testWitherRitual } from "events/spawning/summonWither";
 
 export const Helper0: ItemCustomComponent = {
   onUse(arg) {
@@ -9,21 +7,16 @@ export const Helper0: ItemCustomComponent = {
       return;
     }
 
-    const golems = arg.source.dimension.getEntities({
-      type: INDIGON_GOLEM,
-      location: arg.source.location,
+    const skull = arg.source.getBlockFromViewDirection({
       maxDistance: 16,
-    });
-
-    let commandedGolems = 0;
-    for (const golem of golems) {
-      if (takeCommand(golem, arg.source, "minere:take_command")) {
-        commandedGolems++;
-      }
+    })?.block;
+    if (skull) {
+      testWitherRitual(skull);
     }
-
-    arg.source.sendMessage(
-      `Took command of ${commandedGolems} nearby Indigon Golem(s).`,
-    );
+  },
+  onUseOn(arg) {
+    if (arg.source instanceof Player) {
+      testWitherRitual(arg.block);
+    }
   },
 };
