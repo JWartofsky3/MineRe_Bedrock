@@ -1,0 +1,74 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:goblin_city/farm"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/farm_door",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 7
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/farm_straight",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/farm_turn",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/farm_left",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/farm_tee",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/farm_cross",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/farm_stairs",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      }
+    ],
+    "fallback": "minere:goblin_city/cap_farm"
+  }
+}

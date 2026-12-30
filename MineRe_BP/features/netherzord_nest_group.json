@@ -1,0 +1,13 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "minere:netherzord_nest_group"
+    },
+    "features": [
+      "minere:netherzord_nest_shapes",
+      "minere:netherzord_nest_east",
+      "minere:netherzord_nest_west"
+    ]
+  }
+}

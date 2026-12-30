@@ -1,0 +1,74 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:desert_pyramid/maze"
+    },
+    "elements": [
+      {
+        "weight": 1,
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/desert_pyramid/maze",
+          "projection": "rigid"
+        }
+      },
+      {
+        "weight": 1,
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/desert_pyramid/burial_fleet",
+          "projection": "rigid"
+        }
+      },
+      {
+        "weight": 1,
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/desert_pyramid/shattered_sundial",
+          "projection": "rigid"
+        }
+      },
+      {
+        "weight": 1,
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/desert_pyramid/hanging_tomb",
+          "projection": "rigid"
+        }
+      },
+      {
+        "weight": 1,
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/desert_pyramid/falcon_procession",
+          "projection": "rigid"
+        }
+      },
+      {
+        "weight": 1,
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/desert_pyramid/pharaohs_tomb",
+          "projection": "rigid"
+        }
+      },
+      {
+        "weight": 1,
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/desert_pyramid/creeper_cellar",
+          "projection": "rigid"
+        }
+      },
+      {
+        "weight": 1,
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/desert_pyramid/sand_stomp_pillar",
+          "projection": "rigid"
+        }
+      }
+    ]
+  }
+}

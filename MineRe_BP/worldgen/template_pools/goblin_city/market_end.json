@@ -1,0 +1,128 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:goblin_city/market_end"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/home",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/inn",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/carpenter",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/pottery",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/tools",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/kitchen",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/nursery",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/games",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/temple",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/weavery",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/library",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/map_room",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/apothecary",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      }
+    ],
+    "fallback": "minere:goblin_city/cap_market_end"
+  }
+}

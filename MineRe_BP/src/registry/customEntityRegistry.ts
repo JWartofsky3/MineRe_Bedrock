@@ -1,5 +1,6 @@
 import { Demon } from "entities/mobs/Demon";
 import { Ghost } from "entities/mobs/Ghost";
+import { ZombieCrocman } from "entities/mobs/ZombieCrocman";
 import { Ogre } from "entities/mobs/Ogre";
 import { Vampire } from "entities/mobs/Vampire";
 import { Walker } from "entities/mobs/Walker";
@@ -18,12 +19,15 @@ import { Moose } from "entities/mobs/Moose";
 import { Skelemoose } from "entities/mobs/Skelemoose";
 import { EnderPhantom } from "entities/mobs/EnderPhantom";
 import { Earthquake } from "entities/otherEntities/Earthquake";
+import { Anubis } from "entities/bosses/Anubis";
 import { Inferno } from "entities/bosses/inferno/Inferno";
 import { Glacier } from "entities/bosses/glacier/Glacier";
 import { Elephant } from "entities/mobs/Elephant";
 import { Skelephant } from "entities/mobs/Skelephant";
 import { GrizzlyBear } from "entities/mobs/GrizzlyBear";
 import { IndigonGolem } from "entities/mobs/IndigonGolem";
+import { GoblinKing } from "entities/mobs/GoblinKing";
+import { GoblinMercenary } from "entities/mobs/GoblinMercenary";
 import { CorruptedIndigonGolem } from "entities/mobs/CorruptedIndigonGolem";
 import { PlasmaBolt } from "entities/projectiles/PlasmaBolt";
 import { DarkCharge } from "entities/projectiles/DarkCharge";
@@ -35,6 +39,7 @@ import { CustomPlayer } from "entities/player/Player";
 export function registerCustomEntities() {
   // mobs
   new Demon().register();
+  new ZombieCrocman().register();
   new Ogre().register();
   new Vampire().register();
   new Ghost().register();
@@ -51,6 +56,8 @@ export function registerCustomEntities() {
   new Skelephant().register();
   new GrizzlyBear().register();
   new IndigonGolem().register();
+  new GoblinKing().register();
+  new GoblinMercenary().register();
   new CorruptedIndigonGolem().register();
   //new Deer().register();
 
@@ -70,6 +77,7 @@ export function registerCustomEntities() {
   new IceSpike().register();
 
   // bosses
+  new Anubis().register();
   new Inferno().register();
   new Glacier().register();
 

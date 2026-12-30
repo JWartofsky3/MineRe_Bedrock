@@ -144,7 +144,7 @@
         ]
       },
       "minecraft:loot": {
-        "table": "loot_tables/entities/indigon_golem.json"
+        "table": "loot_tables/entities/corrupted_indigon_golem.json"
       },
       "minecraft:health": {
         "value": 200,

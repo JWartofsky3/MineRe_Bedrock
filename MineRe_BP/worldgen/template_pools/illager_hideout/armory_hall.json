@@ -1,0 +1,19 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:illager_hideout/armory_hall"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/illager_hideout/armory_hall",
+          "projection": "rigid",
+          "processors": "minere:illager_hideout_weathering"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

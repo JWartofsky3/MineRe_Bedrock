@@ -1,0 +1,11 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": { "identifier": "minere:lizord_egg", "menu_category": { "category": "nature" } },
+    "components": {
+      "minecraft:display_name": { "value": "tile.minere:lizord_egg.name" },
+      "minecraft:block_placer": { "block": "minere:lizord_egg", "replace_block_item": true, "use_on": [] },
+      "minecraft:icon": "minere.lizord_egg"
+    }
+  }
+}

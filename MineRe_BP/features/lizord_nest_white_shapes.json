@@ -1,0 +1,14 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "minere:lizord_nest_white_shapes"
+    },
+    "features": [
+      ["minere:lizord_nest_white_1", 1],
+      ["minere:lizord_nest_white_2", 1],
+      ["minere:lizord_nest_white_3", 1],
+      ["minere:lizord_nest_white_4", 1]
+    ]
+  }
+}

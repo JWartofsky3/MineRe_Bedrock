@@ -1,0 +1,7 @@
+{
+  "format_version": "1.21.30",
+  "minecraft:texture_set": {
+    "color": "plasma_whip",
+    "metalness_emissive_roughness_subsurface": "plasma_whip_mers"
+  }
+}

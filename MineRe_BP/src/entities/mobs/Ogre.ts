@@ -6,10 +6,12 @@ import {
   EntityComponentTypes,
   EntityHealthComponent,
   EntityHurtAfterEvent,
+  DataDrivenEntityTriggerAfterEvent,
   EntityVariantComponent,
   EntityDamageCause,
   Dimension,
 } from "@minecraft/server";
+import { castEarthquake } from "entities/otherEntities/Earthquake";
 import { BaseCustomEntity } from "entities/BaseCustomEntity";
 import { isAlive } from "entities/utilities/common";
 import { distVector3 } from "util/vector3Functions";
@@ -63,6 +65,12 @@ const OGRE_PROPERTIES: OgreProperties = {
 export class Ogre extends BaseCustomEntity {
   constructor() {
     super(OGRE_PROPERTIES.typeId);
+  }
+
+  onDataDrivenEntityTrigger(data: DataDrivenEntityTriggerAfterEvent): void {
+    if (data.eventId === "minere:cast_earthquake" && isAlive(data.entity)) {
+      castEarthquake(data.entity, isCaveOgre(data.entity) ? 16 : 12);
+    }
   }
 
   onEntityHurtEntity = (data: EntityHurtAfterEvent): void => {
@@ -134,6 +142,9 @@ function rollOgreRoar(
   canBreakBlocks: boolean,
   force: boolean = false,
 ) {
+  if (caster.hasComponent(EntityComponentTypes.IsTamed)) {
+    return;
+  }
   // check roar chance. Force roar if suffocating to break blocks and free itself
   if (!force && Math.random() > variant.roarChance) {
     return;
@@ -176,7 +187,7 @@ function rollOgreRoar(
     return;
   }
   system.runTimeout(() => {
-    if (!caster?.isValid) {
+    if (!caster?.isValid || caster.hasComponent(EntityComponentTypes.IsTamed)) {
       return;
     }
     breakBlocksAround(caster, dimension, variant);

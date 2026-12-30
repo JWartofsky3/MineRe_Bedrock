@@ -61,8 +61,7 @@
         "ambient": "mob.rat.squeak"
       },
       "spawn_egg": {
-        "base_color": "#71594a",
-        "overlay_color": "#2e2a28"
+        "texture": "spawn_egg_rat"
       }
     }
   }

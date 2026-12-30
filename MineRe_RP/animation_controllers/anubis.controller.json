@@ -1,0 +1,75 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.minere.anubis.combat": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "charge": "q.property('minere:pose') == 'charge'"
+            },
+            {
+              "orb": "q.property('minere:pose') == 'orb'"
+            },
+            {
+              "summon": "q.property('minere:pose') == 'summon'"
+            },
+            {
+              "teleport": "q.property('minere:pose') == 'teleport'"
+            },
+            {
+              "slam": "q.property('minere:pose') == 'slam'"
+            }
+          ]
+        },
+        "charge": {
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "idle": "q.property('minere:pose') == 'idle'"
+            }
+          ],
+          "animations": ["charge"]
+        },
+        "orb": {
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "idle": "q.property('minere:pose') == 'idle'"
+            }
+          ],
+          "animations": ["orb"]
+        },
+        "summon": {
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "idle": "q.property('minere:pose') == 'idle'"
+            }
+          ],
+          "animations": ["summon"]
+        },
+        "teleport": {
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "idle": "q.property('minere:pose') == 'idle'"
+            }
+          ],
+          "animations": ["teleport"]
+        },
+        "slam": {
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "idle": "q.property('minere:pose') == 'idle'"
+            }
+          ],
+          "animations": ["slam"]
+        }
+      }
+    }
+  }
+}

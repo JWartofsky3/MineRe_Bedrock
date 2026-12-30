@@ -20,7 +20,11 @@
           "parent": "lizord",
           "pivot": [0, 13, 14],
           "cubes": [
-            { "origin": [-4, 9, 14], "size": [8, 8, 18], "uv": [88, 0] }
+            {
+              "origin": [-4, 9, 14],
+              "size": [8, 8, 18],
+              "uv": [88, 0]
+            }
           ]
         },
         {
@@ -52,25 +56,33 @@
           ]
         },
         {
-          "name": "head",
+          "name": "lizord_head",
           "parent": "lizord",
           "pivot": [0, 19, -6],
           "cubes": [
-            { "origin": [-10, 13, -28], "size": [20, 18, 24], "uv": [0, 48] }
+            {
+              "origin": [-10, 13, -28],
+              "size": [20, 18, 24],
+              "uv": [0, 48]
+            }
           ]
         },
         {
           "name": "right_frill",
-          "parent": "head",
+          "parent": "lizord_head",
           "pivot": [-10, 19, -22],
           "rotation": [0, -5, 0],
           "cubes": [
-            { "origin": [-10, 19, -22], "size": [0, 6, 16], "uv": [0, 106] }
+            {
+              "origin": [-10, 19, -22],
+              "size": [0, 6, 16],
+              "uv": [0, 106]
+            }
           ]
         },
         {
           "name": "left_frill",
-          "parent": "head",
+          "parent": "lizord_head",
           "pivot": [10, 19, -22],
           "rotation": [0, 5, 0],
           "cubes": [
@@ -83,11 +95,15 @@
         },
         {
           "name": "top_frill",
-          "parent": "head",
+          "parent": "lizord_head",
           "pivot": [3, 31, -22],
           "rotation": [5, 0, 0],
           "cubes": [
-            { "origin": [-3, 31, -22], "size": [6, 0.02, 16], "uv": [88, 82] }
+            {
+              "origin": [-3, 31, -22],
+              "size": [6, 0.02, 16],
+              "uv": [88, 82]
+            }
           ]
         },
         {
@@ -95,7 +111,11 @@
           "parent": "lizord",
           "pivot": [0, -3, 0],
           "cubes": [
-            { "origin": [-8, 5, -14], "size": [16, 20, 28], "uv": [0, 0] }
+            {
+              "origin": [-8, 5, -14],
+              "size": [16, 20, 28],
+              "uv": [0, 0]
+            }
           ]
         },
         {
@@ -104,7 +124,11 @@
           "pivot": [3, 25, 2],
           "rotation": [5, 0, 0],
           "cubes": [
-            { "origin": [-3, 25, 2], "size": [6, 0.02, 16], "uv": [0, 90] }
+            {
+              "origin": [-3, 25, 2],
+              "size": [6, 0.02, 16],
+              "uv": [0, 90]
+            }
           ]
         },
         {
@@ -132,6 +156,117 @@
               "pivot": [8, 17, 12],
               "rotation": [0, 0, -17.5],
               "uv": [76, 98]
+            }
+          ]
+        },
+        {
+          "name": "saddle",
+          "parent": "body",
+          "pivot": [0, -3, 0],
+          "cubes": [
+            {
+              "origin": [-7, 25, -4],
+              "size": [14, 3, 16],
+              "uv": [0, 180]
+            },
+            {
+              "origin": [-7, 28, -4],
+              "size": [14, 1, 2],
+              "uv": [62, 180]
+            },
+            {
+              "origin": [-7, 28, 10],
+              "size": [14, 1, 2],
+              "uv": [62, 184]
+            }
+          ]
+        },
+        {
+          "name": "panniers",
+          "parent": "body",
+          "pivot": [0, -3, 0],
+          "cubes": [
+            {
+              "origin": [-10, 16, -1],
+              "size": [2, 8, 8],
+              "uv": [120, 128]
+            },
+            {
+              "origin": [-11, 19, 2],
+              "size": [1, 2, 2],
+              "uv": [180, 128]
+            },
+            {
+              "origin": [8, 16, -1],
+              "size": [2, 8, 8],
+              "uv": [148, 128]
+            },
+            {
+              "origin": [10, 19, 2],
+              "size": [1, 2, 2],
+              "uv": [188, 128]
+            }
+          ]
+        },
+        {
+          "name": "bridle",
+          "parent": "lizord_head",
+          "pivot": [0, 19, -6],
+          "cubes": [
+            {
+              "origin": [-10.55, 16, -23],
+              "size": [1, 12, 2],
+              "uv": [210, 150]
+            },
+            {
+              "origin": [9.55, 16, -23],
+              "size": [1, 12, 2],
+              "uv": [218, 150]
+            }
+          ]
+        },
+        {
+          "name": "reins",
+          "parent": "lizord_head",
+          "pivot": [0, 19, -6],
+          "cubes": [
+            {
+              "origin": [-11.15, 16.25, -22],
+              "size": [1, 1, 23],
+              "uv": [0, 198],
+              "pivot": [-10.65, 16.75, -22],
+              "rotation": [36, 0, 0]
+            },
+            {
+              "origin": [10.15, 16.25, -22],
+              "size": [1, 1, 23],
+              "uv": [50, 198],
+              "pivot": [10.65, 16.75, -22],
+              "rotation": [36, 0, 0]
+            }
+          ]
+        },
+        {
+          "name": "right_rein",
+          "parent": "reins",
+          "pivot": [-10.65, 30.269, -3.393],
+          "cubes": [
+            {
+              "origin": [-11.15, 29.769, -3.593],
+              "size": [1, 1, 9],
+              "uv": [0, 224]
+            }
+          ]
+        },
+        {
+          "name": "left_rein",
+          "parent": "reins",
+          "pivot": [10.65, 30.269, -3.393],
+          "cubes": [
+            {
+              "origin": [10.15, 29.769, -3.593],
+              "size": [1, 1, 9],
+              "uv": [22, 224]
             }
           ]
         }

@@ -22,8 +22,7 @@
         "default": "geometry.minere.gremlin"
       },
       "spawn_egg": {
-        "base_color": "#0d0d0d",
-        "overlay_color": "#ccffcc"
+        "texture": "spawn_egg_gremlin"
       },
       "scripts": {
         "animate": ["controller", "attack_controller", "look_at_target"]
@@ -37,7 +36,12 @@
         "controller": "controller.animation.minere.gremlin",
         "attack_controller": "controller.animation.minere.gremlin_attack"
       },
-      "render_controllers": ["controller.render.minere.gremlin"]
+      "render_controllers": [
+        {
+          "controller.render.minere.gremlin.face": "query.is_scared || query.is_avoiding_mobs || query.is_avoiding_block || query.is_angry"
+        },
+        "controller.render.minere.gremlin"
+      ]
     }
   }
 }

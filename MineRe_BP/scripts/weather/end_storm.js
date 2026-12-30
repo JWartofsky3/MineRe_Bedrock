@@ -1,8 +1,8 @@
 import { world, system, EntityDamageCause, } from "@minecraft/server";
-import { addVector3, distVector3, randomVector3 } from "util/vector3Functions";
-import { getRandomIntInclusive } from "util/mathFunctions";
-import { spawnParticleCloud } from "particles/particleCloud";
-import { END_STORMS } from "settings";
+import { addVector3, distVector3, randomVector3 } from "../util/vector3Functions.js";
+import { getRandomIntInclusive } from "../util/mathFunctions.js";
+import { spawnParticleCloud } from "../particles/particleCloud.js";
+import { END_STORMS } from "../settings.js";
 const secondsToTicks = (seconds) => seconds * 20;
 const STORM_PROPERTIES = {
     BASE_CHANCE: 0.25,

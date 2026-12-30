@@ -1,0 +1,14 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "minere:netherzord_nest_shapes"
+    },
+    "features": [
+      ["minere:netherzord_nest_1", 1],
+      ["minere:netherzord_nest_2", 1],
+      ["minere:netherzord_nest_3", 1],
+      ["minere:netherzord_nest_4", 1]
+    ]
+  }
+}

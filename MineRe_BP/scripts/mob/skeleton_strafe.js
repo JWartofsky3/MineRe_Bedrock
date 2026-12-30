@@ -1,5 +1,5 @@
 import { EntityComponentTypes, system, } from "@minecraft/server";
-import { magnitudeVector3 } from "util/vector3Functions";
+import { magnitudeVector3 } from "../util/vector3Functions.js";
 const IS_STRAFING = "minere:is_strafing";
 const STRAFE_FORCE = 0.06;
 const ANGLE_CHANGE = 3;

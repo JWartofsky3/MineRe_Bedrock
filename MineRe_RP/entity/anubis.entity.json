@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minere:anubis",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/minere/anubis"
+      },
+      "geometry": {
+        "default": "geometry.minere.anubis"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_anubis"
+      },
+      "particle_effects": {
+        "dark_particles": "minere:dark_charge_particles"
+      },
+      "animations": {
+        "dark_particles_controller": "controller.animation.minere.corrupted_indigon_golem_particles",
+        "idle": "animation.minere.anubis.idle",
+        "summon": "animation.minere.anubis.summon",
+        "slam": "animation.minere.anubis.slam",
+        "charge": "animation.minere.anubis.charge",
+        "orb": "animation.minere.anubis.orb",
+        "teleport": "animation.minere.anubis.teleport",
+        "combat": "controller.animation.minere.anubis.combat"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          "dark_particles_controller",
+          "combat"
+        ]
+      }
+    }
+  }
+}

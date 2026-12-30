@@ -1,9 +1,11 @@
 import { ReplacePlaceholderEntitiesEvent } from "events/spawning/replacePlaceholderEntities";
+import { ProximityPlaceholderEvent } from "events/spawning/proximityPlaceholder";
 import { InfernoSpawnEvent } from "events/spawning/spawnInferno";
 import { GlacierSpawnEvent } from "events/spawning/spawnGlacier";
 import { EndCrystalDestructionEvent } from "events/reaction/endCrystalDestruction";
 import { EndermanTeleportTargetEvent } from "events/reaction/endermanTeleportTarget";
 import { CreakingApplyEffectsEvent } from "events/reaction/creakingApplyEffects";
+import { GoblinAlarmEvent } from "events/reaction/goblinAlarm";
 import { ArmorCurveEvent } from "events/player/armorCurveEvent";
 import { BonusXPEvent } from "events/player/bonusXPEvent";
 import { HorseDieRemoveChestEvent } from "events/reaction/horseDieRemoveChest";
@@ -17,6 +19,7 @@ export function RegisterCustomEvents() {
   registerIceMobFreezingImmunity();
   // spawn events
   new ReplacePlaceholderEntitiesEvent().register();
+  new ProximityPlaceholderEvent().register();
   new InfernoSpawnEvent().register();
   new GlacierSpawnEvent().register();
   new BabySpawnMatchParentEvent().register();
@@ -27,6 +30,7 @@ export function RegisterCustomEvents() {
   new EndCrystalDestructionEvent().register();
   new EndermanTeleportTargetEvent().register();
   new CreakingApplyEffectsEvent().register();
+  new GoblinAlarmEvent().register();
   new HorseDieRemoveChestEvent().register();
 
   // player events

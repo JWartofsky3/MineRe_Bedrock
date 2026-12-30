@@ -1,0 +1,32 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "minere:netherzord_nest_2"
+    },
+    "structure_name": "minere:netherzord_nest/2",
+    "adjustment_radius": 0,
+    "ground_level": 3,
+    "rotate_around_center": true,
+    "facing_direction": "random",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:netherrack",
+          "minecraft:basalt",
+          "minecraft:blackstone",
+          "minecraft:soul_soil",
+          "minecraft:gravel",
+          "minecraft:magma",
+          "minecraft:soul_sand",
+          "minecraft:quartz_ore",
+          "minecraft:nether_gold_ore",
+          "minecraft:red_mushroom",
+          "minecraft:brown_mushroom",
+          "minecraft:fire"
+        ]
+      }
+    }
+  }
+}

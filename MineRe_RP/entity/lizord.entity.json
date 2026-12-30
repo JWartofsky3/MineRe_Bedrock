@@ -4,31 +4,115 @@
     "description": {
       "identifier": "minere:lizord",
       "materials": {
-        "default": "ghast"
+        "default": "ghast",
+        "face": "entity_emissive_alpha",
+        "gear": "entity_alphatest",
+        "enchanted": "armor_enchanted"
       },
       "textures": {
         "default": "textures/entity/minere/lizord/lizord",
-        "shooting": "textures/entity/minere/lizord/lizord_shooting"
+        "mouth_open": "textures/entity/minere/lizord/mouth_open",
+        "shooting": "textures/entity/minere/lizord/lizord_shooting",
+        "tack_white": "textures/entity/minere/lizord/tack_white",
+        "tack_orange": "textures/entity/minere/lizord/tack_orange",
+        "tack_magenta": "textures/entity/minere/lizord/tack_magenta",
+        "tack_light_blue": "textures/entity/minere/lizord/tack_light_blue",
+        "tack_yellow": "textures/entity/minere/lizord/tack_yellow",
+        "tack_lime": "textures/entity/minere/lizord/tack_lime",
+        "tack_pink": "textures/entity/minere/lizord/tack_pink",
+        "tack_gray": "textures/entity/minere/lizord/tack_gray",
+        "tack_light_gray": "textures/entity/minere/lizord/tack_light_gray",
+        "tack_cyan": "textures/entity/minere/lizord/tack_cyan",
+        "tack_purple": "textures/entity/minere/lizord/tack_purple",
+        "tack_blue": "textures/entity/minere/lizord/tack_blue",
+        "tack_brown": "textures/entity/minere/lizord/tack_brown",
+        "tack_green": "textures/entity/minere/lizord/tack_green",
+        "tack_red": "textures/entity/minere/lizord/tack_red",
+        "tack_black": "textures/entity/minere/lizord/tack_black",
+        "white": "textures/entity/minere/lizord/white",
+        "white_shooting": "textures/entity/minere/lizord/white_shooting",
+        "chest": "textures/entity/minere/lizord/chest",
+        "saddle": "textures/entity/minere/lizord/saddle",
+        "empty": "textures/entity/minere/lizord/empty",
+        "armor_copper": "textures/entity/minere/lizord/armor/copper",
+        "armor_iron": "textures/entity/minere/lizord/armor/iron",
+        "armor_gold": "textures/entity/minere/lizord/armor/gold",
+        "armor_diamond": "textures/entity/minere/lizord/armor/diamond",
+        "armor_netherite": "textures/entity/minere/lizord/armor/netherite",
+        "armor_enderon": "textures/entity/minere/lizord/armor/enderon",
+        "armor_indigon": "textures/entity/minere/lizord/armor/indigon",
+        "enchanted": "textures/misc/enchanted_actor_glint",
+        "baby": "textures/entity/minere/lizord/baby",
+        "baby_white": "textures/entity/minere/lizord/baby_white"
       },
       "geometry": {
-        "default": "geometry.minere.lizord"
+        "default": "geometry.minere.lizord",
+        "baby": "geometry.minere.baby_lizord"
       },
       "spawn_egg": {
-        "base_color": "#EED66F",
-        "overlay_color": "#C0ECD2"
+        "texture": "spawn_egg_lizord"
       },
       "scripts": {
-        "animate": ["controller"],
-        "pre_animation": ["variable.ischarging = query.is_charged ? 1 : 0;"]
+        "animate": [
+          "controller",
+          {
+            "mounted_reins": "query.is_saddled && query.has_rider"
+          }
+        ],
+        "pre_animation": [
+          "variable.ischarging = query.is_charged ? 2 : query.property('minere:mounted_fireball_face');",
+          "v.rein_pitch = math.clamp(q.target_x_rotation, -18, 18);",
+          "v.rein_yaw = math.clamp(q.target_y_rotation, -28, 28);",
+          "v.rein_right_depth = 7.6 * math.cos(v.rein_yaw) - 6.0 * math.sin(v.rein_yaw);",
+          "v.rein_right_x = -6.0 * math.cos(v.rein_yaw) - 7.6 * math.sin(v.rein_yaw) + 10.65;",
+          "v.rein_right_y = 12.5 * math.cos(v.rein_pitch) - v.rein_right_depth * math.sin(v.rein_pitch) - 11.269;",
+          "v.rein_right_z = 12.5 * math.sin(v.rein_pitch) + v.rein_right_depth * math.cos(v.rein_pitch) - 2.607;",
+          "v.rein_right_flat = v.rein_right_x * v.rein_right_x + v.rein_right_z * v.rein_right_z;",
+          "v.rein_left_depth = 7.6 * math.cos(v.rein_yaw) + 6.0 * math.sin(v.rein_yaw);",
+          "v.rein_left_x = 6.0 * math.cos(v.rein_yaw) - 7.6 * math.sin(v.rein_yaw) - 10.65;",
+          "v.rein_left_y = 12.5 * math.cos(v.rein_pitch) - v.rein_left_depth * math.sin(v.rein_pitch) - 11.269;",
+          "v.rein_left_z = 12.5 * math.sin(v.rein_pitch) + v.rein_left_depth * math.cos(v.rein_pitch) - 2.607;",
+          "v.rein_left_flat = v.rein_left_x * v.rein_left_x + v.rein_left_z * v.rein_left_z;",
+          "variable.armor = query.is_item_name_any('slot.armor.body', 'minere:copper_lizord_armor') ? 1 : query.is_item_name_any('slot.armor.body', 'minere:iron_lizord_armor') ? 2 : query.is_item_name_any('slot.armor.body', 'minere:gold_lizord_armor') ? 3 : query.is_item_name_any('slot.armor.body', 'minere:diamond_lizord_armor') ? 4 : query.is_item_name_any('slot.armor.body', 'minere:netherite_lizord_armor') ? 5 : query.is_item_name_any('slot.armor.body', 'minere:enderon_lizord_armor') ? 6 : query.is_item_name_any('slot.armor.body', 'minere:indigon_lizord_armor') ? 7 : 0;",
+          "variable.armor_is_enchanted = variable.armor > 0 && query.is_enchanted;"
+        ]
       },
       "animations": {
+        "baby_walk": "animation.minere.lizord.baby_walk",
         "walk": "animation.minere.lizord.walk",
         "look_at_target": "animation.minere.lizord.look_at_target",
         "attack": "animation.minere.lizord.attack",
         "frills": "animation.minere.lizord.frills",
-        "controller": "controller.animation.minere.lizord"
+        "controller": "controller.animation.minere.lizord",
+        "mounted_reins": "animation.minere.lizord.mounted_reins",
+        "swim": "animation.minere.lizord.swim"
       },
-      "render_controllers": ["controller.render.minere.lizord"]
+      "render_controllers": [
+        {
+          "controller.render.minere.lizord.mouth": "!query.is_baby && variable.ischarging > 0"
+        },
+        {
+          "controller.render.minere.lizord.eyes": "!query.is_baby && variable.ischarging == 2"
+        },
+        {
+          "controller.render.minere.lizord.chest": "!query.is_baby"
+        },
+        {
+          "controller.render.minere.lizord.saddle": "!query.is_baby"
+        },
+        {
+          "controller.render.minere.lizord.armor": "!query.is_baby && variable.armor > 0"
+        },
+        {
+          "controller.render.minere.lizord.gear": "!query.is_baby && query.is_tamed"
+        },
+        {
+          "controller.render.minere.lizord.skin": "!query.is_baby"
+        },
+        {
+          "controller.render.minere.lizord.baby": "query.is_baby"
+        }
+      ]
     }
   }
 }

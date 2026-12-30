@@ -1,0 +1,4 @@
+interface:
+  display_name: "MineRe Bedrock Tests"
+  short_description: "Run isolated Bedrock tests using the fixed server path"
+  default_prompt: "Use $minere-bedrock-test to run an isolated Bedrock test."

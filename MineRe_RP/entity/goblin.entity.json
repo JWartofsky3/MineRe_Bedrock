@@ -10,14 +10,14 @@
       "textures": {
         "default": "textures/entity/minere/goblin/goblin",
         "blue": "textures/entity/minere/goblin/goblin_blue",
-        "trader": "textures/entity/minere/goblin/goblin_trader"
+        "overlay": "textures/entity/minere/goblin/goblin_overlay"
       },
       "geometry": {
-        "default": "geometry.minere.goblin"
+        "default": "geometry.minere.goblin",
+        "overlay": "geometry.minere.goblin_overlay"
       },
       "spawn_egg": {
-        "base_color": "#33cc33",
-        "overlay_color": "#3399ff"
+        "texture": "spawn_egg_goblin"
       },
       "scripts": {
         "scale": "0.75",
@@ -85,7 +85,8 @@
         "melee_spear_attack": "animation.player.melee_spear_attack"
       },
       "render_controllers": [
-        "controller.render.minere.goblin"
+        "controller.render.minere.goblin",
+        "controller.render.minere.goblin_overlay"
       ],
       "enable_attachables": true
     }

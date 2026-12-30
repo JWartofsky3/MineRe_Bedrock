@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "minere:ice_fortress"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 39407122,
+      "separation": 64,
+      "spacing": 129,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "minere:ice_fortress",
+        "weight": 1
+      }
+    ]
+  }
+}

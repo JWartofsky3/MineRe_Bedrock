@@ -1,0 +1,56 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:goblin_city/mining_end"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/mine",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/quarry",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/mason",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/ore",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/mining_prison",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      }
+    ],
+    "fallback": "minere:goblin_city/cap_mining_end"
+  }
+}

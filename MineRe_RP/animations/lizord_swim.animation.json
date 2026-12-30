@@ -1,0 +1,71 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.minere.lizord.swim": {
+      "loop": true,
+      "anim_time_update": "query.anim_time + query.delta_time * (0.46 + 0.64 * math.clamp(query.modified_move_speed, 0, 1.4))",
+      "bones": {
+        "lizord": {
+          "position": [0, "query.has_rider ? 0 : 0.44 * math.sin(query.anim_time * 720 - 35)", 0]
+        },
+        "lizord_head": {
+          "rotation": ["query.has_rider ? 0 : -4 + 1.2 * math.sin(query.anim_time * 720 - 55)", 0, 0]
+        },
+        "body": {
+          "rotation": [
+            "(query.has_rider ? 0.45 : 1.25) * math.sin(query.anim_time * 720 - 15)",
+            0,
+            "(query.has_rider ? 0.6 : 2.2) * math.sin(query.anim_time * 360 + 40)"
+          ]
+        },
+        "tail": {
+          "rotation": [
+            "7 + 4 * math.sin(query.anim_time * 720 - 75)",
+            "(15 + 18 * math.clamp(query.modified_move_speed, 0, 1)) * math.sin(query.anim_time * 360 - 65)",
+            "4 * math.sin(query.anim_time * 360 - 105)"
+          ]
+        },
+        "body_frill": {
+          "rotation": ["5 * math.sin(query.anim_time * 720 - 65)", 0, 0]
+        },
+        "top_frill": {
+          "rotation": ["3 * math.sin(query.anim_time * 720 + 10)", 0, 0]
+        },
+        "left_frill": {
+          "rotation": [0, "3 + 3 * math.sin(query.anim_time * 360 - 15)", 0]
+        },
+        "right_frill": {
+          "rotation": [0, "-3 + 3 * math.sin(query.anim_time * 360 - 15)", 0]
+        },
+        "front_left_leg": {
+          "rotation": [
+            "14 + (15 + 14 * math.clamp(query.modified_move_speed, 0, 1)) * math.sin(query.anim_time * 360)",
+            "-7 - 7 * math.sin(query.anim_time * 360 + 50)",
+            "33 + 12 * math.cos(query.anim_time * 360)"
+          ]
+        },
+        "front_right_leg": {
+          "rotation": [
+            "14 - (15 + 14 * math.clamp(query.modified_move_speed, 0, 1)) * math.sin(query.anim_time * 360)",
+            "7 - 7 * math.sin(query.anim_time * 360 + 50)",
+            "-33 + 12 * math.cos(query.anim_time * 360)"
+          ]
+        },
+        "rear_left_leg": {
+          "rotation": [
+            "39 - (12 + 12 * math.clamp(query.modified_move_speed, 0, 1)) * math.sin(query.anim_time * 360 - 22)",
+            "-8 + 6 * math.sin(query.anim_time * 360 + 28)",
+            "30 - 10 * math.cos(query.anim_time * 360 - 22)"
+          ]
+        },
+        "right_rear_leg": {
+          "rotation": [
+            "39 + (12 + 12 * math.clamp(query.modified_move_speed, 0, 1)) * math.sin(query.anim_time * 360 - 22)",
+            "8 + 6 * math.sin(query.anim_time * 360 + 28)",
+            "-30 - 10 * math.cos(query.anim_time * 360 - 22)"
+          ]
+        }
+      }
+    }
+  }
+}

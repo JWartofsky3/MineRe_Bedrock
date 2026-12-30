@@ -1,0 +1,56 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:goblin_city/industry_end"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/blacksmith",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/smelter",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/forge",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/tannery",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/bladesmith",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      }
+    ],
+    "fallback": "minere:goblin_city/cap_industry_end"
+  }
+}

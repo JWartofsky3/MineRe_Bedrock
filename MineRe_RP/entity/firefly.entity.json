@@ -43,8 +43,7 @@
       },
       "render_controllers": ["controller.render.minere.firefly"],
       "spawn_egg": {
-        "base_color": "#c9ff00",
-        "overlay_color": "#00ff61"
+        "texture": "spawn_egg_firefly"
       }
     }
   }

@@ -1,0 +1,36 @@
+const goblinNames = [
+  "Blak",
+  "Jikx",
+  "Wilk",
+  "Jiog",
+  "Ras",
+  "Chigets",
+  "Glabbies",
+  "Draloil",
+  "Gliesvusb",
+  "Krigalb",
+  "Plok",
+  "Glaact",
+  "Iasb",
+  "Ikt",
+  "Pac",
+  "Vruddeezz",
+  "Zritesb",
+  "Jiabdyk",
+  "Roheeng",
+  "Zremyts",
+  "Fik",
+  "Giax",
+  "Frord",
+  "Wirk",
+  "Iek",
+  "Plontet",
+  "Rirkiasb",
+  "Tiveerd",
+  "Vedets",
+  "Grudhykx",
+];
+
+export function randomGoblinName(): string {
+  return goblinNames[Math.floor(Math.random() * goblinNames.length)];
+}

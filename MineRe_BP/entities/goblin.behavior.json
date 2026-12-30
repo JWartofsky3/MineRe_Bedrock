@@ -201,26 +201,11 @@
         }
       },
       "trader_unit": {
-        "minecraft:health": {
-          "value": 16,
-          "max": 16
-        },
-        "minecraft:behavior.melee_box_attack": {
-          "priority": 5,
-          "horizontal_reach": 0.75,
-          "speed_multiplier": 1.0
-        },
-        "minecraft:equipment": {
-          "table": "loot_tables/entities/goblin/goblin_gear_trader.json"
-        },
-        "minecraft:loot": {
-          "table": "loot_tables/entities/goblin/goblin_trader.json"
-        },
-        "minecraft:experience_reward": {
-          "on_death": "query.last_hit_by_player ? 5 + (query.equipment_count * Math.Random(1,2)) : 0"
-        },
-        "minecraft:variant": {
-          "value": 2
+        "minecraft:transformation": {
+          "into": "minere:goblin_trader<minecraft:entity_spawned>",
+          "delay": {
+            "value": 0
+          }
         }
       },
       "angry": {
@@ -231,7 +216,7 @@
           "broadcast_anger_on_being_attacked": true,
           "broadcast_range": 32,
           "broadcast_targets": [
-            "goblin"
+            "goblin_hunter"
           ],
           "calm_event": {
             "event": "become_calm_event",
@@ -283,6 +268,32 @@
         "minecraft:behavior.panic": {
           "priority": 1,
           "speed_multiplier": 1.1
+        },
+        "minecraft:behavior.follow_parent": {
+          "priority": 5,
+          "speed_multiplier": 0.9
+        },
+        "minecraft:behavior.play": {
+          "priority": 8,
+          "speed_multiplier": 0.8,
+          "friend_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "goblin"
+                  },
+                  {
+                    "test": "is_baby",
+                    "subject": "other",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       "goblin_adult": {
@@ -444,17 +455,6 @@
           ]
         }
       },
-      "tradeable_goblin": {
-        "minecraft:behavior.trade_with_player": {
-          "priority": 7
-        },
-        "minecraft:economy_trade_table": {
-          "display_name": "Goblin Trader",
-          "table": "trading/goblin_trades.json",
-          "convert_trades_economy": true,
-          "new_screen": true
-        }
-      },
       "hunter": {
         "minecraft:type_family": {
           "family": [
@@ -475,9 +475,19 @@
       "alert_for_attack_targets": {
         "minecraft:behavior.nearest_attackable_target": {
           "priority": 4,
-          "within_radius": 16,
+          "within_radius": 24,
           "persist_time": 0,
           "entity_types": [
+            {
+              "filters": {
+                "test": "has_tag",
+                "subject": "other",
+                "value": "minere:goblin_aggressor"
+              },
+              "max_dist": 24,
+              "must_see": false,
+              "reevaluate_description": true
+            },
             {
               "filters": {
                 "any_of": [
@@ -527,6 +537,12 @@
                             "subject": "other",
                             "operator": "!=",
                             "value": "saddled"
+                          },
+                          {
+                            "test": "has_tag",
+                            "subject": "other",
+                            "operator": "!=",
+                            "value": "minere:goblin_city_deer"
                           }
                         ]
                       }
@@ -597,6 +613,7 @@
       }
     },
     "components": {
+      "minecraft:ambient_sound_interval": { "event_name": "ambient", "value": 10, "range": 15 },
       "minecraft:behavior.avoid_mob_type": {
         "priority": 2,
         "remove_target": true,
@@ -752,7 +769,17 @@
         "priority": 0
       },
       "minecraft:behavior.hurt_by_target": {
-        "priority": 1
+        "priority": 1,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "operator": "!=",
+              "value": "goblin"
+            }
+          }
+        ]
       },
       "minecraft:behavior.admire_item": {
         "priority": 2,
@@ -1138,12 +1165,7 @@
       "spawn_adult_trader": {
         "add": {
           "component_groups": [
-            "goblin_adult",
-            "alert_for_attack_targets",
-            "trader_unit",
-            "attack_cooldown",
-            "hunter",
-            "tradeable_goblin"
+            "trader_unit"
           ]
         }
       },

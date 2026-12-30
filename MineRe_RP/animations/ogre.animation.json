@@ -46,7 +46,7 @@
       "bones": {
         "left_leg": {
           "rotation": ["math.cos(query.anim_time * 55) * 60", 0, 0],
-          "position": [0, 0, "math.cos(query.anim_time * 55) * 5"]
+          "position": [0.0, 0.0, "(math.cos(query.anim_time * 55) * 5) * 1.4"]
         },
         "right_arm": {
           "rotation": [
@@ -64,7 +64,7 @@
         },
         "right_leg": {
           "rotation": ["math.cos(query.anim_time * 55) * -60", 0, 0],
-          "position": [0, 0, "math.cos(query.anim_time * 55) * -5"]
+          "position": [0.0, 0.0, "(math.cos(query.anim_time * 55) * -5) * 1.4"]
         },
         "torso": {
           "rotation": [
@@ -144,7 +144,7 @@
           "rotation": [0, 0, "math.max(math.cos(query.anim_time * 55) * -5, 0)"]
         },
         "torso": {
-          "position": [0, "math.cos(query.anim_time * 55) * 0.2", 0]
+          "position": [0.0, "(math.cos(query.anim_time * 55) * 0.2) * 1.4", 0.0]
         }
       }
     },
@@ -223,9 +223,9 @@
             "0.5833": [0, "query.target_y_rotation * 0.75", 0]
           },
           "position": {
-            "0.0": [0, 0, 0],
-            "0.1667": [0, 4, 0],
-            "0.5": [0, 0, 0]
+            "0.0": [0.0, 0.0, 0.0],
+            "0.1667": [0.0, 5.6, 0.0],
+            "0.5": [0.0, 0.0, 0.0]
           }
         },
         "torso": {
@@ -237,10 +237,10 @@
             "1.0": [0, "query.target_y_rotation * 0.25", 0]
           },
           "position": {
-            "0.0": [0, 0, 0],
-            "0.2083": [0, 1, 0],
-            "0.5": [0, -1, 0],
-            "0.8333": [0, 0, 0]
+            "0.0": [0.0, 0.0, 0.0],
+            "0.2083": [0.0, 1.4, 0.0],
+            "0.5": [0.0, -1.4, 0.0],
+            "0.8333": [0.0, 0.0, 0.0]
           }
         },
         "head": {
@@ -278,16 +278,16 @@
         },
         "left_leg": {
           "position": {
-            "0.0": [0, 0, 0],
-            "0.1667": [0, 2, 0],
-            "0.5417": [0, 0, 0]
+            "0.0": [0.0, 0.0, 0.0],
+            "0.1667": [0.0, 2.8, 0.0],
+            "0.5417": [0.0, 0.0, 0.0]
           }
         },
         "right_leg": {
           "position": {
-            "0.0": [0, 0, 0],
-            "0.25": [0, 2, 0],
-            "0.625": [0, 0, 0]
+            "0.0": [0.0, 0.0, 0.0],
+            "0.25": [0.0, 2.8, 0.0],
+            "0.625": [0.0, 0.0, 0.0]
           }
         }
       },
@@ -297,6 +297,37 @@
         },
         "0.55": {
           "effect": "smash"
+        }
+      }
+    },
+    "animation.minere.ogre.sit": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [0, -11.2, 0]
+        },
+        "torso": {
+          "rotation": [8, 0, 0]
+        },
+        "head": {
+          "rotation": [-8, 0, 0]
+        },
+        "left_leg": {
+          "rotation": [90, -18, 0],
+          "position": [-1, 0, 2]
+        },
+        "right_leg": {
+          "rotation": [90, 18, 0],
+          "position": [1, 0, 2]
+        },
+        "left_arm": {
+          "rotation": [21, 0, 21]
+        },
+        "right_arm": {
+          "rotation": [21, 0, -21]
+        },
+        "club": {
+          "rotation": [-33, 0, 0]
         }
       }
     }

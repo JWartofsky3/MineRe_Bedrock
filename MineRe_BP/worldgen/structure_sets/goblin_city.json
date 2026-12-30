@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "minere:goblin_city"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 91724651,
+      "separation": 119,
+      "spacing": 240,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "minere:goblin_city",
+        "weight": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:goblin_city/industry"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/industry_door",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 7
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/industry_straight",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/industry_turn",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/industry_left",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/industry_tee",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/industry_cross",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/goblin_city/industry_stairs",
+          "projection": "rigid",
+          "processors": "minere:goblin_city_stone"
+        },
+        "weight": 1
+      }
+    ],
+    "fallback": "minere:goblin_city/cap_industry"
+  }
+}

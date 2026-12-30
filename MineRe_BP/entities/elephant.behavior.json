@@ -904,7 +904,7 @@
           "crouching_skip_interact": true,
           "on_rider_enter_event": "minere:no_stroll",
           "on_rider_exit_event": "minere:allow_stroll",
-          "rider_can_interact": true,
+          "rider_can_interact": false,
           "dismount_mode": "on_top_center",
           "family_types": [
             "player"

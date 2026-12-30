@@ -1,0 +1,55 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:ice_fortress/freeze"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/freeze_open",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/freeze_pillars",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/freeze_stairs",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/freeze_archers",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/freeze_barrow",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

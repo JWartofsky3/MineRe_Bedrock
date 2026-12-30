@@ -1,0 +1,11 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:decorated_pot",
+      "textures": {
+        "demon_pottery_sherd": "textures/blocks/minere/demon_pottery_pattern"
+      }
+    }
+  }
+}

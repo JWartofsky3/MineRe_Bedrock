@@ -385,6 +385,17 @@
       "minecraft:conditional_bandwidth_optimization": {}
     },
     "events": {
+      "minere:spawn_snowy": {
+        "add": {
+          "component_groups": [
+            "minere:dire_wolf_calm",
+            "minere:dire_wolf_moveable",
+            "minere:dire_wolf_mode_switcher",
+            "minere:dire_wolf_daylight_sensor",
+            "white"
+          ]
+        }
+      },
       "minecraft:entity_spawned": {
         "sequence": [
           {

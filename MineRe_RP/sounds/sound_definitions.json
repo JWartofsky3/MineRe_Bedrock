@@ -512,6 +512,77 @@
         { "name": "sounds/mob/skelemoose/hurt1", "pitch": 1.1, "volume": 1.25 }
       ]
     },
+    "mob.anubis.ambient": {
+      "category": "hostile",
+      "min_distance": 3.0,
+      "max_distance": 48.0,
+      "sounds": [
+        "sounds/mob/anubis/ambient0",
+        "sounds/mob/anubis/ambient1"
+      ]
+    },
+    "mob.anubis.hurt": {
+      "category": "hostile",
+      "min_distance": 3.0,
+      "max_distance": 48.0,
+      "sounds": [
+        "sounds/mob/anubis/hurt0",
+        "sounds/mob/anubis/hurt1"
+      ]
+    },
+    "mob.anubis.death": {
+      "category": "hostile",
+      "min_distance": 3.0,
+      "max_distance": 48.0,
+      "sounds": [
+        "sounds/mob/anubis/death0"
+      ]
+    },
+    "mob.anubis.cast": {
+      "category": "hostile",
+      "min_distance": 3.0,
+      "max_distance": 48.0,
+      "sounds": [
+        "sounds/mob/anubis/cast0"
+      ]
+    },
+    "mob.anubis.summon": {
+      "category": "hostile",
+      "min_distance": 3.0,
+      "max_distance": 48.0,
+      "sounds": [
+        "sounds/mob/anubis/summon0"
+      ]
+    },
+    "mob.anubis.slam": {
+      "category": "hostile",
+      "min_distance": 3.0,
+      "max_distance": 48.0,
+      "sounds": [
+        "sounds/mob/anubis/slam0"
+      ]
+    },
+    "mob.zombie_crocman.ambient": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/mob/zombie_crocman/ambient0",
+        "sounds/mob/zombie_crocman/ambient1"
+      ]
+    },
+    "mob.zombie_crocman.hurt": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/mob/zombie_crocman/hurt0",
+        "sounds/mob/zombie_crocman/hurt1",
+        "sounds/mob/zombie_crocman/hurt2"
+      ]
+    },
+    "mob.zombie_crocman.death": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/mob/zombie_crocman/death0"
+      ]
+    },
     "mob.zombear.ambient": {
       "category": "ambient",
       "sounds": ["sounds/mob/zombear/ambient0", "sounds/mob/zombear/ambient1"]
@@ -850,6 +921,50 @@
         "sounds/mob/scorpion/walk0",
         "sounds/mob/scorpion/walk1",
         "sounds/mob/scorpion/walk2"
+      ]
+    },
+    "mob.mummy.ambient": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/mob/mummy/ambient0",
+        "sounds/mob/mummy/ambient1",
+        "sounds/mob/mummy/ambient2"
+      ]
+    },
+    "mob.mummy.hurt": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/mob/mummy/hurt0",
+        "sounds/mob/mummy/hurt1",
+        "sounds/mob/mummy/hurt2"
+      ]
+    },
+    "mob.mummy.death": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/mob/mummy/death0",
+        "sounds/mob/mummy/death1"
+      ]
+    },
+    "mob.mummy.step": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/mob/mummy/step0",
+        "sounds/mob/mummy/step1",
+        "sounds/mob/mummy/step2"
+      ]
+    },
+    "mob.mummy.inhale": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/mob/mummy/inhale"
+      ]
+    },
+    "mob.mummy.scream": {
+      "category": "hostile",
+      "sounds": [
+        "sounds/mob/mummy/scream0",
+        "sounds/mob/mummy/scream1"
       ]
     },
     "mob.vampire.ambient": {
@@ -1357,8 +1472,40 @@
         {
           "name": "sounds/mob/whale/whale3",
           "volume": 4
+        },
+        {
+          "name": "sounds/mob/whale/sonar",
+          "volume": 1
         }
       ]
+    },
+    "mob.whale.death": {
+      "category": "ambient",
+      "__use_legacy_max_distance": "true",
+      "sounds": [
+        {
+          "name": "sounds/mob/whale/whale0",
+          "volume": 4
+        },
+        {
+          "name": "sounds/mob/whale/whale1",
+          "volume": 4
+        },
+        {
+          "name": "sounds/mob/whale/whale2",
+          "volume": 4
+        },
+        {
+          "name": "sounds/mob/whale/whale3",
+          "volume": 4
+        }
+      ]
+    },
+    "mob.whale.sonar": {
+      "category": "neutral",
+      "sounds": ["sounds/mob/whale/sonar_attack"],
+      "max_distance": 48.0,
+      "min_distance": 2.0
     },
     "mob.yeti.step": {
       "category": "hostile",

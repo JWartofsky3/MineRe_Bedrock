@@ -1,0 +1,75 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:processor_list": {
+    "description": {
+      "identifier": "minere:illager_hideout_weathering"
+    },
+    "processors": [
+      {
+        "processor_type": "minecraft:rule",
+        "rules": [
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:cobblestone",
+              "probability": 0.24
+            },
+            "output_state": {
+              "name": "minecraft:mossy_cobblestone"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:stone_bricks",
+              "probability": 0.018
+            },
+            "output_state": {
+              "name": "minecraft:infested_stone_bricks"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:stone_bricks",
+              "probability": 0.009
+            },
+            "output_state": {
+              "name": "minecraft:infested_cracked_stone_bricks"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:stone_bricks",
+              "probability": 0.009
+            },
+            "output_state": {
+              "name": "minecraft:infested_mossy_stone_bricks"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:stone_bricks",
+              "probability": 0.16
+            },
+            "output_state": {
+              "name": "minecraft:cracked_stone_bricks"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:stone_bricks",
+              "probability": 0.19
+            },
+            "output_state": {
+              "name": "minecraft:mossy_stone_bricks"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

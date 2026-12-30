@@ -1,0 +1,19 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "minere:lizord_nest_white_west"
+    },
+    "places_feature": "minere:lizord_nest_white_nearby",
+    "distribution": {
+      "iterations": 1,
+      "scatter_chance": {
+        "numerator": 3,
+        "denominator": 4
+      },
+      "x": -12,
+      "y": 3,
+      "z": 4
+    }
+  }
+}

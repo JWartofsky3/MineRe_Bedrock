@@ -1,11 +1,25 @@
 {
-  "format_version": "1.16.0",
+  "format_version": "1.21.60",
   "minecraft:entity": {
     "description": {
       "identifier": "minere:lizord",
       "is_spawnable": true,
       "is_summonable": true,
-      "is_experimental": false
+      "is_experimental": false,
+      "properties": {
+        "minere:mounted_fireball_face": {
+          "type": "int",
+          "range": [0, 2],
+          "default": 0,
+          "client_sync": true
+        },
+        "minere:cloth": {
+          "type": "int",
+          "range": [0, 15],
+          "default": 9,
+          "client_sync": true
+        }
+      }
     },
     "component_groups": {
       "mode_switcher": {
@@ -19,6 +33,62 @@
           },
           "on_outside_range": {
             "event": "switch_to_ranged",
+            "target": "self"
+          }
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/entities/lizord.json"
+        },
+        "minecraft:experience_reward": {
+          "on_death": "query.last_hit_by_player ? 20 : 0"
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "within_radius": 32,
+          "entity_types": [
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "irongolem"
+                  }
+                ]
+              },
+              "max_dist": 48
+            }
+          ],
+          "must_see": true
+        },
+        "minecraft:despawn": {
+          "despawn_from_distance": {
+            "max_distance": 128,
+            "min_distance": 64
+          }
+        },
+        "minecraft:type_family": {
+          "family": [
+            "lizord",
+            "mob",
+            "monster"
+          ]
+        }
+      },
+      "minere:mounted_charge": {
+        "minecraft:timer": {
+          "time": 2.0,
+          "looping": false,
+          "time_down_event": {
+            "event": "minere:end_mounted_charge",
             "target": "self"
           }
         }
@@ -48,16 +118,1134 @@
           "speed_multiplier": 1.4,
           "hit_delay_pct": 0.5
         }
+      },
+      "white": {
+        "minecraft:variant": {
+          "value": 1
+        }
+      },
+      "city_resident": {
+        "minecraft:persistent": {},
+        "minecraft:timer": {
+          "time": 0.1,
+          "looping": false,
+          "time_down_event": {
+            "event": "minere:city_ready",
+            "target": "self"
+          }
+        }
+      },
+      "neutral": {
+        "minecraft:loot": {
+          "table": "loot_tables/entities/lizord.json"
+        },
+        "minecraft:experience_reward": {
+          "on_death": "query.last_hit_by_player ? 20 : 0"
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1
+        },
+        "minecraft:target_nearby_sensor": {
+          "inside_range": 3.5,
+          "outside_range": 4,
+          "must_see": true,
+          "on_inside_range": {
+            "event": "switch_to_melee",
+            "target": "self"
+          },
+          "on_outside_range": {
+            "event": "switch_to_ranged",
+            "target": "self"
+          }
+        },
+        "minecraft:tameable": {
+          "probability": 0.33,
+          "tame_items": [
+            "minecraft:beef",
+            "minecraft:cooked_beef",
+            "minecraft:porkchop",
+            "minecraft:cooked_porkchop",
+            "minecraft:chicken",
+            "minecraft:cooked_chicken",
+            "minecraft:rabbit",
+            "minecraft:cooked_rabbit",
+            "minecraft:mutton",
+            "minecraft:cooked_mutton",
+            "minecraft:cod",
+            "minecraft:cooked_cod",
+            "minecraft:salmon",
+            "minecraft:cooked_salmon",
+            "minecraft:tropical_fish"
+          ],
+          "tame_event": {
+            "event": "minere:tame",
+            "target": "self"
+          }
+        },
+        "minecraft:persistent": {}
+      },
+      "adult_size": {
+        "minecraft:collision_box": {
+          "width": 2,
+          "height": 1.75
+        }
+      },
+      "hatchling": {
+        "minecraft:is_baby": {},
+        "minecraft:collision_box": {
+          "width": 1,
+          "height": 1
+        },
+        "minecraft:healable": {
+          "items": [
+            {
+              "item": "minecraft:beef",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_beef",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:porkchop",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_porkchop",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:chicken",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_chicken",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:rabbit",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_rabbit",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:mutton",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_mutton",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cod",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_cod",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:salmon",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_salmon",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:tropical_fish",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:rotten_flesh",
+              "heal_amount": 2
+            }
+          ]
+        },
+        "minecraft:ageable": {
+          "feed_items": [
+            "minecraft:beef",
+            "minecraft:cooked_beef",
+            "minecraft:porkchop",
+            "minecraft:cooked_porkchop",
+            "minecraft:chicken",
+            "minecraft:cooked_chicken",
+            "minecraft:rabbit",
+            "minecraft:cooked_rabbit",
+            "minecraft:mutton",
+            "minecraft:cooked_mutton",
+            "minecraft:cod",
+            "minecraft:cooked_cod",
+            "minecraft:salmon",
+            "minecraft:cooked_salmon",
+            "minecraft:tropical_fish"
+          ],
+          "duration": 1200,
+          "grow_up": {
+            "event": "minere:grow",
+            "target": "self"
+          }
+        },
+        "minecraft:persistent": {}
+      },
+      "shy": {
+        "minecraft:tameable": {
+          "probability": 0.33,
+          "tame_items": [
+            "minecraft:beef",
+            "minecraft:cooked_beef",
+            "minecraft:porkchop",
+            "minecraft:cooked_porkchop",
+            "minecraft:chicken",
+            "minecraft:cooked_chicken",
+            "minecraft:rabbit",
+            "minecraft:cooked_rabbit",
+            "minecraft:mutton",
+            "minecraft:cooked_mutton",
+            "minecraft:cod",
+            "minecraft:cooked_cod",
+            "minecraft:salmon",
+            "minecraft:cooked_salmon",
+            "minecraft:tropical_fish"
+          ],
+          "tame_event": {
+            "event": "minere:tame",
+            "target": "self"
+          }
+        },
+        "minecraft:behavior.tempt": {
+          "priority": 2,
+          "within_radius": 16,
+          "can_get_scared": true,
+          "speed_multiplier": 0.55,
+          "items": [
+            "minecraft:beef",
+            "minecraft:cooked_beef",
+            "minecraft:porkchop",
+            "minecraft:cooked_porkchop",
+            "minecraft:chicken",
+            "minecraft:cooked_chicken",
+            "minecraft:rabbit",
+            "minecraft:cooked_rabbit",
+            "minecraft:mutton",
+            "minecraft:cooked_mutton",
+            "minecraft:cod",
+            "minecraft:cooked_cod",
+            "minecraft:salmon",
+            "minecraft:cooked_salmon",
+            "minecraft:tropical_fish"
+          ]
+        },
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 3,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 10,
+              "walk_speed_multiplier": 0.8,
+              "sprint_speed_multiplier": 1.33
+            }
+          ]
+        },
+        "minecraft:behavior.follow_parent": {
+          "priority": 4,
+          "speed_multiplier": 1.2
+        }
+      },
+      "pet": {
+        "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "self",
+                      "domain": "inventory",
+                      "operator": "not",
+                      "value": "saddle"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "saddle"
+                    },
+                    {
+                      "test": "is_sneak_held",
+                      "subject": "other",
+                      "value": false
+                    },
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "is_baby",
+                      "subject": "self",
+                      "value": false
+                    }
+                  ]
+                },
+                "target": "self"
+              },
+              "equip_item_slot": "0",
+              "play_sounds": "armor.equip_generic",
+              "interact_text": "action.interact.saddle"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "chest"
+                    },
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "is_baby",
+                      "subject": "self",
+                      "value": false
+                    }
+                  ],
+                  "none_of": [
+                    {
+                      "test": "has_component",
+                      "subject": "self",
+                      "value": "minecraft:is_chested"
+                    }
+                  ]
+                },
+                "target": "self",
+                "event": "minere:equip_chest"
+              },
+              "play_sounds": "armor.equip_generic",
+              "interact_text": "action.interact.attachchest",
+              "use_item": true
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "is_baby",
+                      "subject": "self",
+                      "value": false
+                    },
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "minere:copper_lizord_armor"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "minere:iron_lizord_armor"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "minere:gold_lizord_armor"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "minere:diamond_lizord_armor"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "minere:netherite_lizord_armor"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "minere:enderon_lizord_armor"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "minere:indigon_lizord_armor"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "target": "self"
+              },
+              "equip_item_slot": "1",
+              "play_sounds": "armor.equip_generic",
+              "interact_text": "action.interact.minere.add_armor"
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "rider_count",
+                      "subject": "self",
+                      "operator": "equals",
+                      "value": 0
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "self",
+                      "domain": "inventory",
+                      "value": "saddle"
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "shears"
+                    },
+                    {
+                      "test": "is_sneak_held",
+                      "subject": "other",
+                      "value": false
+                    },
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "is_baby",
+                      "subject": "self",
+                      "value": false
+                    }
+                  ]
+                }
+              },
+              "hurt_item": 1,
+              "drop_item_slot": "0",
+              "drop_item_y_offset": 1.1,
+              "interact_text": "action.interact.removesaddle",
+              "play_sounds": "unsaddle",
+              "vibration": "shear"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_white",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:white_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 0
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_orange",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:orange_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_magenta",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:magenta_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_light_blue",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:light_blue_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 3
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_yellow",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:yellow_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_lime",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:lime_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 5
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_pink",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:pink_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 6
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_gray",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:gray_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 7
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_light_gray",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:light_gray_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 8
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_cyan",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:cyan_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 9
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_purple",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:purple_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 10
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_blue",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:blue_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 11
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_brown",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:brown_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 12
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_green",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:green_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 13
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_red",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:red_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 14
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            },
+            {
+              "on_interact": {
+                "event": "minere:dye_black",
+                "target": "self",
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "minecraft:black_dye"
+                    },
+                    {
+                      "test": "int_property",
+                      "domain": "minere:cloth",
+                      "operator": "!=",
+                      "value": 15
+                    }
+                  ]
+                }
+              },
+              "use_item": true,
+              "interact_text": "action.interact.dye"
+            }
+          ]
+        }
+      },
+      "young_pet": {
+        "minecraft:behavior.follow_owner": {
+          "priority": 4,
+          "speed_multiplier": 1.15,
+          "start_distance": 6,
+          "stop_distance": 2
+        }
+      },
+      "mount": {
+        "minecraft:healable": {
+          "items": [
+            {
+              "item": "minecraft:beef",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_beef",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:porkchop",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_porkchop",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:chicken",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_chicken",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:rabbit",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_rabbit",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:mutton",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_mutton",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cod",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_cod",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:salmon",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:cooked_salmon",
+              "heal_amount": 5
+            },
+            {
+              "item": "minecraft:tropical_fish",
+              "heal_amount": 5
+            }
+          ]
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/entities/lizord.json"
+        },
+        "minecraft:experience_reward": {
+          "on_death": "query.last_hit_by_player ? 20 : 0"
+        },
+        "minecraft:equippable": {
+          "slots": [
+            {
+              "slot": 0,
+              "item": "saddle",
+              "accepted_items": [
+                "saddle"
+              ],
+              "on_equip": {
+                "event": "minere:equip_saddle"
+              },
+              "on_unequip": {
+                "event": "minere:remove_saddle"
+              }
+            },
+            {
+              "slot": 1,
+              "item": "minere:iron_lizord_armor",
+              "accepted_items": [
+                "minere:copper_lizord_armor",
+                "minere:iron_lizord_armor",
+                "minere:gold_lizord_armor",
+                "minere:diamond_lizord_armor",
+                "minere:netherite_lizord_armor",
+                "minere:enderon_lizord_armor",
+                "minere:indigon_lizord_armor"
+              ]
+            }
+          ]
+        },
+        "minecraft:inventory": {
+          "inventory_size": 17,
+          "container_type": "horse",
+          "restrict_to_owner": true
+        },
+        "minecraft:rideable": {
+          "on_rider_enter_event": "minere:lizord_mounted",
+          "seat_count": 1,
+          "crouching_skip_interact": true,
+          "family_types": [
+            "player"
+          ],
+          "interact_text": "action.interact.ride.horse",
+          "seats": [
+            {
+              "position": [0, 1.54125, -0.3]
+            }
+          ]
+        },
+        "minecraft:behavior.player_ride_tamed": {},
+        "minecraft:horse.jump_strength": {
+          "value": 0.6
+        }
+      },
+      "saddle": {
+        "minecraft:is_saddled": {},
+        "minecraft:input_ground_controlled": {},
+        "minecraft:can_power_jump": {},
+        "minecraft:variable_max_auto_step": {
+          "base_value": 1,
+          "controlled_value": 1.5
+        }
+      },
+      "chest": {
+        "minecraft:is_chested": {}
+      },
+      "yellow": {
+        "minecraft:variant": {
+          "value": 0
+        }
+      },
+      "nest_guard": {
+        "minecraft:target_nearby_sensor": {
+          "inside_range": 3.5,
+          "outside_range": 4,
+          "must_see": true,
+          "on_inside_range": {
+            "event": "switch_to_melee",
+            "target": "self"
+          },
+          "on_outside_range": {
+            "event": "switch_to_ranged",
+            "target": "self"
+          }
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/entities/lizord.json"
+        },
+        "minecraft:experience_reward": {
+          "on_death": "query.last_hit_by_player ? 20 : 0"
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "within_radius": 14,
+          "must_see": true,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 14
+            }
+          ]
+        },
+        "minecraft:type_family": {
+          "family": [
+            "lizord",
+            "mob",
+            "monster",
+            "lizord_guard"
+          ]
+        },
+        "minecraft:persistent": {},
+        "minecraft:home": {
+          "restriction_radius": 6,
+          "restriction_type": "all_movement"
+        },
+        "minecraft:behavior.move_towards_home_restriction": {
+          "priority": 2,
+          "speed_multiplier": 1.1
+        },
+        "minecraft:behavior.move_to_block": {
+          "priority": 5,
+          "search_range": 7,
+          "search_height": 3,
+          "tick_interval": 40,
+          "goal_radius": 3,
+          "target_blocks": [
+            "minere:lizord_egg",
+            "minere:white_lizord_egg"
+          ]
+        }
       }
     },
     "components": {
       "minecraft:nameable": {},
-      "minecraft:loot": {
-        "table": "loot_tables/entities/lizord.json"
-      },
-      "minecraft:experience_reward": {
-        "on_death": "query.last_hit_by_player ? 20 : 0"
-      },
       "minecraft:health": {
         "value": 70,
         "max": 70
@@ -91,9 +1279,6 @@
           }
         ]
       },
-      "minecraft:type_family": {
-        "family": ["lizord", "mob", "monster"]
-      },
       "minecraft:collision_box": {
         "width": 2,
         "height": 1.75
@@ -101,39 +1286,6 @@
       "minecraft:follow_range": {
         "value": 64,
         "max": 64
-      },
-      "minecraft:shooter": {
-        "def": "minecraft:fireball"
-      },
-      "minecraft:behavior.float": {
-        "priority": 0
-      },
-      "minecraft:behavior.hurt_by_target": {
-        "priority": 1
-      },
-      "minecraft:behavior.nearest_attackable_target": {
-        "priority": 2,
-        "within_radius": 32,
-        "entity_types": [
-          {
-            "filters": {
-              "any_of": [
-                {
-                  "test": "is_family",
-                  "subject": "other",
-                  "value": "player"
-                },
-                {
-                  "test": "is_family",
-                  "subject": "other",
-                  "value": "irongolem"
-                }
-              ]
-            },
-            "max_dist": 48
-          }
-        ],
-        "must_see": true
       },
       "minecraft:behavior.random_stroll": {
         "priority": 7,
@@ -155,10 +1307,30 @@
       "minecraft:movement": {
         "value": 0.25
       },
+      "minecraft:buoyant": {
+        "base_buoyancy": 1,
+        "apply_gravity": false,
+        "can_auto_step_from_liquid": true,
+        "movement_type": "bobbing",
+        "liquid_blocks": [
+          "minecraft:water",
+          "minecraft:flowing_water",
+          "minecraft:lava",
+          "minecraft:flowing_lava"
+        ]
+      },
+      "minecraft:water_movement": {
+        "drag_factor": 0.92
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.25
+      },
       "minecraft:navigation.walk": {
         "is_amphibious": true,
-        "can_path_over_water": false,
-        "avoid_water": true,
+        "can_swim": true,
+        "can_sink": false,
+        "can_path_over_water": true,
+        "avoid_water": false,
         "avoid_damage_blocks": true
       },
       "minecraft:movement.basic": {},
@@ -169,44 +1341,359 @@
         "hard_distance": 6,
         "max_distance": 10
       },
-      "minecraft:despawn": {
-        "despawn_from_distance": {
-          "max_distance": 128,
-          "min_distance": 64
-        }
-      },
       "minecraft:physics": {},
       "minecraft:pushable": {
         "is_pushable": true,
         "is_pushable_by_piston": true
       },
-      "minecraft:conditional_bandwidth_optimization": {}
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:type_family": {
+        "family": [
+          "lizord",
+          "mob"
+        ]
+      },
+      "minecraft:variant": {
+        "value": 0
+      }
     },
     "events": {
-      "minecraft:entity_spawned": {
+      "minere:lizord_mounted": {},
+      "minere:start_mounted_charge": {
+        "set_property": { "minere:mounted_fireball_face": 1 },
         "add": {
-          "component_groups": ["mode_switcher"]
+          "component_groups": [
+            "minere:mounted_charge"
+          ]
         }
+      },
+      "minere:end_mounted_charge": {
+        "set_property": { "minere:mounted_fireball_face": 0 },
+        "remove": {
+          "component_groups": [
+            "minere:mounted_charge"
+          ]
+        }
+      },
+      "minecraft:entity_spawned": {
+        "sequence": [
+          {
+            "add": {
+              "component_groups": [
+                "mode_switcher"
+              ]
+            }
+          },
+          {
+            "trigger": "minere:choose_skin"
+          }
+        ]
       },
       "switch_to_melee": {
         "remove": {
-          "component_groups": ["ranged_mode"]
+          "component_groups": [
+            "ranged_mode"
+          ]
         },
         "add": {
-          "component_groups": ["melee_mode"]
+          "component_groups": [
+            "melee_mode"
+          ]
         }
       },
       "switch_to_ranged": {
         "remove": {
-          "component_groups": ["melee_mode"]
+          "component_groups": [
+            "melee_mode"
+          ]
         },
         "add": {
-          "component_groups": ["ranged_mode"]
+          "component_groups": [
+            "ranged_mode"
+          ]
         }
       },
-      "minecraft:on_hurt_event": {
+      "minere:dye_white": {
+        "set_property": {
+          "minere:cloth": 0
+        }
+      },
+      "minere:dye_orange": {
+        "set_property": {
+          "minere:cloth": 1
+        }
+      },
+      "minere:dye_magenta": {
+        "set_property": {
+          "minere:cloth": 2
+        }
+      },
+      "minere:dye_light_blue": {
+        "set_property": {
+          "minere:cloth": 3
+        }
+      },
+      "minere:dye_yellow": {
+        "set_property": {
+          "minere:cloth": 4
+        }
+      },
+      "minere:dye_lime": {
+        "set_property": {
+          "minere:cloth": 5
+        }
+      },
+      "minere:dye_pink": {
+        "set_property": {
+          "minere:cloth": 6
+        }
+      },
+      "minere:dye_gray": {
+        "set_property": {
+          "minere:cloth": 7
+        }
+      },
+      "minere:dye_light_gray": {
+        "set_property": {
+          "minere:cloth": 8
+        }
+      },
+      "minere:dye_cyan": {
+        "set_property": {
+          "minere:cloth": 9
+        }
+      },
+      "minere:dye_purple": {
+        "set_property": {
+          "minere:cloth": 10
+        }
+      },
+      "minere:dye_blue": {
+        "set_property": {
+          "minere:cloth": 11
+        }
+      },
+      "minere:dye_brown": {
+        "set_property": {
+          "minere:cloth": 12
+        }
+      },
+      "minere:dye_green": {
+        "set_property": {
+          "minere:cloth": 13
+        }
+      },
+      "minere:dye_red": {
+        "set_property": {
+          "minere:cloth": 14
+        }
+      },
+      "minere:dye_black": {
+        "set_property": {
+          "minere:cloth": 15
+        }
+      },
+      "minere:equip_saddle": {
         "add": {
-          "component_groups": ["mode_switcher"]
+          "component_groups": [
+            "saddle"
+          ]
+        }
+      },
+      "minere:remove_saddle": {
+        "remove": {
+          "component_groups": [
+            "saddle"
+          ]
+        }
+      },
+      "minere:equip_chest": {
+        "add": {
+          "component_groups": [
+            "chest"
+          ]
+        }
+      },
+      "minere:remove_chest": {
+        "remove": {
+          "component_groups": [
+            "chest"
+          ]
+        }
+      },
+      "minere:city_spawn": {
+        "add": {
+          "component_groups": [
+            "city_resident"
+          ]
+        }
+      },
+      "minere:city_ready": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "city_resident"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "neutral"
+              ]
+            }
+          },
+          {
+            "trigger": "minere:choose_skin"
+          }
+        ]
+      },
+      "minere:hatch": {
+        "add": {
+          "component_groups": [
+            "hatchling",
+            "shy",
+            "yellow"
+          ]
+        }
+      },
+      "minere:tame": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "shy",
+                "neutral",
+                "melee_mode",
+                "ranged_mode"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "pet"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "test": "is_baby",
+              "value": true
+            },
+            "add": {
+              "component_groups": [
+                "young_pet"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "test": "is_baby",
+              "value": false
+            },
+            "add": {
+              "component_groups": [
+                "mount"
+              ]
+            }
+          }
+        ]
+      },
+      "minere:grow": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "hatchling",
+                "shy",
+                "young_pet"
+              ]
+            },
+            "add": { "component_groups": ["adult_size"] }
+          },
+          {
+            "filters": {
+              "test": "is_tamed",
+              "value": true
+            },
+            "add": {
+              "component_groups": [
+                "mount"
+              ]
+            }
+          },
+          {
+            "filters": {
+              "test": "is_tamed",
+              "value": false
+            },
+            "add": {
+              "component_groups": [
+                "neutral"
+              ]
+            }
+          }
+        ]
+      },
+      "minere:choose_skin": {
+        "sequence": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "has_biome_tag",
+                  "subject": "self",
+                  "value": "cold"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "subject": "self",
+                  "value": "frozen"
+                }
+              ]
+            },
+            "randomize": [
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "white"
+                  ]
+                }
+              },
+              {
+                "weight": 3,
+                "add": {
+                  "component_groups": [
+                    "yellow"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "minere:hatch_white": {
+        "add": {
+          "component_groups": [
+            "hatchling",
+            "shy",
+            "white"
+          ]
+        }
+      },
+      "minere:guard_nest": {
+        "add": {
+          "component_groups": [
+            "nest_guard",
+            "yellow"
+          ]
+        }
+      },
+      "minere:guard_white_nest": {
+        "add": {
+          "component_groups": [
+            "nest_guard",
+            "white"
+          ]
         }
       }
     }

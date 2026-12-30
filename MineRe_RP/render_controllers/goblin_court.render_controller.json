@@ -1,0 +1,65 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.minere.goblin_mercenary": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "backpack": "query.is_chested"
+        }
+      ]
+    },
+    "controller.render.minere.goblin_bands": {
+      "geometry": "Geometry.bands",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.bands": [
+            "Texture.bands_white",
+            "Texture.bands_orange",
+            "Texture.bands_magenta",
+            "Texture.bands_light_blue",
+            "Texture.bands_yellow",
+            "Texture.bands_lime",
+            "Texture.bands_pink",
+            "Texture.bands_gray",
+            "Texture.bands_light_gray",
+            "Texture.bands_cyan",
+            "Texture.bands_purple",
+            "Texture.bands_blue",
+            "Texture.bands_brown",
+            "Texture.bands_green",
+            "Texture.bands_red",
+            "Texture.bands_black"
+          ]
+        }
+      },
+      "textures": [
+        "Array.bands[query.property('minere:band_color')]"
+      ]
+    },
+    "controller.render.minere.goblin_king": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

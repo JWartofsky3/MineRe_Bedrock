@@ -1,4 +1,4 @@
-import { directionVector2, directionNumFromVector2, } from "util/vector2Functions";
+import { directionVector2, directionNumFromVector2, } from "../util/vector2Functions.js";
 export function getRandomIntInclusive(min, max) {
     min = Math.ceil(min);
     max = Math.floor(max);

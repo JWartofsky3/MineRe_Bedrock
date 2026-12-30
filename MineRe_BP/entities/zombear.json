@@ -258,6 +258,11 @@
       "minecraft:conditional_bandwidth_optimization": {}
     },
     "events": {
+      "minere:spawn_cold": {
+        "add": {
+          "component_groups": ["minere:zombear_calm", "minere:cold_zombear"]
+        }
+      },
       "minecraft:entity_spawned": {
         "sequence": [
           {

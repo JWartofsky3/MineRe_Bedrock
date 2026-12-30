@@ -5,7 +5,18 @@
       "identifier": "minecraft:cat",
       "spawn_category": "creature",
       "is_spawnable": true,
-      "is_summonable": true
+      "is_summonable": true,
+      "properties": {
+        "minecraft:sound_variant": {
+          "type": "enum",
+          "values": [
+            "default",
+            "royal"
+          ],
+          "default": "default",
+          "client_sync": true
+        }
+      }
     },
     "component_groups": {
       "minere:cat_go_home": {
@@ -660,6 +671,9 @@
                 }
               }
             ]
+          },
+          {
+            "trigger": "minecraft:randomize_sound_variant"
           }
         ]
       },
@@ -801,7 +815,8 @@
             "minecraft:cat_adult",
             "minecraft:cat_wild"
           ]
-        }
+        },
+        "trigger": "minecraft:randomize_sound_variant"
       },
       "minecraft:spawn_tame_baby": {
         "add": {
@@ -817,7 +832,8 @@
             "minecraft:cat_adult",
             "minecraft:cat_tame"
           ]
-        }
+        },
+        "trigger": "minecraft:randomize_sound_variant"
       },
       "minecraft:ageable_grow_up": {
         "remove": {
@@ -829,7 +845,8 @@
           "component_groups": [
             "minecraft:cat_adult"
           ]
-        }
+        },
+        "trigger": "minecraft:randomize_sound_variant"
       },
       "minecraft:on_tame": {
         "sequence": [
@@ -886,6 +903,22 @@
             "minere:cat_following"
           ]
         }
+      },
+      "minecraft:randomize_sound_variant": {
+        "randomize": [
+          {
+            "weight": 1,
+            "set_property": {
+              "minecraft:sound_variant": "default"
+            }
+          },
+          {
+            "weight": 1,
+            "set_property": {
+              "minecraft:sound_variant": "royal"
+            }
+          }
+        ]
       }
     }
   }

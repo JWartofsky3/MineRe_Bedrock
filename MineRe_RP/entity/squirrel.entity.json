@@ -37,8 +37,7 @@
       },
       "render_controllers": ["controller.render.minere.squirrel"],
       "spawn_egg": {
-        "base_color": "#b8653f",
-        "overlay_color": "#894b39"
+        "texture": "spawn_egg_squirrel"
       }
     }
   }

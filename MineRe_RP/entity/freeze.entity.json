@@ -37,8 +37,7 @@
         "controller.render.minere.freeze_breath"
       ],
       "spawn_egg": {
-        "base_color": "#c3fffa",
-        "overlay_color": "#94e6ff"
+        "texture": "spawn_egg_freeze"
       }
     }
   }

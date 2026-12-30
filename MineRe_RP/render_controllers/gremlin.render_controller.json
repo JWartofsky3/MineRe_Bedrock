@@ -4,7 +4,16 @@
     "controller.render.minere.gremlin": {
       "arrays": {
         "textures": {
-          "Array.default": ["Texture.cave", "Texture.nether", "Texture.ender"],
+          "Array.default": ["Texture.cave", "Texture.nether", "Texture.ender"]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Array.default[query.variant]"]
+    },
+    "controller.render.minere.gremlin.face": {
+      "arrays": {
+        "textures": {
           "Array.angry": [
             "Texture.cave_angry",
             "Texture.nether_angry",
@@ -18,13 +27,9 @@
         }
       },
       "geometry": "Geometry.default",
-      "materials": [
-        {
-          "*": "Material.default"
-        }
-      ],
+      "materials": [{ "*": "Material.default" }],
       "textures": [
-        "((query.is_scared || query.is_avoiding_mobs || query.is_avoiding_block) ? Array.scared[query.variant] : query.is_angry ? Array.angry[query.variant] : Array.default[query.variant])"
+        "(query.is_scared || query.is_avoiding_mobs || query.is_avoiding_block) ? Array.scared[query.variant] : Array.angry[query.variant]"
       ]
     }
   }

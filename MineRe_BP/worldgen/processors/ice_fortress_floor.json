@@ -1,0 +1,65 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:processor_list": {
+    "description": {
+      "identifier": "minere:ice_fortress_floor"
+    },
+    "processors": [
+      {
+        "processor_type": "minecraft:rule",
+        "rules": [
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:snow_bricks",
+              "probability": 0.11
+            },
+            "output_state": {
+              "name": "minecraft:snow"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:packed_ice_bricks",
+              "probability": 0.09
+            },
+            "output_state": {
+              "name": "minecraft:packed_ice"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:packed_ice",
+              "probability": 0.13
+            },
+            "output_state": {
+              "name": "minecraft:blue_ice"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:prismarine",
+              "probability": 0.22
+            },
+            "output_state": {
+              "name": "minecraft:prismarine_bricks"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:dark_prismarine",
+              "probability": 0.08
+            },
+            "output_state": {
+              "name": "minecraft:prismarine"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

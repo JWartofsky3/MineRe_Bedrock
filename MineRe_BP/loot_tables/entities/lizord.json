@@ -51,6 +51,50 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "killed_by_player_or_pets"
+        },
+        {
+          "condition": "has_variant",
+          "value": 0
+        },
+        {
+          "condition": "random_chance",
+          "chance": 0.05
+        }
+      ],
+      "entries": [
+        {
+          "type": "item",
+          "name": "minere:lizord_egg"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "killed_by_player_or_pets"
+        },
+        {
+          "condition": "has_variant",
+          "value": 1
+        },
+        {
+          "condition": "random_chance",
+          "chance": 0.05
+        }
+      ],
+      "entries": [
+        {
+          "type": "item",
+          "name": "minere:white_lizord_egg"
+        }
+      ]
     }
   ]
 }

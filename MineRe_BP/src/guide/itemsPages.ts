@@ -242,6 +242,7 @@ const itemDefinitions: GuideItemPageDefinition[] = [
           "item.minere:blaster_staff",
           "item.minere:enderon_bear_armor",
           "item.minere:enderon_elephant_armor",
+          "item.minere:enderon_lizord_armor",
           "tile.minere:teleporter.name",
           "tile.minere:enderon_block.name",
         ],
@@ -339,6 +340,7 @@ const itemDefinitions: GuideItemPageDefinition[] = [
           "tile.minere:indigon_block.name",
           "item.minere:indigon_bear_armor",
           "item.minere:indigon_elephant_armor",
+          "item.minere:indigon_lizord_armor",
         ],
       },
       {

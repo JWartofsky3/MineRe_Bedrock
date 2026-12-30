@@ -15,8 +15,7 @@
       },
       "render_controllers": ["controller.render.minere.ghost"],
       "spawn_egg": {
-        "base_color": "#ffffff",
-        "overlay_color": "#ffffff"
+        "texture": "spawn_egg_ghost"
       },
       "scripts": {
         "animate": ["controller"]

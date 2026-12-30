@@ -14,6 +14,9 @@
           ],
           "transitions": [
             {
+              "sitting": "query.is_sitting"
+            },
+            {
               "running": "query.ground_speed > 6.0 && query.all_animations_finished"
             },
             {
@@ -37,6 +40,9 @@
             "look_at_target"
           ],
           "transitions": [
+            {
+              "sitting": "query.is_sitting"
+            },
             {
               "walking": "query.ground_speed <= 5.0 && query.all_animations_finished"
             },
@@ -63,6 +69,9 @@
           ],
           "transitions": [
             {
+              "sitting": "query.is_sitting"
+            },
+            {
               "walking": "query.all_animations_finished"
             },
             {
@@ -75,6 +84,9 @@
           "animations": ["roar"],
           "transitions": [
             {
+              "sitting": "query.is_sitting"
+            },
+            {
               "walking": "query.all_animations_finished"
             }
           ],
@@ -84,6 +96,9 @@
           "animations": ["smash"],
           "transitions": [
             {
+              "sitting": "query.is_sitting"
+            },
+            {
               "walking": "query.all_animations_finished"
             },
             {
@@ -91,6 +106,15 @@
             }
           ],
           "blend_transition": 0.3
+        },
+        "sitting": {
+          "animations": ["sit", "breathe", "look_at_target"],
+          "transitions": [
+            {
+              "walking": "!query.is_sitting"
+            }
+          ],
+          "blend_transition": 0.35
         }
       }
     }

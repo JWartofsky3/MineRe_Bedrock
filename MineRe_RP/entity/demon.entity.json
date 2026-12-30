@@ -7,6 +7,8 @@
         "default": "entity_emissive_alpha"
       },
       "textures": {
+        "neutral": "textures/entity/minere/demon/demon_neutral",
+        "soul_neutral": "textures/entity/minere/demon/soul_demon_neutral",
         "default": "textures/entity/minere/demon/demon",
         "soul": "textures/entity/minere/demon/soul_demon"
       },
@@ -24,8 +26,7 @@
       },
       "render_controllers": ["controller.render.minere.demon"],
       "spawn_egg": {
-        "base_color": "#4f1515",
-        "overlay_color": "#af0000"
+        "texture": "spawn_egg_demon"
       },
       "particle_effects": {
         "spell": "minecraft:evoker_spell",
@@ -35,7 +36,6 @@
         "magic": "mob.demon.magic"
       },
       "scripts": {
-        "scale": "1.2",
         "animate": ["controller"]
       }
     }

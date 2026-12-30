@@ -1,0 +1,169 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.minere.baby_lizord",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [0, 0.5, 0]
+      },
+      "bones": [
+        {
+          "name": "lizord",
+          "pivot": [0, 7, 0]
+        },
+        {
+          "name": "body",
+          "parent": "lizord",
+          "pivot": [0, 7, 0],
+          "cubes": [
+            {
+              "origin": [-4, 3, -6],
+              "size": [8, 9, 14],
+              "uv": [0, 22]
+            }
+          ]
+        },
+        {
+          "name": "lizord_head",
+          "parent": "lizord",
+          "pivot": [0, 9, -4],
+          "cubes": [
+            {
+              "origin": [-6, 6, -15],
+              "size": [12, 10, 12],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "tail",
+          "parent": "lizord",
+          "pivot": [0, 6, 8],
+          "cubes": [
+            {
+              "origin": [-2, 4, 8],
+              "size": [4, 4, 8],
+              "uv": [0, 45]
+            }
+          ]
+        },
+        {
+          "name": "front_left_leg",
+          "parent": "lizord",
+          "pivot": [4, 7, -2],
+          "rotation": [0, 0, -10],
+          "cubes": [
+            {
+              "origin": [4, 0.5, -4],
+              "size": [4, 8, 4],
+              "uv": [48, 0]
+            }
+          ]
+        },
+        {
+          "name": "rear_left_leg",
+          "parent": "lizord",
+          "pivot": [4, 7, 7],
+          "rotation": [0, 0, -10],
+          "cubes": [
+            {
+              "origin": [4, 0.5, 5],
+              "size": [4, 8, 4],
+              "uv": [48, 0]
+            }
+          ]
+        },
+        {
+          "name": "left_frill",
+          "parent": "lizord_head",
+          "pivot": [6, 11, -10],
+          "rotation": [0, 10, 0],
+          "cubes": [
+            {
+              "origin": [6, 10, -10],
+              "size": [0, 3, 7],
+              "uv": {
+                "west": { "uv": [33, 53], "uv_size": [7, 3] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "front_right_leg",
+          "parent": "lizord",
+          "pivot": [-4, 7, -2],
+          "rotation": [0, 0, 10],
+          "cubes": [
+            {
+              "origin": [-8, 0.5, -4],
+              "size": [4, 8, 4],
+              "uv": [48, 0]
+            }
+          ]
+        },
+        {
+          "name": "right_rear_leg",
+          "parent": "lizord",
+          "pivot": [-4, 7, 7],
+          "rotation": [0, 0, 10],
+          "cubes": [
+            {
+              "origin": [-8, 0.5, 5],
+              "size": [4, 8, 4],
+              "uv": [48, 0]
+            }
+          ]
+        },
+        {
+          "name": "right_frill",
+          "parent": "lizord_head",
+          "pivot": [-6, 11, -10],
+          "rotation": [0, -10, 0],
+          "cubes": [
+            {
+              "origin": [-6, 10, -10],
+              "size": [0, 3, 7],
+              "uv": {
+                "east": { "uv": [26, 53], "uv_size": [7, 3] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "top_frill",
+          "parent": "lizord_head",
+          "pivot": [0, 16, -10],
+          "rotation": [10, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2, 16, -10],
+              "size": [4, 0, 7],
+              "uv": {
+                "up": { "uv": [53, 53], "uv_size": [-4, -7] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "body_frill",
+          "parent": "body",
+          "pivot": [0, 12, 1],
+          "rotation": [10, 0, 0],
+          "cubes": [
+            {
+              "origin": [-2, 12, 1],
+              "size": [4, 0, 7],
+              "uv": {
+                "up": { "uv": [53, 53], "uv_size": [-4, -7] }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

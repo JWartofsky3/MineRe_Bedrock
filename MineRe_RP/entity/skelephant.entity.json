@@ -26,8 +26,7 @@
         "default": "geometry.minere.skelephant"
       },
       "spawn_egg": {
-        "base_color": "#dedede",
-        "overlay_color": "#76604d"
+        "texture": "spawn_egg_skelephant"
       },
       "scripts": {
         "pre_animation": [

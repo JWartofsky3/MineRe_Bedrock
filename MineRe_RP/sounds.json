@@ -441,9 +441,101 @@
         ],
         "volume": 5
       },
+      "minere:goblin_villager": {
+        "events": {
+          "angry": "mob.goblin.angry",
+          "admire": "mob.goblin.admire",
+          "celebrate": "mob.goblin.laugh",
+          "tempt": "mob.goblin.admire",
+          "retreat": "mob.goblin.laugh",
+          "haggle.no": "mob.goblin.angry",
+          "shoot": "random.bow",
+          "ambient": "mob.goblin.ambient",
+          "hurt": "mob.goblin.hurt",
+          "death": "mob.goblin.die",
+          "haggle": "mob.goblin.admire",
+          "haggle.yes": "mob.goblin.laugh",
+          "step": {
+            "volume": 0.55
+          }
+        },
+        "pitch": [0.8, 1.2],
+        "volume": 1.0
+      },
+      "minere:goblin_trader": {
+        "events": {
+          "admire": "mob.goblin.admire",
+          "angry": "mob.goblin.angry",
+          "haggle": "mob.goblin.admire",
+          "haggle.yes": "mob.goblin.laugh",
+          "haggle.no": "mob.goblin.angry",
+          "ambient": "mob.goblin.ambient",
+          "shoot": "random.bow",
+          "celebrate": "mob.goblin.laugh",
+          "death": "mob.goblin.die",
+          "hurt": "mob.goblin.hurt",
+          "tempt": "mob.goblin.admire",
+          "retreat": {
+            "sound": "mob.goblin.laugh",
+            "pitch": [
+              1.2,
+              1.4
+            ],
+            "volume": 1.5
+          },
+          "step": {
+            "volume": 0.55
+          }
+        },
+        "pitch": [
+          0.8,
+          1.2
+        ],
+        "volume": 1
+      },
+      "minere:goblin_king": {
+        "events": {
+          "angry": "mob.goblin.angry",
+          "admire": "mob.goblin.admire",
+          "celebrate": "mob.goblin.laugh",
+          "tempt": "mob.goblin.admire",
+          "retreat": "mob.goblin.laugh",
+          "haggle": "mob.goblin.admire",
+          "haggle.yes": "mob.goblin.laugh",
+          "haggle.no": "mob.goblin.angry",
+          "shoot": "random.bow",
+          "ambient": "mob.goblin.ambient",
+          "death": "mob.goblin.die",
+          "hurt": "mob.goblin.hurt",
+          "step": { "volume": 0.55 }
+        },
+        "pitch": [0.7, 0.85]
+      },
+      "minere:goblin_mercenary": {
+        "events": {
+          "angry": "mob.goblin.angry",
+          "admire": "mob.goblin.admire",
+          "celebrate": "mob.goblin.laugh",
+          "tempt": "mob.goblin.admire",
+          "retreat": "mob.goblin.laugh",
+          "haggle": "mob.goblin.admire",
+          "haggle.yes": "mob.goblin.laugh",
+          "haggle.no": "mob.goblin.angry",
+          "ambient": "mob.goblin.ambient",
+          "shoot": "random.bow",
+          "death": "mob.goblin.die",
+          "hurt": "mob.goblin.hurt",
+          "step": { "volume": 0.55 }
+        },
+        "pitch": [0.85, 1.15]
+      },
       "minere:goblin": {
         "events": {
           "admire": "mob.goblin.admire",
+          "angry": "mob.goblin.angry",
+          "haggle": "mob.goblin.admire",
+          "haggle.yes": "mob.goblin.laugh",
+          "haggle.no": "mob.goblin.angry",
           "ambient": "mob.goblin.ambient",
           "shoot": "random.bow",
           "celebrate": "mob.goblin.laugh",
@@ -882,6 +974,11 @@
           "death": "mob.lizord.die",
           "hurt": "mob.lizord.hurt",
           "step": "mob.lizord.step",
+          "step.baby": {
+            "sound": "mob.lizord.step",
+            "pitch": [1.35, 1.55],
+            "volume": 0.65
+          },
           "shoot": {
             "sound": "mob.lizord.shoot",
             "volume": 3.25
@@ -903,6 +1000,11 @@
           "death": "mob.lizord.die",
           "hurt": "mob.lizord.hurt",
           "step": "mob.lizord.step",
+          "step.baby": {
+            "sound": "mob.lizord.step",
+            "pitch": [1.25, 1.45],
+            "volume": 0.7
+          },
           "shoot": {
             "sound": "mob.lizord.shoot",
             "volume": 3.25
@@ -994,8 +1096,8 @@
         "events": {
           "ambient": "mob.whale.ambient",
           "ambient.in.water": "mob.whale.ambient",
-          "death": "mob.whale.ambient",
-          "death.in.water": "mob.whale.ambient",
+          "death": "mob.whale.death",
+          "death.in.water": "mob.whale.death",
           "hurt": {
             "pitch": [
               0.2,
@@ -1072,6 +1174,16 @@
           0.7
         ],
         "volume": 0.6
+      },
+      "minere:mummy": {
+        "events": {
+          "ambient": "mob.mummy.ambient",
+          "death": "mob.mummy.death",
+          "hurt": "mob.mummy.hurt",
+          "step": "mob.mummy.step"
+        },
+        "pitch": [0.94, 1.04],
+        "volume": 0.85
       },
       "minere:vampire": {
         "events": {
@@ -1163,6 +1275,36 @@
           1.2
         ],
         "volume": 1
+      },
+      "minere:anubis": {
+        "events": {
+          "ambient": "mob.anubis.ambient",
+          "ambient.in.water": "mob.anubis.ambient",
+          "angry": "mob.anubis.ambient",
+          "hurt": "mob.anubis.hurt",
+          "hurt.in.water": "mob.anubis.hurt",
+          "death": "mob.anubis.death",
+          "death.in.water": "mob.anubis.death"
+        },
+        "pitch": [0.95, 1.05],
+        "volume": 2.0
+      },
+      "minere:zombie_crocman": {
+        "events": {
+          "ambient": "mob.zombie_crocman.ambient",
+          "ambient.in.water": "mob.zombie_crocman.ambient",
+          "angry": "mob.zombie_crocman.ambient",
+          "hurt": "mob.zombie_crocman.hurt",
+          "hurt.in.water": "mob.zombie_crocman.hurt",
+          "death": "mob.zombie_crocman.death",
+          "death.in.water": "mob.zombie_crocman.death",
+          "step": {
+            "sound": "mob.zombie.step",
+            "volume": 0.7
+          }
+        },
+        "pitch": [0.95, 1.05],
+        "volume": 2.0
       },
       "minere:zombear": {
         "events": {

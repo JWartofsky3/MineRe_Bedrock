@@ -1,5 +1,5 @@
 import { world, EntityComponentTypes, } from "@minecraft/server";
-import { REDUCED_HEALTH_REGEN } from "settings";
+import { REDUCED_HEALTH_REGEN } from "../settings.js";
 // makes the player heal half as much from hunger. It is disabled while player has Regeneration effect.
 export const playerHungerHeal = (data) => {
     if (data.entity.typeId !== "minecraft:player") {

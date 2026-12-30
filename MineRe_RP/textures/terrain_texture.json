@@ -4,6 +4,19 @@
   "padding": 8,
   "num_mip_levels": 4,
   "texture_data": {
+    "minere:lizord_egg": { "textures": "textures/blocks/minere/lizord_egg" },
+    "minere:lizord_egg_cracked": { "textures": "textures/blocks/minere/lizord_egg_cracked" },
+    "minere:lizord_egg_hatching": { "textures": "textures/blocks/minere/lizord_egg_hatching" },
+    "minere:white_lizord_egg": { "textures": "textures/blocks/minere/white_lizord_egg" },
+    "minere:white_lizord_egg_cracked": { "textures": "textures/blocks/minere/white_lizord_egg_cracked" },
+    "minere:white_lizord_egg_hatching": { "textures": "textures/blocks/minere/white_lizord_egg_hatching" },
+    "minere:netherzord_egg": { "textures": "textures/blocks/minere/netherzord_egg" },
+    "minere:netherzord_egg_cracked": { "textures": "textures/blocks/minere/netherzord_egg_cracked" },
+    "minere:netherzord_egg_hatching": { "textures": "textures/blocks/minere/netherzord_egg_hatching" },
+    "minere:shadow_altar": { "textures": "textures/blocks/minere/shadow_altar" },
+    "minere:shadow_altar_active": { "textures": "textures/blocks/minere/shadow_altar_active" },
+    "minere:ogre_head": { "textures": "textures/blocks/minere/ogre_head" },
+    "minere:ogre_skull": { "textures": "textures/blocks/minere/ogre_skull" },
     "minere:short_icicle": {
       "textures": "textures/blocks/minere/short_icicle"
     },

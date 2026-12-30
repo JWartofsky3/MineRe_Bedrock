@@ -65,8 +65,7 @@
       ],
       "enable_attachables": true,
       "spawn_egg": {
-        "base_color": "#e0e0d8",
-        "overlay_color": "#554f43"
+        "texture": "spawn_egg_evil_skeleton_monkey"
       }
     }
   }

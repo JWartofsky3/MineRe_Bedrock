@@ -1,0 +1,48 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.minere.whip.swing": {
+      "animation_length": 0.4,
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.08": ["v.is_first_person ? -14 : -68", "v.is_first_person ? -4 : -12", -6],
+            "0.15": ["v.is_first_person ? 9 : -39", "v.is_first_person ? 6 : 14", 2],
+            "0.23": ["v.is_first_person ? 12 : -14", "v.is_first_person ? 8 : 19", 4],
+            "0.32": [2, 5, 1],
+            "0.4": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.minere.whip.first_person_hold": {
+      "loop": true,
+      "bones": {
+        "root_item": {
+          "rotation": [66, 60, -60],
+          "position": [3, 23, 0]
+        },
+        "grip": {
+          "rotation": ["v.whip_frame == 1 ? -22 : (v.whip_frame == 3 ? 42 : (v.whip_frame == 4 ? 20 : 0))", 0, 0]
+        }
+      }
+    },
+    "animation.minere.whip.third_person_hold": {
+      "loop": true,
+      "bones": {
+        "root_item": {
+          "rotation": [90, 0, 0],
+          "position": [0.5, 20.5, -9.25]
+        },
+        "grip": {
+          "rotation": ["v.whip_frame == 1 ? -40 : (v.whip_frame == 3 ? 16 : (v.whip_frame == 4 ? 8 : 0))", 0, 0]
+        },
+        "lash": {
+          "rotation": [0, "v.whip_frame == 0 ? -76 : 45", 0],
+          "scale": "v.whip_frame == 0 ? 0.62 : 1.0"
+        }
+      }
+    }
+  }
+}

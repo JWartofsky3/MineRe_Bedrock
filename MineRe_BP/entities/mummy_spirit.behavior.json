@@ -1,0 +1,53 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minere:mummy_spirit",
+      "is_spawnable": false,
+      "is_summonable": false
+    },
+    "components": {
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          { "cause": "all", "deals_damage": "no" }
+        ]
+      }
+    },
+    "component_groups": {
+      "minere:release_ghost": {
+        "minecraft:transformation": {
+          "into": "minere:ghost",
+          "delay": { "value": 0.1 }
+        }
+      },
+      "minere:release_skull": {
+        "minecraft:transformation": {
+          "into": "minere:demon_skull<minecraft:entity_spawned>",
+          "delay": { "value": 0.1 }
+        }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "randomize": [
+          {
+            "weight": 1,
+            "add": { "component_groups": ["minere:release_ghost"] }
+          },
+          {
+            "weight": 1,
+            "add": { "component_groups": ["minere:release_skull"] }
+          }
+        ]
+      }
+    }
+  }
+}

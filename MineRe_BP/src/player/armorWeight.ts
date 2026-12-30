@@ -183,14 +183,13 @@ function getSoulSpeedMultiplier(player: Player) {
   if (!player?.isOnGround) {
     return 1.0;
   }
-  if (player.location.y - 0.75 < player.dimension.heightRange.min) {
+  const { dimension, location } = player;
+  const { min, max } = dimension.heightRange;
+  const y = Math.floor(location.y - 0.75);
+  if (y < min || y >= max) {
     return 1.0;
   }
-  const block = player.dimension.getBlock({
-    x: player.location.x,
-    y: player.location.y - 0.75,
-    z: player.location.z,
-  });
+  const block = dimension.getBlock({ x: location.x, y, z: location.z });
   if (!block) {
     return 1.0;
   }

@@ -55,72 +55,8 @@
               "pivot": [4, 38, -9],
               "rotation": [5, 0, 0],
               "uv": [98, 0]
-            }
-          ]
-        },
-        {
-          "name": "neutral",
-          "parent": "head",
-          "pivot": [0, 39, -2],
-          "cubes": [
+            },
             { "origin": [-7, 36, -8], "size": [14, 12, 12], "uv": [0, 28] }
-          ]
-        },
-        {
-          "name": "tame",
-          "parent": "head",
-          "pivot": [0, 39, -2],
-          "cubes": [
-            {
-              "origin": [-7, 36, -8],
-              "size": [14, 12, 12],
-              "uv": {
-                "north": { "uv": [0, 99], "uv_size": [14, 12] },
-                "east": { "uv": [0, 40], "uv_size": [12, 12] },
-                "south": { "uv": [38, 40], "uv_size": [14, 12] },
-                "west": { "uv": [26, 40], "uv_size": [12, 12] },
-                "up": { "uv": [12, 28], "uv_size": [14, 12] },
-                "down": { "uv": [26, 40], "uv_size": [14, -12] }
-              }
-            }
-          ]
-        },
-        {
-          "name": "angry",
-          "parent": "head",
-          "pivot": [0, 39, -2],
-          "cubes": [
-            {
-              "origin": [-7, 36, -8],
-              "size": [14, 12, 12],
-              "uv": {
-                "north": { "uv": [14, 99], "uv_size": [14, 12] },
-                "east": { "uv": [0, 40], "uv_size": [12, 12] },
-                "south": { "uv": [38, 40], "uv_size": [14, 12] },
-                "west": { "uv": [26, 40], "uv_size": [12, 12] },
-                "up": { "uv": [12, 28], "uv_size": [14, 12] },
-                "down": { "uv": [26, 40], "uv_size": [14, -12] }
-              }
-            }
-          ]
-        },
-        {
-          "name": "scared",
-          "parent": "head",
-          "pivot": [0, 39, -2],
-          "cubes": [
-            {
-              "origin": [-7, 36, -8],
-              "size": [14, 12, 12],
-              "uv": {
-                "north": { "uv": [0, 111], "uv_size": [14, 12] },
-                "east": { "uv": [0, 40], "uv_size": [12, 12] },
-                "south": { "uv": [38, 40], "uv_size": [14, 12] },
-                "west": { "uv": [26, 40], "uv_size": [12, 12] },
-                "up": { "uv": [12, 28], "uv_size": [14, 12] },
-                "down": { "uv": [26, 40], "uv_size": [14, -12] }
-              }
-            }
           ]
         },
         {

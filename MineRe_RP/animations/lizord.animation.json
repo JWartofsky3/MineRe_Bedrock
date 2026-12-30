@@ -4,7 +4,7 @@
     "animation.minere.lizord.look_at_target": {
       "loop": true,
       "bones": {
-        "head": {
+        "lizord_head": {
           "relative_to": {
             "rotation": "entity"
           },
@@ -20,7 +20,7 @@
       "loop": true,
       "anim_time_update": "query.modified_distance_moved",
       "bones": {
-        "head": {
+        "lizord_head": {
           "rotation": [0, "math.cos(query.anim_time * 38.17) *  5.0", 0]
         },
         "body": {
@@ -77,7 +77,7 @@
     "animation.minere.lizord.attack": {
       "animation_length": 0.5,
       "bones": {
-        "head": {
+        "lizord_head": {
           "rotation": {
             "0.0": [0, 0, 0],
             "0.1667": [7.5, 0, 0],

@@ -1,0 +1,95 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minere:anubis",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "minere:pose": {
+          "type": "enum",
+          "values": [
+            "idle",
+            "charge",
+            "orb",
+            "summon",
+            "teleport",
+            "slam"
+          ],
+          "default": "idle",
+          "client_sync": true
+        },
+        "minere:look_pitch": {
+          "type": "float",
+          "range": [
+            -40.0,
+            40.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "minere:look_yaw": {
+          "type": "float",
+          "range": [
+            -45.0,
+            45.0
+          ],
+          "default": 0.0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "anubis",
+          "monster",
+          "boss",
+          "undead",
+          "mob"
+        ]
+      },
+      "minecraft:boss": {
+        "name": "entity.minere:anubis.name",
+        "hud_range": 48
+      },
+      "minecraft:health": {
+        "value": 300,
+        "max": 300
+      },
+      "minecraft:collision_box": {
+        "width": 1.25,
+        "height": 3.375
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:can_fly": {},
+      "minecraft:ambient_sound_interval": {
+        "event_name": "ambient",
+        "value": 4,
+        "range": 4
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:persistent": {},
+      "minecraft:experience_reward": {
+        "on_death": "500"
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/anubis.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": "no"
+          }
+        ]
+      }
+    }
+  }
+}

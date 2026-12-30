@@ -1,0 +1,18 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:desert_pyramid/main_2_2"
+    },
+    "elements": [
+      {
+        "weight": 1,
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/desert_pyramid/main_2_2",
+          "projection": "rigid"
+        }
+      }
+    ]
+  }
+}

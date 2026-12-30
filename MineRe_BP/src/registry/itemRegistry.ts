@@ -29,12 +29,14 @@ import { BossTotem } from "items/components/bossTotem";
 import { IcePick } from "items/components/ice_pick";
 import { WindShovel } from "items/components/wind_shovel";
 import { ShadowScythe } from "items/components/shadow_scythe";
+import { Whip } from "items/components/whip";
 import { IndigonTool } from "items/components/indigon_tool";
 import { VenomSpear } from "items/components/venom_spear";
 import { slabDouble } from "items/components/slab_double";
 import { DarkChargeItem } from "items/components/dark_charge";
 
 export function registerItems(data: StartupEvent) {
+  data.itemComponentRegistry.registerCustomComponent("minere:whip", Whip);
   data.itemComponentRegistry.registerCustomComponent(
     "minere:elixir_of_experience",
     ElixirOfExperience,

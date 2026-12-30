@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:structure_set": {
+    "description": {
+      "identifier": "minere:illager_hideout"
+    },
+    "placement": {
+      "type": "minecraft:random_spread",
+      "salt": 31590217,
+      "separation": 8,
+      "spacing": 19,
+      "spread_type": "linear"
+    },
+    "structures": [
+      {
+        "structure": "minere:illager_hideout",
+        "weight": 1
+      }
+    ]
+  }
+}

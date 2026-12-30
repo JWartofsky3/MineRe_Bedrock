@@ -11,12 +11,12 @@ export const Helper0: ItemCustomComponent = {
       maxDistance: 16,
     })?.block;
     if (skull) {
-      testWitherRitual(skull);
+      testWitherRitual(skull, arg.source);
     }
   },
   onUseOn(arg) {
     if (arg.source instanceof Player) {
-      testWitherRitual(arg.block);
+      testWitherRitual(arg.block, arg.source);
     }
   },
 };

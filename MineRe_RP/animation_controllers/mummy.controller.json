@@ -1,0 +1,56 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.minere.mummy.posture": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "active": "query.has_target || query.modified_move_speed > 0.03 || !query.is_on_ground"
+            }
+          ],
+          "blend_transition": 0.25
+        },
+        "active": {
+          "animations": [
+            {
+              "walk": "math.min(1.0, query.modified_move_speed * 4.0)"
+            }
+          ],
+          "transitions": [
+            {
+              "idle": "!query.has_target && query.modified_move_speed < 0.01 && query.is_on_ground"
+            }
+          ],
+          "blend_transition": 0.25
+        }
+      }
+    },
+    "controller.animation.minere.mummy.scream_pose": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            {
+              "screaming": "query.is_charged"
+            }
+          ]
+        },
+        "screaming": {
+          "animations": [
+            "scream"
+          ],
+          "transitions": [
+            {
+              "idle": "query.all_animations_finished && !query.is_charged"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

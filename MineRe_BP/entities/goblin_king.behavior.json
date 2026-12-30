@@ -1,0 +1,213 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minere:goblin_king",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "minere:king_in_combat": {
+          "type": "bool",
+          "default": false
+        }
+      }
+    },
+    "component_groups": {
+      "minere:call_to_arms": {
+        "minecraft:angry": {
+          "duration": 30,
+          "angry_sound": "angry",
+          "sound_interval": {
+            "range_min": 2,
+            "range_max": 5
+          },
+          "broadcast_anger": true,
+          "broadcast_anger_on_attack": true,
+          "broadcast_anger_on_being_attacked": true,
+          "broadcast_range": 24,
+          "broadcast_targets": [
+            "goblin_hunter"
+          ],
+          "calm_event": {
+            "event": "minere:stand_down",
+            "target": "self"
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "goblin_king",
+          "goblin",
+          "mob"
+        ]
+      },
+      "minecraft:nameable": {
+        "allow_name_tag_renaming": false
+      },
+      "minecraft:persistent": {},
+      "minecraft:boss": {
+        "name": "entity.minere:goblin_king.name",
+        "hud_range": 10
+      },
+      "minecraft:collision_box": {
+        "width": 0.55,
+        "height": 1.65
+      },
+      "minecraft:health": {
+        "value": 120,
+        "max": 120
+      },
+      "minecraft:attack": {
+        "damage": 4
+      },
+      "minecraft:follow_range": {
+        "value": 32,
+        "max": 32
+      },
+      "minecraft:ambient_sound_interval": {
+        "event_name": "ambient",
+        "value": 10,
+        "range": 15
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? 40 : 0"
+      },
+      "minecraft:equipment": {
+        "table": "loot_tables/entities/goblin/goblin_king_gear.json",
+        "slot_drop_chance": [
+          {
+            "slot": "slot.weapon.mainhand",
+            "drop_chance": 0.085
+          },
+          {
+            "slot": "slot.armor.head",
+            "drop_chance": 0.085
+          },
+          {
+            "slot": "slot.armor.chest",
+            "drop_chance": 0.085
+          },
+          {
+            "slot": "slot.armor.legs",
+            "drop_chance": 0.085
+          },
+          {
+            "slot": "slot.armor.feet",
+            "drop_chance": 0.085
+          }
+        ]
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "event": "minere:talk",
+              "target": "self",
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              }
+            },
+            "use_item": false,
+            "interact_text": "action.interact.minere.goblin_king"
+          }
+        ]
+      },
+      "minecraft:on_target_acquired": {
+        "event": "minere:raise_alarm",
+        "target": "self"
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "operator": "!=",
+              "value": "goblin"
+            }
+          }
+        ]
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 2,
+        "must_see": false,
+        "persist_time": 0,
+        "entity_types": [
+          {
+            "filters": {
+              "all_of": [
+                { "test": "has_tag", "subject": "other", "value": "minere:goblin_aggressor" },
+                { "test": "is_family", "subject": "other", "operator": "!=", "value": "goblin" }
+              ]
+            },
+            "max_dist": 24,
+            "reevaluate_description": true
+          }
+        ]
+      },
+      "minecraft:behavior.melee_box_attack": {
+        "priority": 3,
+        "horizontal_reach": 0.85,
+        "speed_multiplier": 1.15
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 4,
+        "look_distance": 10
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 5
+      },
+      "minecraft:movement": {
+        "value": 0.28
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "can_open_doors": true
+      },
+      "minecraft:annotation.open_door": {},
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      }
+    },
+    "events": {
+      "minere:talk": {},
+      "minere:raise_alarm": {
+        "add": {
+          "component_groups": [
+            "minere:call_to_arms"
+          ]
+        },
+        "set_property": {
+          "minere:king_in_combat": true
+        }
+      },
+      "minere:stand_down": {
+        "remove": {
+          "component_groups": [
+            "minere:call_to_arms"
+          ]
+        },
+        "set_property": {
+          "minere:king_in_combat": false
+        }
+      }
+    }
+  }
+}

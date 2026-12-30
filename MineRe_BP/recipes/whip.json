@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "minere:whip"
+    },
+    "tags": ["crafting_table"],
+    "pattern": ["LLL", "L L", "  S"],
+    "key": {
+      "L": { "item": "minecraft:leather" },
+      "S": { "item": "minecraft:stick" }
+    },
+    "unlock": [{ "item": "minecraft:leather" }],
+    "result": { "item": "minere:whip" }
+  }
+}

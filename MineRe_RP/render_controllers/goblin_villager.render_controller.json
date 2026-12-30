@@ -1,0 +1,59 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.minere.goblin_villager": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.outfits": [
+            "Texture.baby",
+            "Texture.farmer",
+            "Texture.fisherman",
+            "Texture.shepherd",
+            "Texture.fletcher",
+            "Texture.librarian",
+            "Texture.cartographer",
+            "Texture.cleric",
+            "Texture.armorer",
+            "Texture.weaponsmith",
+            "Texture.toolsmith",
+            "Texture.butcher",
+            "Texture.leatherworker",
+            "Texture.mason"
+          ]
+        }
+      },
+      "textures": [
+        "Array.outfits[math.clamp(query.is_baby ? 0 : query.variant, 0, 13)]"
+      ]
+    },
+    "controller.render.minere.goblin_villager_face": {
+      "geometry": "Geometry.face",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.faces": [
+            "Texture.face_0",
+            "Texture.face_1",
+            "Texture.face_2",
+            "Texture.face_3",
+            "Texture.face_4",
+            "Texture.face_5"
+          ]
+        }
+      },
+      "textures": [
+        "Array.faces[math.clamp(query.skin_id, 0, 5)]"
+      ]
+    }
+  }
+}

@@ -12,10 +12,7 @@
         "default": "textures/entity/minere/web_spider"
       },
       "geometry": {
-        "default": "geometry.spider"
-      },
-      "scripts": {
-        "scale": "1.33"
+        "default": "geometry.minere.web_spider"
       },
       "animations": {
         "default_leg_pose": "animation.spider.default_leg_pose",
@@ -29,8 +26,7 @@
       ],
       "render_controllers": ["controller.render.spider"],
       "spawn_egg": {
-        "base_color": "#ffffff",
-        "overlay_color": "#ff0000"
+        "texture": "spawn_egg_web_spider"
       }
     }
   }

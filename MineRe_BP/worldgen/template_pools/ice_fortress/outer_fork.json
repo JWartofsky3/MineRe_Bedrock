@@ -1,0 +1,37 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:ice_fortress/outer_fork"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/outer_fork",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/west_turn",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/east_turn",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

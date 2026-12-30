@@ -1,5 +1,11 @@
 {
   "format_version": [1, 21, 40],
+  "minere:lizord_egg": { "sound": "metal" },
+  "minere:white_lizord_egg": { "sound": "metal" },
+  "minere:netherzord_egg": { "sound": "metal" },
+  "minere:shadow_altar": { "sound": "stone" },
+  "minere:ogre_head": { "sound": "cloth" },
+  "minere:ogre_skull": { "sound": "stone" },
   "minere:thick_icicle": {
     "sound": "glass"
   },

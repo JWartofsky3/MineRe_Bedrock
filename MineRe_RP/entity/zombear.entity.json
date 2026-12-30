@@ -55,8 +55,7 @@
         "controller.render.minere.zombear"
       ],
       "spawn_egg": {
-        "base_color": "#406b32",
-        "overlay_color": "#3a2111"
+        "texture": "spawn_egg_zombear"
       }
     }
   }

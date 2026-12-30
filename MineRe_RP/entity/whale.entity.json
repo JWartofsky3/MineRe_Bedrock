@@ -1,5 +1,5 @@
 {
-  "format_version": "1.8.0",
+  "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
       "identifier": "minere:whale",
@@ -13,20 +13,21 @@
         "default": "geometry.minere.whale"
       },
       "animations": {
-        "move": "animation.minere.whale.move"
+        "swim": "animation.minere.whale.swim",
+        "combat": "controller.animation.minere.whale.combat",
+        "charge": "animation.minere.whale.charge",
+        "release": "animation.minere.whale.release"
       },
       "scripts": {
-        "scale": "3.5"
+        "pre_animation": [
+          "variable.stroke = query.life_time * 96.0;",
+          "variable.effort = 0.28 + 0.72 * math.clamp(query.modified_move_speed, 0.0, 1.0);"
+        ],
+        "animate": ["swim", "combat"]
       },
-      "animation_controllers": [
-        {
-          "general": "controller.animation.dolphin.general"
-        }
-      ],
       "render_controllers": ["controller.render.default"],
       "spawn_egg": {
-        "base_color": "#155872",
-        "overlay_color": "#91a19f"
+        "texture": "spawn_egg_whale"
       }
     }
   }

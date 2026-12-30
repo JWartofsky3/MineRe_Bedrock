@@ -1,5 +1,9 @@
 {
   "texture_data": {
+    "minere.lizord_egg": { "textures": "textures/items/minere/lizord_egg" },
+    "minere.white_lizord_egg": { "textures": "textures/items/minere/white_lizord_egg" },
+    "minere.netherzord_egg": { "textures": "textures/items/minere/netherzord_egg" },
+    "minere.shadow_medallion": { "textures": "textures/items/minere/shadow_medallion" },
     "minere.acorn": {
       "textures": "textures/items/minere/acorn"
     },
@@ -90,6 +94,7 @@
     "minere.echo_staff": {
       "textures": "textures/items/minere/echo_staff"
     },
+    "minere.anubis_staff": { "textures": "textures/items/minere/anubis_staff" },
     "minere.dark_staff": {
       "textures": "textures/items/minere/dark_staff"
     },
@@ -113,6 +118,9 @@
     },
     "minere.ice_bomb": {
       "textures": "textures/items/minere/ice_bomb"
+    },
+    "minere.demon_pottery_sherd": {
+      "textures": "textures/items/minere/demon_pottery_sherd"
     },
     "minere.emerald_shard": {
       "textures": "textures/items/minere/emerald_shard"
@@ -210,6 +218,18 @@
     "minere.shadow_scythe": {
       "textures": "textures/items/minere/shadow_scythe"
     },
+    "minere.brutal_whip": {
+      "textures": "textures/items/minere/brutal_whip"
+    },
+    "minere.dark_whip": {
+      "textures": "textures/items/minere/dark_whip"
+    },
+    "minere.plasma_whip": {
+      "textures": "textures/items/minere/plasma_whip"
+    },
+    "minere.whip": {
+      "textures": "textures/items/minere/whip"
+    },
     "minere.copper_treecapitator": {
       "textures": "textures/items/minere/copper_treecapitator"
     },
@@ -297,6 +317,156 @@
     "spawn_egg_grizzly_bear": {
       "textures": "textures/items/minere/spawn_eggs/spawn_egg_grizzly_bear"
     },
+    "spawn_egg_anubis": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_anubis"
+    },
+    "spawn_egg_bird": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_bird"
+    },
+    "spawn_egg_biter": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_biter"
+    },
+    "spawn_egg_butterfly": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_butterfly"
+    },
+    "spawn_egg_corrupted_indigon_golem": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_corrupted_indigon_golem"
+    },
+    "spawn_egg_cosmic_jelly": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_cosmic_jelly"
+    },
+    "spawn_egg_deer": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_deer"
+    },
+    "spawn_egg_demon": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_demon"
+    },
+    "spawn_egg_demon_skull": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_demon_skull"
+    },
+    "spawn_egg_dire_wolf": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_dire_wolf"
+    },
+    "spawn_egg_eagle": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_eagle"
+    },
+    "spawn_egg_elephant": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_elephant"
+    },
+    "spawn_egg_ender_phantom": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_ender_phantom"
+    },
+    "spawn_egg_evil_skeleton_monkey": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_evil_skeleton_monkey"
+    },
+    "spawn_egg_firefly": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_firefly"
+    },
+    "spawn_egg_freeze": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_freeze"
+    },
+    "spawn_egg_friendly_walker": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_friendly_walker"
+    },
+    "spawn_egg_ghost": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_ghost"
+    },
+    "spawn_egg_glacier": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_glacier"
+    },
+    "spawn_egg_goblin": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_goblin"
+    },
+    "spawn_egg_goblin_trader": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_goblin_trader"
+    },
+    "spawn_egg_goblin_villager": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_goblin_villager"
+    },
+    "spawn_egg_gremlin": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_gremlin"
+    },
+    "spawn_egg_indigon_golem": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_indigon_golem"
+    },
+    "spawn_egg_inferno": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_inferno"
+    },
+    "spawn_egg_lizord": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_lizord"
+    },
+    "spawn_egg_monster_bat": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_monster_bat"
+    },
+    "spawn_egg_moose": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_moose"
+    },
+    "spawn_egg_mummy": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_mummy"
+    },
+    "spawn_egg_necromancer": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_necromancer"
+    },
+    "spawn_egg_netherzord": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_netherzord"
+    },
+    "spawn_egg_ogre": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_ogre"
+    },
+    "spawn_egg_owl": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_owl"
+    },
+    "spawn_egg_penguin": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_penguin"
+    },
+    "spawn_egg_queen_bee": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_queen_bee"
+    },
+    "spawn_egg_rat": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_rat"
+    },
+    "spawn_egg_scorpion": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_scorpion"
+    },
+    "spawn_egg_skelemoose": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_skelemoose"
+    },
+    "spawn_egg_skelephant": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_skelephant"
+    },
+    "spawn_egg_soul_stomp": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_soul_stomp"
+    },
+    "spawn_egg_squirrel": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_squirrel"
+    },
+    "spawn_egg_stomp": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_stomp"
+    },
+    "spawn_egg_vampire": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_vampire"
+    },
+    "spawn_egg_walker": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_walker"
+    },
+    "spawn_egg_web_spider": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_web_spider"
+    },
+    "spawn_egg_whale": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_whale"
+    },
+    "spawn_egg_wither_skeleton_horse": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_wither_skeleton_horse"
+    },
+    "spawn_egg_yeti": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_yeti"
+    },
+    "spawn_egg_zombear": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_zombear"
+    },
+    "spawn_egg_zombie_crocman": {
+      "textures": "textures/items/minere/spawn_eggs/spawn_egg_zombie_crocman"
+    },
     "minere.copper_elephant_armor": {
       "textures": "textures/items/minere/elephant_armor/copper"
     },
@@ -317,6 +487,27 @@
     },
     "minere.indigon_elephant_armor": {
       "textures": "textures/items/minere/elephant_armor/indigon"
+    },
+    "minere.copper_lizord_armor": {
+      "textures": "textures/items/minere/lizord_armor/copper"
+    },
+    "minere.iron_lizord_armor": {
+      "textures": "textures/items/minere/lizord_armor/iron"
+    },
+    "minere.gold_lizord_armor": {
+      "textures": "textures/items/minere/lizord_armor/gold"
+    },
+    "minere.diamond_lizord_armor": {
+      "textures": "textures/items/minere/lizord_armor/diamond"
+    },
+    "minere.netherite_lizord_armor": {
+      "textures": "textures/items/minere/lizord_armor/netherite"
+    },
+    "minere.enderon_lizord_armor": {
+      "textures": "textures/items/minere/lizord_armor/enderon"
+    },
+    "minere.indigon_lizord_armor": {
+      "textures": "textures/items/minere/lizord_armor/indigon"
     }
   },
   "resource_pack_name": "MineRe Resources",

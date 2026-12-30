@@ -1,7 +1,9 @@
 import { world, system, Player, StartupEvent } from "@minecraft/server";
 
 // ───────────────────────── Imports: Registry / Settings ─────────────────────────
+import { checkLizordNests } from "block/lizordEgg";
 import { registerBlocks } from "registry/blockRegistry";
+import { onLizordMounted, onWhipMelee, onWhipSwing } from "items/components/whip";
 import { registerItems } from "registry/itemRegistry";
 import { registerCustomEntities } from "registry/customEntityRegistry";
 import {
@@ -14,6 +16,7 @@ import {
 import { healFromItem } from "player/healFromItem";
 import { playerHungerHeal } from "player/playerHungerHeal";
 import { armorWeight } from "player/armorWeight";
+import { preventAnimalArmorUse, removePlayerBodyArmor } from "player/removeBodyArmor";
 import { getItemLoreSyncInterval, syncItemLore } from "items/itemLore";
 import { checkStaffEquipHint } from "items/staves/staffHints";
 
@@ -39,6 +42,7 @@ import { matchParent } from "events/spawning/babySpawnMatchParent";
 // ───────────────────────── Imports: World / Weather ─────────────────────────
 import { runEndStorms } from "weather/end_storm";
 import { useEmeraldStaff } from "items/staves/emerald_staff";
+import { useAnubisStaff } from "items/staves/anubis_staff";
 import { useDarkStaff } from "items/staves/dark_staff";
 import { RegisterCustomEvents } from "registry/eventRegistry";
 import { initializeGuideDiscovery } from "guide/discovery";
@@ -63,8 +67,11 @@ initializeGuideEquipmentDiscovery();
 initializeGuideAchievements();
 
 // ───────────────────────── Item Events ─────────────────────────
+world.afterEvents.playerSwingStart.subscribe(onWhipSwing);
+world.beforeEvents.entityHurt.subscribe(onWhipMelee);
 world.afterEvents.itemReleaseUse.subscribe(fireInfintyBowAfter);
 world.afterEvents.itemCompleteUse.subscribe(healFromItem);
+world.beforeEvents.itemUse.subscribe(preventAnimalArmorUse);
 
 world.beforeEvents.itemUse.subscribe((data) => {
   useAmethystStaff(data);
@@ -72,6 +79,7 @@ world.beforeEvents.itemUse.subscribe((data) => {
   useFireStaff(data);
   useBlasterStaff(data);
   useEmeraldStaff(data);
+  useAnubisStaff(data);
   useDarkStaff(data);
   useIceStaff(data);
 });
@@ -100,6 +108,10 @@ world.afterEvents.playerInteractWithBlock.subscribe((data) => {
 });
 
 // ───────────────────────── Entity Lifecycle ─────────────────────────
+world.afterEvents.dataDrivenEntityTrigger.subscribe(onLizordMounted, {
+  entityTypes: ["minere:lizord", "minere:netherzord"],
+  eventTypes: ["minere:lizord_mounted"],
+});
 
 world.afterEvents.entitySpawn.subscribe((data) => {
   const entity = data.entity;
@@ -112,6 +124,8 @@ world.afterEvents.entitySpawn.subscribe((data) => {
 });
 
 // ───────────────────────── Ticking Systems ─────────────────────────
+system.runInterval(removePlayerBodyArmor, 1);
+
 system.runInterval(() => {
   if (!world.getDynamicProperty(ARMOR_WEIGHT)?.valueOf()) return;
   world.getAllPlayers().forEach(armorWeight);
@@ -124,5 +138,9 @@ system.runInterval(() => {
 system.runInterval(() => {
   world.getAllPlayers().forEach(checkStaffEquipHint);
 }, 1);
+
+system.runInterval(() => {
+  world.getAllPlayers().forEach(checkLizordNests);
+}, DEFAULT_TICK);
 
 runEndStorms();

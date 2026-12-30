@@ -467,7 +467,7 @@ export function initializeGuideAchievements(): void {
       completeAchievement(player, "the_exchange");
     }
     if (
-      target.typeId === "minere:goblin" &&
+      (target.typeId === "minere:goblin" || target.typeId === "minere:goblin_trader") &&
       wasItemConsumed(beforeItemStack, itemStack, "minecraft:emerald")
     ) {
       completeAchievement(player, "black_market");

@@ -27,8 +27,7 @@
       ],
       "render_controllers": ["controller.render.default"],
       "spawn_egg": {
-        "base_color": "#0e0e0e",
-        "overlay_color": "#2f1c1c"
+        "texture": "spawn_egg_monster_bat"
       }
     }
   }

@@ -13,18 +13,21 @@ import {
   isTamedBy,
   takeCommand,
 } from "entities/helpers/commandableCompanion";
-import { createCompanionMessenger } from "entities/helpers/companionMessages";
+import {
+  createFollowerMovement,
+  followerIcons,
+} from "entities/helpers/followerMovement";
+import {
+  COMMAND_RANGE,
+  createCompanionMessenger,
+  isWithinCommandRange,
+} from "entities/helpers/companionMessages";
 import { Walker } from "entities/mobs/Walker";
 
-const COMMAND_RANGE = 32;
+const movement = createFollowerMovement("friendly_walker", "minere:patrol");
 const AUTO_TAME_RANGE = 16;
 const TAKE_COMMAND_EVENT = "minere:take_command";
 const RELINQUISH_COMMAND_EVENT = "minere:relinquish_command";
-const FOLLOW_OWNER_EVENT = "minere:follow_owner";
-const STAY_HERE_EVENT = "minere:stay_here";
-const PATROL_EVENT = "minere:patrol";
-const PATROL_ENABLED_PROPERTY = "minere:friendly_walker_patrol_enabled";
-const FOLLOW_OWNER_ENABLED_PROPERTY = "minere:friendly_walker_follow_owner_enabled";
 const ATTACK_MODE_PROPERTY = "minere:friendly_walker_attack_mode";
 const { send: sendFriendlyWalkerMessage } = createCompanionMessenger({
   commandRange: COMMAND_RANGE,
@@ -86,8 +89,6 @@ function showCommands(player: Player, walker: Entity): void {
     return;
   }
 
-  const isFollowing = isFollowingOwner(walker);
-  const isPatrolling = isPatrolEnabled(walker);
   const isOwner = isTamedBy(walker, player);
   const owned = isTamed(walker);
   const commandGreeting =
@@ -98,27 +99,21 @@ function showCommands(player: Player, walker: Entity): void {
     )
     .body({ translate: commandGreeting });
 
-  form.button({
-    translate: isFollowing
-      ? "ui.minere.friendly_walker.button.stop_following"
-      : "ui.minere.friendly_walker.button.follow",
-  }, isFollowing ? "textures/blocks/barrier" : "textures/items/string");
-  form.button({
-    translate: isPatrolling
-      ? "ui.minere.friendly_walker.button.hold_position"
-      : "ui.minere.friendly_walker.button.patrol",
-  }, isPatrolling ? "textures/items/iron_ingot" : "textures/items/feather");
+  const toggles = movement.addToggles(form, walker);
   if (isOwner) {
     form.button(
       { translate: "ui.minere.friendly_walker.button.settings" },
-      "textures/items/repeater",
+      followerIcons.settings,
     );
   }
-  form.button({
-    translate: owned
-      ? "ui.minere.friendly_walker.button.relinquish_command"
-      : "ui.minere.friendly_walker.button.take_command",
-  }, "textures/items/name_tag");
+  form.button(
+    {
+      translate: owned
+        ? "ui.minere.friendly_walker.button.relinquish_command"
+        : "ui.minere.friendly_walker.button.take_command",
+    },
+    followerIcons.command,
+  );
 
   form
     .show(player)
@@ -139,51 +134,18 @@ function showCommands(player: Player, walker: Entity): void {
         return;
       }
 
-      if (response.selection === 0) {
-        if (isFollowing) {
-          setPatrolEnabled(walker, true);
-          setFollowingOwner(walker, false);
-          walker.triggerEvent(PATROL_EVENT);
-          sendFriendlyWalkerMessage(
-            player,
-            walker,
-            "message.minere.friendly_walker.stop_following",
-          );
+      const action = toggles[response.selection];
+      if (action) {
+        if (
+          action === "follow" &&
+          !takeCommand(walker, player, TAKE_COMMAND_EVENT)
+        ) {
           return;
         }
-        if (!takeCommand(walker, player, TAKE_COMMAND_EVENT)) {
-          return;
-        }
-        setPatrolEnabled(walker, false);
-        setFollowingOwner(walker, true);
-        walker.triggerEvent(FOLLOW_OWNER_EVENT);
         sendFriendlyWalkerMessage(
           player,
           walker,
-          "message.minere.friendly_walker.following",
-        );
-        return;
-      }
-
-      if (response.selection === 1) {
-        if (isPatrolling) {
-          setPatrolEnabled(walker, false);
-          setFollowingOwner(walker, false);
-          walker.triggerEvent(STAY_HERE_EVENT);
-          sendFriendlyWalkerMessage(
-            player,
-            walker,
-            "message.minere.friendly_walker.holding_position",
-          );
-          return;
-        }
-        setPatrolEnabled(walker, true);
-        setFollowingOwner(walker, false);
-        walker.triggerEvent(PATROL_EVENT);
-        sendFriendlyWalkerMessage(
-          player,
-          walker,
-          "message.minere.friendly_walker.patrolling",
+          movement.applyToggle(walker, action),
         );
         return;
       }
@@ -269,10 +231,8 @@ function showRelinquishConfirmation(player: Player, walker: Entity): void {
       if (!isWithinCommandRange(player, walker) || !isTamedBy(walker, player)) {
         return;
       }
-      setPatrolEnabled(walker, true);
-      setFollowingOwner(walker, false);
       walker.triggerEvent(RELINQUISH_COMMAND_EVENT);
-      walker.triggerEvent(PATROL_EVENT);
+      movement.set(walker, "patrol");
       setAttackMode(walker, "hostile");
       sendFriendlyWalkerMessage(
         player,
@@ -283,44 +243,6 @@ function showRelinquishConfirmation(player: Player, walker: Entity): void {
     .catch((error) =>
       console.error("Failed to show Friendly Walker confirmation: " + error),
     );
-}
-
-function isWithinCommandRange(player: Player, walker: Entity): boolean {
-  if (player.dimension !== walker.dimension) {
-    return false;
-  }
-  const x = player.location.x - walker.location.x;
-  const y = player.location.y - walker.location.y;
-  const z = player.location.z - walker.location.z;
-  return x * x + y * y + z * z <= COMMAND_RANGE ** 2;
-}
-
-function isToggleEnabled(
-  entity: Entity,
-  property: string,
-  defaultValue: boolean,
-): boolean {
-  const value = entity.getDynamicProperty(property);
-  return typeof value === "boolean" ? value : defaultValue;
-}
-
-function isPatrolEnabled(walker: Entity): boolean {
-  return isToggleEnabled(walker, PATROL_ENABLED_PROPERTY, true);
-}
-
-function setPatrolEnabled(walker: Entity, enabled: boolean): void {
-  walker.setDynamicProperty(PATROL_ENABLED_PROPERTY, enabled);
-}
-
-function isFollowingOwner(walker: Entity): boolean {
-  return (
-    isTamed(walker) &&
-    isToggleEnabled(walker, FOLLOW_OWNER_ENABLED_PROPERTY, false)
-  );
-}
-
-function setFollowingOwner(walker: Entity, enabled: boolean): void {
-  walker.setDynamicProperty(FOLLOW_OWNER_ENABLED_PROPERTY, enabled);
 }
 
 function getAttackMode(walker: Entity): AttackMode {
@@ -345,11 +267,7 @@ function setAttackMode(walker: Entity, mode: AttackMode): void {
 
 function syncCommandState(walker: Entity): void {
   walker.triggerEvent("minere:initialize_movement");
-  if (isFollowingOwner(walker)) {
-    walker.triggerEvent(FOLLOW_OWNER_EVENT);
-    return;
-  }
-  walker.triggerEvent(isPatrolEnabled(walker) ? PATROL_EVENT : STAY_HERE_EVENT);
+  movement.sync(walker);
 }
 
 function syncAttackMode(walker: Entity): void {

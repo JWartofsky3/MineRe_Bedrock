@@ -1,7 +1,7 @@
 import { world, system, GameMode, ItemStack, } from "@minecraft/server";
-import { canPickupPot, getEnchantmentLevel } from "items/components/item_utils";
-import { addVector3, randomVector3 } from "util/vector3Functions";
-import { discoverBlock } from "guide/blockDiscovery";
+import { canPickupPot, getEnchantmentLevel } from "../items/components/item_utils.js";
+import { addVector3, randomVector3 } from "../util/vector3Functions.js";
+import { discoverBlock } from "../guide/blockDiscovery.js";
 const XP = 6;
 const GHOST_CHANCE = 0.75;
 const GHOST_COUNT = 2;

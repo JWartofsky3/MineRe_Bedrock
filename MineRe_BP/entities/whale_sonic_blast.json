@@ -1,0 +1,59 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minere:whale_sonic_blast",
+      "is_spawnable": false,
+      "is_summonable": false,
+      "spawn_category": "misc"
+    },
+    "component_groups": {
+      "minere:expired": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": ["projectile", "whale_sonic_blast"]
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 0.6
+      },
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": "origin",
+        "offset": [0, 2, 0],
+        "power": 0.85,
+        "gravity": 0,
+        "inertia": 1,
+        "liquid_inertia": 1,
+        "uncertainty_base": 0,
+        "uncertainty_multiplier": 0,
+        "on_hit": {
+          "impact_damage": {
+            "damage": { "min": 8, "max": 8 },
+            "scale_damage_with_difficulty": false,
+            "knockback": true
+          },
+          "remove_on_hit": {}
+        }
+      },
+      "minecraft:timer": {
+        "time": { "min": 2, "max": 2 },
+        "looping": false,
+        "time_down_event": {
+          "event": "minere:expire",
+          "target": "self"
+        }
+      }
+    },
+    "events": {
+      "minere:expire": {
+        "add": {
+          "component_groups": ["minere:expired"]
+        }
+      }
+    }
+  }
+}

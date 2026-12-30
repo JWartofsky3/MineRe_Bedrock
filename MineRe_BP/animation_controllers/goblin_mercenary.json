@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.minere.goblin_mercenary.held_item": {
+      "initial_state": "select",
+      "states": {
+        "select": {
+          "transitions": [
+            { "bomb": "q.is_item_name_any('slot.weapon.mainhand', 'minere:bomb')" },
+            { "poison_bomb": "q.is_item_name_any('slot.weapon.mainhand', 'minere:poison_bomb')" },
+            { "bow": "q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow', 'minecraft:crossbow') || q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_bow', 'minecraft:is_crossbow')" },
+            { "melee": "1.0" }
+          ]
+        },
+        "melee": {
+          "on_entry": ["@s minere:use_melee"],
+          "transitions": [
+            { "select": "q.is_item_name_any('slot.weapon.mainhand', 'minere:bomb', 'minere:poison_bomb', 'minecraft:bow', 'minecraft:crossbow') || q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_bow', 'minecraft:is_crossbow')" }
+          ]
+        },
+        "bow": {
+          "on_entry": ["@s minere:use_bow"],
+          "transitions": [
+            { "select": "!(q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow', 'minecraft:crossbow') || q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_bow', 'minecraft:is_crossbow'))" }
+          ]
+        },
+        "bomb": {
+          "on_entry": ["@s minere:use_bomb"],
+          "transitions": [
+            { "select": "!q.is_item_name_any('slot.weapon.mainhand', 'minere:bomb')" }
+          ]
+        },
+        "poison_bomb": {
+          "on_entry": ["@s minere:use_poison_bomb"],
+          "transitions": [
+            { "select": "!q.is_item_name_any('slot.weapon.mainhand', 'minere:poison_bomb')" }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -120,6 +120,37 @@ const deerPage = new EntityPage({
   ],
 });
 
+const mummyPage = new EntityPage({
+  name: { translate: "entity.minere:mummy.name" },
+  imagePath: "textures/guide/monsters/mummy",
+  maxHealth: 60,
+  attack: 8,
+  effects: [
+    { glyph: HUNGER_GLYPH, effectKey: "hunger_ii", durationSeconds: 10 },
+  ],
+  experience: 8,
+  description: { translate: "guide.minere.entity.mummy.description" },
+  drops: [
+    {
+      text: "guide.minere.entity.mummy.drop.paper",
+      iconPath: "textures/items/paper",
+    },
+    {
+      text: "guide.minere.entity.mummy.drop.rotten_flesh",
+      iconPath: "textures/items/rotten_flesh",
+    },
+    {
+      text: "guide.minere.entity.mummy.drop.gold_ingot",
+      iconPath: "textures/items/gold_ingot",
+    },
+    {
+      text: "guide.minere.entity.mummy.drop.dark_charge",
+      iconPath: "textures/items/minere/dark_charge",
+    },
+  ],
+  spawning: [{ translate: "guide.minere.entity.mummy.spawn.desert" }],
+});
+
 const vampirePage = new EntityPage({
   name: { translate: "entity.minere:vampire.name" },
   imagePath: "textures/guide/monsters/vampire",
@@ -287,6 +318,7 @@ const friendlyWalkerPage = new EntityPage({
 const entityPages = new Map<string, EntityPage>([
   ["minere:moose", moosePage],
   ["minere:deer", deerPage],
+  ["minere:mummy", mummyPage],
   ["minere:vampire", vampirePage],
   ["minere:grizzly_bear", grizzlyBearPage],
   ["minere:indigon_golem", indigonGolemPage],
@@ -341,10 +373,12 @@ const guideImagePaths: Partial<Record<string, string>> = {
   "minere:skelephant": "textures/guide/monsters/skelephant",
   "minere:soul_stomp": "textures/guide/monsters/soul_stomp",
   "minere:stomp": "textures/guide/monsters/stomp",
+  "minere:mummy": "textures/guide/monsters/mummy",
   "minere:vampire": "textures/guide/monsters/vampire",
   "minere:walker": "textures/guide/monsters/walker",
   "minere:web_spider": "textures/guide/monsters/web_spider",
   "minere:yeti": "textures/guide/monsters/yeti",
+  "minere:zombie_crocman": "textures/guide/monsters/zombie_crocman",
   "minere:zombear": "textures/guide/monsters/zombear",
   "minere:evil_skeleton_monkey": "textures/guide/monsters/evil_skeleton_monkey",
   "minere:inferno": "textures/guide/bosses/inferno",
@@ -411,7 +445,7 @@ const basicGuidePages: Readonly<Record<string, BasicGuidePage>> = {
     tameItems: 5,
     breedItems: 1,
     equipment: 4,
-    abilities: 1,
+    abilities: 2,
     drops: 3,
   },
   "minere:firefly": {
@@ -467,7 +501,8 @@ const basicGuidePages: Readonly<Record<string, BasicGuidePage>> = {
     drops: 1,
   },
   "minere:whale": {
-    health: 100,
+    health: 200,
+    attack: 8,
     spawning: 1,
     drops: 1,
   },
@@ -541,7 +576,9 @@ const basicGuidePages: Readonly<Record<string, BasicGuidePage>> = {
     health: 70,
     attack: [7, 9],
     spawning: 2,
-    drops: 2,
+    tameItems: 2,
+    abilities: 1,
+    drops: 3,
   },
   "minere:monster_bat": {
     health: 10,
@@ -559,13 +596,15 @@ const basicGuidePages: Readonly<Record<string, BasicGuidePage>> = {
     health: 120,
     attack: [9, 12],
     spawning: 2,
-    drops: 3,
+    tameItems: 2,
+    abilities: 1,
+    drops: 4,
   },
   "minere:ogre": {
     health: 120,
     attack: [4, 7],
     spawning: 6,
-    drops: 5,
+    drops: 6,
     abilities: 2,
   },
   "minere:scorpion": {
@@ -630,6 +669,15 @@ const basicGuidePages: Readonly<Record<string, BasicGuidePage>> = {
     drops: 4,
     abilities: 4,
     weaknesses: 1,
+  },
+  "minere:zombie_crocman": {
+    health: 30,
+    attack: 3,
+    spawning: 1,
+    experience: 5,
+    abilities: 1,
+    equipment: 2,
+    drops: 2,
   },
   "minere:zombear": {
     health: 60,

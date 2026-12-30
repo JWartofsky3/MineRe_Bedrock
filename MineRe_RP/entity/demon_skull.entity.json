@@ -26,8 +26,7 @@
         "flap": "mob.phantom.flap"
       },
       "spawn_egg": {
-        "base_color": "#58686e",
-        "overlay_color": "#401201"
+        "texture": "spawn_egg_demon_skull"
       }
     }
   }

@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "minere:netherzord_nest_floor"
+    },
+    "feature_to_snap": "minere:netherzord_nest_group",
+    "surface": "floor",
+    "search_range": 14,
+    "allow_non_air_placement": false,
+    "allow_underwater_placement": false,
+    "allowed_surface_blocks": [
+      "minecraft:netherrack",
+      "minecraft:basalt",
+      "minecraft:blackstone",
+      "minecraft:soul_soil",
+      "minecraft:gravel",
+      "minecraft:magma"
+    ]
+  }
+}

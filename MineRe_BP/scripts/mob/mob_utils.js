@@ -1,5 +1,5 @@
 import { EntityComponentTypes, } from "@minecraft/server";
-import { getBlock, isSolid } from "block/blockUtils";
+import { getBlock, isSolid } from "../block/blockUtils.js";
 export function isAlive(entity) {
     if (!entity || !entity?.isValid) {
         return false;

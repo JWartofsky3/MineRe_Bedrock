@@ -52,8 +52,7 @@
       },
       "render_controllers": ["controller.render.cow"],
       "spawn_egg": {
-        "texture": "spawn_egg",
-        "texture_index": 29
+        "texture": "spawn_egg_wither_skeleton_horse"
       }
     }
   }

@@ -1,0 +1,21 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "minere:indigon_lizord_armor"
+    },
+    "tags": ["crafting_table"],
+    "pattern": ["BI ", "III"],
+    "key": {
+      "B": {
+        "item": "minere:indigon_block"
+      },
+      "I": {
+        "item": "minere:indigon_ingot"
+      }
+    },
+    "result": {
+      "item": "minere:indigon_lizord_armor"
+    }
+  }
+}

@@ -48,8 +48,7 @@
         "summon": "mob.evocation_illager.prepare_summon"
       },
       "spawn_egg": {
-        "base_color": "#4f00ff",
-        "overlay_color": "#3e05ba"
+        "texture": "spawn_egg_indigon_golem"
       },
       "scripts": {
         "pre_animation": [

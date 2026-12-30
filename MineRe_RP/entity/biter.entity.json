@@ -15,8 +15,7 @@
         "default": "geometry.minere.biter"
       },
       "spawn_egg": {
-        "base_color": "#060e59",
-        "overlay_color": "#0b4a1d"
+        "texture": "spawn_egg_biter"
       },
       "scripts": {
         "pre_animation": [

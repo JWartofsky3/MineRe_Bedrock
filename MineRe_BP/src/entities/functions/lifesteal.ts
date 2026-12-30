@@ -13,7 +13,7 @@ export type LifestealOptions = {
   blockedFamilies?: string[];
 };
 
-const DEFAULT_BLOCKED = ["undead", "zombie", "skeleton", "wither", "inanimate"];
+export const DEFAULT_BLOCKED = ["undead", "zombie", "skeleton", "wither", "inanimate"];
 
 export function lifesteal(
   attacker: Entity,

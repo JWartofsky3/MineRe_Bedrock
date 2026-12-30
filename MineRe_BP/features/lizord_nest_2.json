@@ -1,0 +1,38 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "minere:lizord_nest_2"
+    },
+    "structure_name": "minere:lizord_nest/2",
+    "adjustment_radius": 0,
+    "ground_level": 3,
+    "rotate_around_center": true,
+    "facing_direction": "random",
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:deepslate",
+          "minecraft:tuff",
+          "minecraft:granite",
+          "minecraft:andesite",
+          "minecraft:diorite",
+          "minecraft:gravel",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:stone",
+          "minecraft:deepslate_iron_ore",
+          "minecraft:deepslate_redstone_ore",
+          "minecraft:deepslate_gold_ore",
+          "minecraft:deepslate_lapis_ore",
+          "minecraft:deepslate_copper_ore",
+          "minecraft:deepslate_coal_ore",
+          "minecraft:brown_mushroom",
+          "minecraft:red_mushroom",
+          "minecraft:glow_lichen"
+        ]
+      }
+    }
+  }
+}

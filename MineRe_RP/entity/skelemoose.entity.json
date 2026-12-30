@@ -38,8 +38,7 @@
         "controller.render.minere.skelemoose"
       ],
       "spawn_egg": {
-        "base_color": "#dedede",
-        "overlay_color": "#76604d"
+        "texture": "spawn_egg_skelemoose"
       }
     }
   }

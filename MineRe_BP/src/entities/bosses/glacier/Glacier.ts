@@ -1,7 +1,6 @@
 import {
   Block,
   Entity,
-  EntityComponentTypes,
   EntityDamageCause,
   EntityHitEntityAfterEvent,
   EntityHurtAfterEvent,

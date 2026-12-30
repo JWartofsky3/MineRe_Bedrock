@@ -4,7 +4,10 @@
     "controller.render.minere.goblin": {
       "arrays": {
         "textures": {
-          "Array.skins": ["Texture.default", "Texture.blue", "Texture.trader"]
+          "Array.skins": [
+            "Texture.default",
+            "Texture.blue"
+          ]
         }
       },
       "geometry": "Geometry.default",
@@ -13,7 +16,20 @@
           "*": "Material.default"
         }
       ],
-      "textures": ["Array.skins[query.variant]"]
+      "textures": [
+        "Array.skins[query.variant]"
+      ]
+    },
+    "controller.render.minere.goblin_overlay": {
+      "geometry": "Geometry.overlay",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.overlay"
+      ]
     }
   }
 }

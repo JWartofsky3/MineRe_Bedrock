@@ -39,8 +39,7 @@
         "flap": "mob.vampire.flap"
       },
       "spawn_egg": {
-        "base_color": "#3d2857",
-        "overlay_color": "#cd0000"
+        "texture": "spawn_egg_vampire"
       }
     }
   }

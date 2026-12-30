@@ -1,4 +1,4 @@
-import { Entity, Player } from "@minecraft/server";
+import { Entity, Player, RawMessage } from "@minecraft/server";
 import { getTamedOwner } from "entities/helpers/commandableCompanion";
 
 type CompanionMessageOptions = {
@@ -8,10 +8,18 @@ type CompanionMessageOptions = {
 };
 
 export function createCompanionMessenger(options: CompanionMessageOptions): {
-  send: (player: Player, companion: Entity, messageKey: string) => void;
+  send: (
+    player: Player,
+    companion: Entity,
+    messageKey: string | RawMessage,
+  ) => void;
   sendToOwner: (companion: Entity, messageKey: string) => boolean;
 } {
-  const send = (player: Player, companion: Entity, messageKey: string): void => {
+  const send = (
+    player: Player,
+    companion: Entity,
+    messageKey: string | RawMessage,
+  ): void => {
     player.sendMessage({
       rawtext: [
         { text: `§7[${options.nameColor}` },
@@ -19,14 +27,17 @@ export function createCompanionMessenger(options: CompanionMessageOptions): {
           ? { text: `${options.nameColor}${companion.nameTag}` }
           : { translate: options.nameTranslationKey },
         { text: "§7]: " },
-        { translate: messageKey },
+        typeof messageKey === "string" ? { translate: messageKey } : messageKey,
       ],
     });
   };
 
   const sendToOwner = (companion: Entity, messageKey: string): boolean => {
     const owner = getTamedOwner(companion);
-    if (!owner || !isWithinCommandRange(owner, companion, options.commandRange)) {
+    if (
+      !owner ||
+      !isWithinCommandRange(owner, companion, options.commandRange)
+    ) {
       return false;
     }
     send(owner, companion, messageKey);
@@ -36,12 +47,14 @@ export function createCompanionMessenger(options: CompanionMessageOptions): {
   return { send, sendToOwner };
 }
 
-function isWithinCommandRange(
+export const COMMAND_RANGE = 32;
+
+export function isWithinCommandRange(
   player: Player,
   companion: Entity,
-  commandRange: number,
+  commandRange = COMMAND_RANGE,
 ): boolean {
-  if (player.dimension !== companion.dimension) {
+  if (player.dimension.id !== companion.dimension.id) {
     return false;
   }
 

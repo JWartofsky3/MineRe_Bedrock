@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "minere:enderon_lizord_armor",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "minere.enderon_lizord_armor",
+      "minecraft:display_name": {
+        "value": "item.minere:enderon_lizord_armor"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:enchantable": { "value": 15, "slot": "armor_torso" },
+      "minecraft:tags": { "tags": ["minere:lizord_armor"] },
+      "minecraft:durability": { "max_durability": 1782 },
+      "minecraft:repairable": { "repair_items": [{ "items": ["minere:enderon_gemstone"], "repair_amount": 223 }] },
+      "minecraft:wearable": { "slot": "slot.armor.body", "protection": 18 }
+    }
+  }
+}

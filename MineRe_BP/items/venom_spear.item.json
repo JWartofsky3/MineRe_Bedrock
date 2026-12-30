@@ -5,7 +5,7 @@
       "identifier": "minere:venom_spear",
       "menu_category": {
         "category": "equipment",
-        "group": "minerecraft:itemGroup.name.spear"
+        "group": "minecraft:itemGroup.name.spear"
       }
     },
     "components": {

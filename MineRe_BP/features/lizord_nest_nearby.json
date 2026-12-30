@@ -1,0 +1,17 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "minere:lizord_nest_nearby"
+    },
+    "feature_to_snap": "minere:lizord_nest_shapes",
+    "surface": "floor",
+    "search_range": 7,
+    "allow_non_air_placement": false,
+    "allow_underwater_placement": false,
+    "allowed_surface_blocks": [
+      "minecraft:deepslate",
+      "minecraft:tuff"
+    ]
+  }
+}

@@ -1,15 +1,15 @@
 import {
   Block,
   Entity,
+  EntityComponentTypes,
   EntityDamageCause,
   EntitySpawnAfterEvent,
   system,
 } from "@minecraft/server";
 import { BaseCustomEntity } from "entities/BaseCustomEntity";
 import { throwEntity } from "entities/functions/throw";
-import { distVector3 } from "util/vector3Functions";
 import { getBlock } from "block/blockUtils";
-import { isFamily, isFamilySet } from "entities/utilities/common";
+import { isAlive, isFamily, isFamilySet } from "entities/utilities/common";
 
 export class Earthquake extends BaseCustomEntity {
   constructor() {
@@ -26,10 +26,8 @@ const RANGE = 1.35;
 const EARTHQUAKE_DAMAGE = 5;
 const REMOVE_DELAY_TICKS = 30;
 const DAMAGE_DELAY_TICKS = 8;
-const SUMMONER_SEARCH_RANGE = 24;
 
-const earthquakeSummoners = new Set<string>(["ogre", "yeti"]);
-const earthquakeTargets = new Set<string>([
+const wildMonsterTargets = new Set<string>([
   "player",
   "iron_golem",
   "irongolem",
@@ -40,8 +38,92 @@ const earthquakeTargets = new Set<string>([
   "demon",
 ]);
 
+function canHit(target: Entity, caster: Entity, friendly: boolean): boolean {
+  if (!isAlive(target) || target.id === caster.id) {
+    return false;
+  }
+  if (friendly) {
+    return (
+      target.typeId !== "minecraft:player" &&
+      !target.hasComponent(EntityComponentTypes.IsTamed) &&
+      !isFamily(target, "tamed") &&
+      isFamily(target, "monster")
+    );
+  }
+  return (
+    !isFamily(target, "monster") || isFamilySet(target, wildMonsterTargets)
+  );
+}
+
+// Bedrock places each segment on the terrain. The caster supplies the damage
+// source and aim, while the summoned entities supply the actual impact points.
+export function castEarthquake(caster: Entity, length: number): void {
+  const { dimension, location } = caster;
+  const direction = caster.getViewDirection();
+  const horizontal = Math.hypot(direction.x, direction.z);
+  if (horizontal < 0.001) {
+    return;
+  }
+  const friendly = caster.hasComponent(EntityComponentTypes.IsTamed);
+  const hitSegments = new Set<string>();
+  let distance = 1;
+  function advance(): void {
+    if (!isAlive(caster) || caster.dimension.id !== dimension.id) {
+      return;
+    }
+    const x = location.x + (direction.x * distance) / horizontal;
+    const z = location.z + (direction.z * distance) / horizontal;
+    const segments = dimension.getEntities({
+      type: EARTHQUAKE_TYPE_ID,
+      location: { x, y: location.y, z },
+      maxDistance: 5,
+    });
+    // A native line advances one block every tick. Allow for ground snapping
+    // and small offsets between the caster's facing and the attack line.
+    let impact: Entity | undefined;
+    let offset = 1.1;
+    for (const segment of segments) {
+      if (!segment.isValid || hitSegments.has(segment.id)) {
+        continue;
+      }
+      const point = segment.location;
+      const separation = Math.hypot(point.x - x, point.z - z);
+      if (separation < offset) {
+        impact = segment;
+        offset = separation;
+      }
+    }
+    if (impact) {
+      const point = impact.location;
+      hitSegments.add(impact.id);
+      const protectAllies =
+        friendly || caster.hasComponent(EntityComponentTypes.IsTamed);
+      for (const target of dimension.getEntities({
+        location: point,
+        maxDistance: RANGE,
+      })) {
+        if (!canHit(target, caster, protectAllies)) {
+          continue;
+        }
+        target.applyDamage(EARTHQUAKE_DAMAGE, {
+          damagingEntity: caster,
+          cause: EntityDamageCause.entityAttack,
+        });
+        if (target.isValid) {
+          throwEntity(point, target, 1, 1);
+        }
+      }
+    }
+    if (distance < length) {
+      distance++;
+      system.runTimeout(advance, 1);
+    }
+  }
+  system.runTimeout(advance, DAMAGE_DELAY_TICKS);
+}
+
 export function runEarthquake(earthquake: Entity) {
-  if (earthquake.typeId !== EARTHQUAKE_TYPE_ID || !earthquake.isValid) {
+  if (!earthquake.isValid || earthquake.typeId !== EARTHQUAKE_TYPE_ID) {
     return;
   }
   const dimension = earthquake.dimension;
@@ -61,7 +143,6 @@ export function runEarthquake(earthquake: Entity) {
     return under?.typeId === id || at?.typeId === id;
   };
 
-  // The logic for determining the variant remains the same, but the implementation changes.
   let variantToSet = 0;
 
   // dimension checks
@@ -124,50 +205,6 @@ export function runEarthquake(earthquake: Entity) {
   // Finally, trigger the appropriate event based on the determined variant.
   earthquake.triggerEvent(`minere:set_variant_${variantToSet}`);
 
-  // trace damage to summoner
-  let damagingEntity = earthquake;
-  const summoners = dimension.getEntities({
-    location: earthquake.location,
-    maxDistance: SUMMONER_SEARCH_RANGE,
-  });
-  summoners.forEach((summoner: Entity) => {
-    if (isFamilySet(summoner, earthquakeSummoners)) {
-      if (
-        damagingEntity === earthquake ||
-        distVector3(summoner.location, earthquake.location) <
-          distVector3(damagingEntity.location, earthquake.location)
-      ) {
-        damagingEntity = summoner;
-      }
-    }
-  });
-
-  system.runTimeout(() => {
-    const entities = dimension.getEntities({
-      location: earthquake.location,
-      maxDistance: RANGE,
-    });
-    for (let i = 0; i < entities.length; i++) {
-      const target = entities[i];
-      if (target.typeId === earthquake.typeId) {
-        continue;
-      }
-      if (!target.isValid) {
-        continue;
-      }
-      if (
-        !isFamilySet(target, earthquakeTargets) &&
-        isFamily(target, "monster")
-      ) {
-        continue;
-      }
-      target.applyDamage(EARTHQUAKE_DAMAGE, {
-        damagingEntity: damagingEntity,
-        cause: EntityDamageCause.entityAttack,
-      });
-      throwEntity(earthquake.location, target, 1.0, 1.0);
-    }
-  }, DAMAGE_DELAY_TICKS);
   system.runTimeout(() => {
     if (earthquake?.isValid) {
       earthquake.remove();

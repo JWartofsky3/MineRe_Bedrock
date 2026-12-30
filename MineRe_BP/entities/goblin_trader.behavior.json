@@ -1,0 +1,790 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minere:goblin_trader",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "trader_unit": {
+        "minecraft:health": {
+          "value": 16,
+          "max": 16
+        },
+        "minecraft:behavior.melee_box_attack": {
+          "priority": 5,
+          "horizontal_reach": 0.75,
+          "speed_multiplier": 1.0
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_gear_trader.json"
+        },
+        "minecraft:loot": {
+          "table": "loot_tables/entities/goblin/goblin_trader.json"
+        },
+        "minecraft:experience_reward": {
+          "on_death": "query.last_hit_by_player ? 5 + (query.equipment_count * Math.Random(1,2)) : 0"
+        }
+      },
+      "angry": {
+        "minecraft:angry": {
+          "duration": 30,
+          "broadcast_anger": true,
+          "broadcast_anger_on_attack": true,
+          "broadcast_anger_on_being_attacked": true,
+          "broadcast_range": 32,
+          "broadcast_targets": [
+            "goblin_hunter"
+          ],
+          "calm_event": {
+            "event": "become_calm_event",
+            "target": "self"
+          },
+          "filters": {
+            "all_of": [
+              {
+                "test": "is_family",
+                "subject": "other",
+                "operator": "!=",
+                "value": "goblin"
+              },
+              {
+                "test": "has_component",
+                "subject": "self",
+                "operator": "!=",
+                "value": "minecraft:attack_cooldown"
+              }
+            ]
+          },
+          "angry_sound": "angry",
+          "sound_interval": {
+            "range_min": 2,
+            "range_max": 5
+          }
+        }
+      },
+      "attack_cooldown": {
+        "minecraft:attack_cooldown": {
+          "attack_cooldown_time": [
+            30,
+            120
+          ],
+          "attack_cooldown_complete_event": {
+            "event": "attack_cooldown_complete_event",
+            "target": "self"
+          }
+        }
+      },
+      "goblin_adult": {
+        "minecraft:behavior.find_mount": {
+          "priority": 3,
+          "within_radius": 8,
+          "start_delay": 15,
+          "max_failed_attempts": 20
+        },
+        "minecraft:group_size": {
+          "radius": 32,
+          "filters": {
+            "all_of": [
+              {
+                "test": "has_component",
+                "operator": "!=",
+                "value": "minecraft:is_baby"
+              },
+              {
+                "test": "is_family",
+                "value": "goblin"
+              }
+            ]
+          }
+        },
+        "minecraft:movement": {
+          "value": 0.35
+        },
+        "minecraft:barter": {
+          "barter_table": "loot_tables/entities/goblin/goblin_barter.json",
+          "cooldown_after_being_attacked": 20
+        },
+        "minecraft:experience_reward": {
+          "on_death": "query.last_hit_by_player ? 3 + (query.equipment_count * 1) : 0"
+        },
+        "minecraft:celebrate_hunt": {
+          "celebration_targets": {
+            "any_of": [
+              {
+                "test": "is_family",
+                "value": "gremlin"
+              },
+              {
+                "test": "is_family",
+                "value": "deer"
+              },
+              {
+                "test": "is_family",
+                "value": "ogre"
+              }
+            ]
+          },
+          "broadcast": true,
+          "duration": 10,
+          "celebrate_sound": "celebrate",
+          "sound_interval": {
+            "range_min": 2,
+            "range_max": 5
+          },
+          "radius": 16
+        },
+        "minecraft:block_sensor": {
+          "sensor_radius": 16,
+          "on_break": [
+            {
+              "block_list": [
+                "minecraft:gold_ore",
+                "minecraft:deepslate_gold_ore",
+                "minecraft:diamond_ore",
+                "minecraft:deepslate_diamond_ore",
+                "minecraft:emerald_ore",
+                "minecraft:deepslate_emerald_ore"
+              ],
+              "on_block_broken": "important_block_destroyed_event"
+            }
+          ]
+        }
+      },
+      "interactable_goblin": {
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "test": "has_equipment",
+                      "subject": "other",
+                      "domain": "hand",
+                      "value": "emerald"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "has_component",
+                      "subject": "self",
+                      "operator": "!=",
+                      "value": "minecraft:is_baby"
+                    }
+                  ]
+                }
+              },
+              "barter": true,
+              "admire": true,
+              "use_item": true,
+              "cooldown_after_being_attacked": 20,
+              "interact_text": "action.interact.barter"
+            }
+          ]
+        }
+      },
+      "tradeable_goblin": {
+        "minecraft:behavior.trade_with_player": {
+          "priority": 7
+        },
+        "minecraft:economy_trade_table": {
+          "display_name": "Goblin Trader",
+          "table": "trading/goblin_trades.json",
+          "convert_trades_economy": true,
+          "new_screen": true,
+          "persist_trades": true
+        }
+      },
+      "hunter": {
+        "minecraft:type_family": {
+          "family": [
+            "goblin",
+            "goblin_hunter",
+            "monster"
+          ]
+        }
+      },
+      "alert_for_attack_targets": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 4,
+          "within_radius": 24,
+          "persist_time": 0,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "has_tag",
+                "subject": "other",
+                "value": "minere:goblin_aggressor"
+              },
+              "max_dist": 24,
+              "must_see": false,
+              "reevaluate_description": true
+            },
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "wither"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "ogre"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "demon"
+                  }
+                ]
+              },
+              "max_dist": 32
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "self",
+                    "value": "goblin_hunter"
+                  },
+                  {
+                    "any_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "gremlin"
+                      },
+                      {
+                        "all_of": [
+                          {
+                            "test": "is_family",
+                            "subject": "other",
+                            "value": "deer"
+                          },
+                          {
+                            "test": "is_family",
+                            "subject": "other",
+                            "operator": "!=",
+                            "value": "saddled"
+                          },
+                          {
+                            "test": "has_tag",
+                            "subject": "other",
+                            "operator": "!=",
+                            "value": "minere:goblin_city_deer"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "test": "has_component",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "minecraft:is_baby"
+                  },
+                  {
+                    "test": "has_component",
+                    "subject": "self",
+                    "operator": "!=",
+                    "value": "minecraft:attack_cooldown"
+                  }
+                ]
+              },
+              "max_dist": 32
+            }
+          ],
+          "must_see": true
+        }
+      },
+      "take_target_as_response_to_block_break": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 4,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 16
+            },
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "wither"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "ogre"
+                  }
+                ]
+              },
+              "max_dist": 32
+            }
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:ambient_sound_interval": { "event_name": "ambient", "value": 10, "range": 15 },
+      "minecraft:behavior.avoid_mob_type": {
+        "priority": 2,
+        "remove_target": true,
+        "entity_types": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "bomb"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "tnt"
+                }
+              ]
+            },
+            "max_dist": 3
+          },
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "zoglin"
+                }
+              ]
+            },
+            "max_dist": 6
+          }
+        ],
+        "on_escape_event": {
+          "event": "become_calm_event",
+          "target": "self"
+        },
+        "avoid_mob_sound": "retreat"
+      },
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:equip_item": {},
+      "minecraft:admire_item": {
+        "duration": 5,
+        "cooldown_after_being_attacked": 20
+      },
+      "minecraft:collision_box": {
+        "width": 0.45,
+        "height": 1.4
+      },
+      "minecraft:on_target_acquired": {
+        "event": "become_angry_event",
+        "target": "self"
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:attack": {
+        "damage": 2
+      },
+      "minecraft:health": {
+        "value": 14,
+        "max": 14
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "any_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "goblin"
+                      },
+                      {
+                        "all_of": [
+                          {
+                            "test": "is_family",
+                            "subject": "other",
+                            "value": "deer"
+                          },
+                          {
+                            "test": "is_tamed",
+                            "subject": "other",
+                            "value": true
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "any_of": [
+                      {
+                        "test": "has_equipment",
+                        "subject": "damager",
+                        "domain": "hand",
+                        "value": "minecraft:stone_spear"
+                      },
+                      {
+                        "test": "has_equipment",
+                        "subject": "damager",
+                        "domain": "hand",
+                        "value": "minecraft:copper_spear"
+                      },
+                      {
+                        "test": "has_equipment",
+                        "subject": "damager",
+                        "domain": "hand",
+                        "value": "minecraft:iron_spear"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
+          {
+            "filters": {
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            },
+            "cause": "lava",
+            "damage_per_tick": 4
+          }
+        ]
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "can_open_doors": true
+      },
+      "minecraft:annotation.open_door": {},
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:nameable": {},
+      "minecraft:inventory": {
+        "inventory_size": 8
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "operator": "!=",
+              "value": "goblin"
+            }
+          }
+        ]
+      },
+      "minecraft:behavior.admire_item": {
+        "priority": 2,
+        "admire_item_sound": "admire",
+        "sound_interval": {
+          "range_min": 2,
+          "range_max": 5
+        },
+        "on_admire_item_start": {
+          "event": "admire_item_started_event",
+          "target": "self"
+        },
+        "on_admire_item_stop": {
+          "event": "admire_item_stopped_event",
+          "target": "self"
+        }
+      },
+      "minecraft:behavior.barter": {
+        "priority": 7
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:behavior.equip_item": {
+        "priority": 8
+      },
+      "minecraft:behavior.pickup_items": {
+        "priority": 9,
+        "max_dist": 10,
+        "goal_radius": 2,
+        "speed_multiplier": 0.8,
+        "pickup_based_on_chance": false,
+        "can_pickup_any_item": false,
+        "cooldown_after_being_attacked": 20
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 10,
+        "speed_multiplier": 0.6
+      },
+      "minecraft:behavior.look_at_target": {
+        "priority": 10,
+        "look_distance": 8
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 11,
+        "look_distance": 8
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 12
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:follow_range": {
+        "value": 32
+      },
+      "minecraft:shareables": {
+        "items": [
+          {
+            "item": "minere:whacon",
+            "pickup_limit": 5,
+            "priority": 1,
+            "admire": true,
+            "barter": true
+          },
+          {
+            "item": "minere:blubber",
+            "pickup_limit": 5,
+            "priority": 1,
+            "admire": true,
+            "barter": true
+          },
+          {
+            "item": "minere:emerald_shard",
+            "pickup_limit": 5,
+            "priority": 1,
+            "admire": true,
+            "consume_item": true
+          },
+          {
+            "item": "minecraft:emerald",
+            "pickup_limit": 1,
+            "priority": 1,
+            "admire": true,
+            "barter": true
+          },
+          {
+            "item": "minere:diamond_shard",
+            "pickup_limit": 5,
+            "priority": 1,
+            "admire": true,
+            "consume_item": true
+          },
+          {
+            "item": "minecraft:diamond",
+            "pickup_limit": 1,
+            "priority": 1,
+            "admire": true,
+            "barter": true
+          },
+          {
+            "item": "minecraft:copper_sword",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 4
+          },
+          {
+            "item": "minecraft:copper_axe",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 4
+          },
+          {
+            "item": "minecraft:copper_pickaxe",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 4
+          },
+          {
+            "item": "minecraft:copper_shovel",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 4
+          },
+          {
+            "item": "minecraft:copper_hoe",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 4
+          },
+          {
+            "item": "minere:indigon_sword",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:indigon_axe",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:indigon_pickaxe",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:indigon_shovel",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:indigon_hoe",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:indigon_helmet",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:indigon_chestplate",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:indigon_leggings",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:indigon_boots",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:aetherial_helmet",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:aetherial_chestplate",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:aetherial_leggings",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          },
+          {
+            "item": "minere:aetherial_boots",
+            "want_amount": 1,
+            "surplus_amount": 1,
+            "priority": 1
+          }
+        ]
+      }
+    },
+    "events": {
+      "become_angry_event": {
+        "add": {
+          "component_groups": [
+            "angry"
+          ]
+        }
+      },
+      "become_calm_event": {
+        "remove": {
+          "component_groups": [
+            "angry",
+            "take_target_as_response_to_block_break"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "alert_for_attack_targets",
+            "attack_cooldown"
+          ]
+        }
+      },
+      "attack_cooldown_complete_event": {
+        "remove": {
+          "component_groups": [
+            "attack_cooldown"
+          ]
+        }
+      },
+      "important_block_destroyed_event": {
+        "remove": {
+          "component_groups": [
+            "alert_for_attack_targets"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "take_target_as_response_to_block_break"
+          ]
+        }
+      },
+      "admire_item_started_event": {
+        "remove": {
+          "component_groups": [
+            "interactable_goblin"
+          ]
+        }
+      },
+      "admire_item_stopped_event": {
+        "add": {
+          "component_groups": [
+            "interactable_goblin"
+          ]
+        }
+      },
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "goblin_adult",
+            "alert_for_attack_targets",
+            "trader_unit",
+            "attack_cooldown",
+            "hunter",
+            "tradeable_goblin"
+          ]
+        }
+      }
+    }
+  }
+}

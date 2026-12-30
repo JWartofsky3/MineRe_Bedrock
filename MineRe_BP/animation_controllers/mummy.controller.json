@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.minere.mummy.scream": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            {
+              "charging": "query.is_charged"
+            }
+          ]
+        },
+        "charging": {
+          "transitions": [
+            {
+              "idle": "!query.is_charged"
+            }
+          ],
+          "on_exit": [
+            "@s minere:pursue"
+          ]
+        }
+      }
+    }
+  }
+}

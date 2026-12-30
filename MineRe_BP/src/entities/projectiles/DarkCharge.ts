@@ -8,6 +8,7 @@ import {
   EntityProjectileComponent,
   EntityRemoveBeforeEvent,
   EntitySpawnAfterEvent,
+  Player,
   ProjectileHitBlockAfterEvent,
   ProjectileHitEntityAfterEvent,
   Vector3,
@@ -60,6 +61,7 @@ const HALF_DAMAGE_FAMILIES = ["undead", "skeleton", "zombie"];
 const FIRE_CHANCE = 0.12;
 
 export type DarkChargeEffectOptions = {
+  affectTerrain?: boolean;
   radius?: number;
   verticalRadius?: number;
 };
@@ -77,6 +79,9 @@ export class DarkCharge extends BaseCustomEntity {
   };
 
   onProjectileHitBlock(data: ProjectileHitBlockAfterEvent): void {
+    if (!data.projectile.isValid) {
+      return;
+    }
     this.triggerProjectileImpact(
       data.projectile.id,
       data.dimension,
@@ -96,6 +101,9 @@ export class DarkCharge extends BaseCustomEntity {
   }
 
   onProjectileHitOtherEntity(data: ProjectileHitEntityAfterEvent): void {
+    if (!data.projectile.isValid) {
+      return;
+    }
     this.triggerProjectileImpact(
       data.projectile.id,
       data.dimension,
@@ -179,7 +187,7 @@ export class DarkCharge extends BaseCustomEntity {
       ownerId,
       hasFlame,
       1,
-      {},
+      { affectTerrain: !!ownerId && world.getEntity(ownerId) instanceof Player },
       powerLevel,
       punchLevel,
     );
@@ -212,29 +220,31 @@ export function triggerDarkChargeEffect(
     y: Math.round(location.y),
     z: Math.round(location.z),
   };
-  const blocksByRing = new Map<number, Block[]>();
+  if (options.affectTerrain !== false) {
+    const blocksByRing = new Map<number, Block[]>();
 
-  for (const block of getBlocksInRadius(
-    dimension,
-    center,
-    radius,
-    verticalRadius,
-  )) {
-    const dx = block.location.x - center.x;
-    const dz = block.location.z - center.z;
-    const ring = Math.floor(Math.sqrt(dx * dx + dz * dz));
-    const blocks = blocksByRing.get(ring) ?? [];
-    blocks.push(block);
-    blocksByRing.set(ring, blocks);
-  }
-
-  for (const ring of [...blocksByRing.keys()].sort((a, b) => a - b)) {
-    system.runTimeout(() => {
+    for (const block of getBlocksInRadius(
+      dimension,
+      center,
+      radius,
+      verticalRadius,
+    )) {
+      const dx = block.location.x - center.x;
+      const dz = block.location.z - center.z;
+      const ring = Math.floor(Math.sqrt(dx * dx + dz * dz));
       const blocks = blocksByRing.get(ring) ?? [];
-      for (const block of blocks) {
-        affectBlock(block, hasFlame, hardness, excludedEntityId);
-      }
-    }, ring * TICKS_PER_RING);
+      blocks.push(block);
+      blocksByRing.set(ring, blocks);
+    }
+
+    for (const ring of [...blocksByRing.keys()].sort((a, b) => a - b)) {
+      system.runTimeout(() => {
+        const blocks = blocksByRing.get(ring) ?? [];
+        for (const block of blocks) {
+          affectBlock(block, hasFlame, hardness, excludedEntityId);
+        }
+      }, ring * TICKS_PER_RING);
+    }
   }
 
   for (const delay of DAMAGE_CHECK_DELAYS) {

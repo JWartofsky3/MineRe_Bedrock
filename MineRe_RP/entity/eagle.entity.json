@@ -33,8 +33,7 @@
       },
       "render_controllers": ["controller.render.minere.eagle"],
       "spawn_egg": {
-        "base_color": "#535353",
-        "overlay_color": "#beab3d"
+        "texture": "spawn_egg_eagle"
       }
     }
   }

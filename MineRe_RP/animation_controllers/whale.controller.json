@@ -1,0 +1,21 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.minere.whale.combat": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [{ "charging": "query.is_charged" }]
+        },
+        "charging": {
+          "animations": ["charge"],
+          "transitions": [{ "release": "!query.is_charged" }]
+        },
+        "release": {
+          "animations": ["release"],
+          "transitions": [{ "idle": "query.all_animations_finished" }]
+        }
+      }
+    }
+  }
+}

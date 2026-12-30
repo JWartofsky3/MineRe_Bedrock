@@ -141,6 +141,12 @@
         "root": {
           "position": [0, -2, 0]
         },
+        "leg0": {
+          "position": [0, 2, -1]
+        },
+        "leg1": {
+          "position": [0, 2, -1]
+        },
         "wing0": {
           "rotation": [-10, 0, 0]
         },

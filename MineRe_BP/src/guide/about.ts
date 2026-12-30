@@ -2,7 +2,7 @@ import { Player } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 
 // Keep this in sync with MineRe_BP/manifest.json.
-const MINERE_VERSION = "1.14.0";
+const MINERE_VERSION = "1.14.1";
 
 export function showAboutPage(player: Player, onBack: () => void): void {
   const form = new ActionFormData()

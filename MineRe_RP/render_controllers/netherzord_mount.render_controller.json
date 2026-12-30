@@ -1,0 +1,161 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.minere.netherzord.skin": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "body_frill": "!query.is_saddled"
+        },
+        {
+          "left_frill": "!query.is_saddled || !query.has_rider"
+        },
+        {
+          "right_frill": "!query.is_saddled || !query.has_rider"
+        },
+        {
+          "saddle": false
+        },
+        {
+          "panniers": false
+        },
+        {
+          "bridle": false
+        },
+        {
+          "reins": false
+        },
+        {
+          "right_rein": false
+        },
+        {
+          "left_rein": false
+        }
+      ]
+    },
+    "controller.render.minere.netherzord.eyes": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.face"
+        }
+      ],
+      "textures": [
+        "Texture.shooting"
+      ],
+      "part_visibility": [
+        {
+          "body_frill": "!query.is_saddled"
+        },
+        {
+          "saddle": false
+        },
+        {
+          "panniers": false
+        },
+        {
+          "bridle": false
+        },
+        {
+          "reins": false
+        },
+        {
+          "right_rein": false
+        },
+        {
+          "left_rein": false
+        }
+      ]
+    },
+    "controller.render.minere.netherzord.gear": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.tack_white",
+            "Texture.tack_orange",
+            "Texture.tack_magenta",
+            "Texture.tack_light_blue",
+            "Texture.tack_yellow",
+            "Texture.tack_lime",
+            "Texture.tack_pink",
+            "Texture.tack_gray",
+            "Texture.tack_light_gray",
+            "Texture.tack_cyan",
+            "Texture.tack_purple",
+            "Texture.tack_blue",
+            "Texture.tack_brown",
+            "Texture.tack_green",
+            "Texture.tack_red",
+            "Texture.tack_black"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.gear"
+        }
+      ],
+      "textures": [
+        "Array.skins[query.property('minere:cloth')]"
+      ]
+    },
+    "controller.render.minere.netherzord.chest": {
+      "arrays": {
+        "textures": {
+          "Array.chest": [
+            "Texture.empty",
+            "Texture.chest"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.gear"
+        }
+      ],
+      "textures": [
+        "Array.chest[query.is_chested ? 1 : 0]"
+      ]
+    },
+    "controller.render.minere.netherzord.saddle": {
+      "arrays": {
+        "textures": {
+          "Array.saddle": [
+            "Texture.empty",
+            "Texture.saddle"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.gear"
+        }
+      ],
+      "textures": [
+        "Array.saddle[query.is_saddled ? 1 : 0]"
+      ],
+      "part_visibility": [
+        {
+          "reins": "query.is_saddled && query.has_rider"
+        },
+        {
+          "right_rein": "query.is_saddled && query.has_rider"
+        },
+        {
+          "left_rein": "query.is_saddled && query.has_rider"
+        }
+      ]
+    }
+  }
+}

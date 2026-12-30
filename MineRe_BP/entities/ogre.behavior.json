@@ -5,7 +5,13 @@
       "identifier": "minere:ogre",
       "is_spawnable": true,
       "is_summonable": true,
-      "is_experimental": false
+      "is_experimental": false,
+      "animations": {
+        "earthquake": "controller.animation.minere.ogre.earthquake"
+      },
+      "scripts": {
+        "animate": ["earthquake"]
+      }
     },
     "component_groups": {
       "minere:green_ogre": {
@@ -41,11 +47,11 @@
                   "shape": "line",
                   "target": "self",
                   "base_delay": 0.65,
-                  "delay_per_summon": 0.05,
                   "num_entities_spawned": 12,
                   "entity_type": "minere:earthquake",
                   "size": 12,
-                  "entity_lifespan": 2.0
+                  "entity_lifespan": 2.0,
+                  "delay_per_summon": 0.05
                 }
               ]
             }
@@ -85,11 +91,11 @@
                   "shape": "line",
                   "target": "self",
                   "base_delay": 0.65,
-                  "delay_per_summon": 0.05,
                   "num_entities_spawned": 16,
                   "entity_type": "minere:earthquake",
                   "size": 16,
-                  "entity_lifespan": 2.0
+                  "entity_lifespan": 2.0,
+                  "delay_per_summon": 0.05
                 }
               ]
             }
@@ -98,17 +104,47 @@
       },
       "minere:ogre_neutral": {
         "minecraft:environment_sensor": {
-          "triggers": {
-            "filters": {
-              "test": "is_brightness",
-              "operator": "<",
-              "value": 0.4
+          "triggers": [
+            {
+              "filters": {
+                "test": "is_brightness",
+                "operator": "<",
+                "value": 0.4
+              },
+              "event": "minere:ogre_become_hostile"
             },
-            "event": "minere:ogre_become_hostile"
-          }
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_brightness",
+                    "operator": ">=",
+                    "value": 0.4
+                  },
+                  {
+                    "test": "has_component",
+                    "operator": "!=",
+                    "value": "minecraft:angry"
+                  },
+                  {
+                    "test": "has_component",
+                    "operator": "!=",
+                    "value": "minecraft:tameable"
+                  }
+                ]
+              },
+              "event": "minere:ogre_enable_taming"
+            }
+          ]
         },
         "minecraft:on_target_acquired": {
           "event": "minere:ogre_become_angry"
+        },
+        "minecraft:mark_variant": {
+          "value": 0
+        },
+        "minecraft:despawn": {
+          "despawn_from_distance": {}
         }
       },
       "minere:ogre_hostile": {
@@ -183,6 +219,12 @@
               "max_dist": 28
             }
           ]
+        },
+        "minecraft:mark_variant": {
+          "value": 1
+        },
+        "minecraft:despawn": {
+          "despawn_from_distance": {}
         }
       },
       "minere:ogre_angry": {
@@ -368,6 +410,62 @@
         "minecraft:movement": {
           "value": 0.26
         }
+      },
+      "minere:ogre_tameable": {
+        "minecraft:tameable": {
+          "probability": 0.33333334,
+          "tame_items": ["minecraft:cake"],
+          "tame_event": {
+            "event": "minere:ogre_tamed",
+            "target": "self"
+          }
+        }
+      },
+      "minere:ogre_tamed": {
+        "minecraft:mark_variant": {
+          "value": 0
+        },
+        "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
+        "minecraft:sittable": {},
+        "minecraft:type_family": {
+          "family": ["ogre", "mob", "tamed"]
+        },
+        "minecraft:behavior.stay_while_sitting": {
+          "priority": 1
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 2,
+          "hurt_owner": false,
+          "must_see_forget_duration": 10
+        },
+        "minecraft:behavior.owner_hurt_by_target": {
+          "priority": 2
+        },
+        "minecraft:behavior.owner_hurt_target": {
+          "priority": 2
+        },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 3,
+          "attack_duration": 1,
+          "attack_once": false,
+          "track_target": true,
+          "require_complete_path": false,
+          "random_stop_interval": 0,
+          "reach_multiplier": 2.25,
+          "speed_multiplier": 1.25,
+          "hit_delay_pct": 0.6,
+          "on_kill": {
+            "event": "killed_enemy_event",
+            "target": "self"
+          }
+        },
+        "minecraft:behavior.follow_owner": {
+          "priority": 3,
+          "speed_multiplier": 1,
+          "start_distance": 10,
+          "stop_distance": 4
+        }
       }
     },
     "components": {
@@ -482,9 +580,6 @@
       "minecraft:annotation.break_door": {},
       "minecraft:movement.basic": {},
       "minecraft:jump.static": {},
-      "minecraft:despawn": {
-        "despawn_from_distance": {}
-      },
       "minecraft:behavior.float": {
         "priority": 0
       },
@@ -556,7 +651,8 @@
           "component_groups": [
             "minere:cave_ogre",
             "minere:ogre_neutral",
-            "minere:ogre_mobile"
+            "minere:ogre_mobile",
+            "minere:ogre_tameable"
           ]
         }
       },
@@ -568,16 +664,22 @@
           "component_groups": [
             "minere:green_ogre",
             "minere:ogre_neutral",
-            "minere:ogre_mobile"
+            "minere:ogre_mobile",
+            "minere:ogre_tameable"
           ]
         }
       },
       "minere:ogre_become_hostile": {
         "remove": {
-          "component_groups": ["minere:ogre_neutral"]
+          "component_groups": ["minere:ogre_neutral", "minere:ogre_tameable"]
         },
         "add": {
           "component_groups": ["minere:ogre_hostile"]
+        },
+        "filters": {
+          "test": "has_component",
+          "operator": "!=",
+          "value": "minecraft:is_tamed"
         }
       },
       "minere:ogre_become_neutral": {
@@ -585,7 +687,21 @@
           "component_groups": ["minere:ogre_hostile"]
         },
         "add": {
-          "component_groups": ["minere:ogre_neutral"]
+          "component_groups": ["minere:ogre_neutral", "minere:ogre_tameable"]
+        },
+        "filters": {
+          "all_of": [
+            {
+              "test": "has_component",
+              "operator": "!=",
+              "value": "minecraft:is_tamed"
+            },
+            {
+              "test": "has_component",
+              "operator": "!=",
+              "value": "minecraft:angry"
+            }
+          ]
         }
       },
       "minere:ogre_become_angry": {
@@ -595,13 +711,21 @@
               "test": "has_component",
               "subject": "self",
               "operator": "!=",
-              "value": "minere:ogre_berserk"
+              "value": "minecraft:timer"
             },
             "add": {
               "component_groups": ["minere:ogre_angry"]
+            },
+            "remove": {
+              "component_groups": ["minere:ogre_tameable"]
             }
           }
-        ]
+        ],
+        "filters": {
+          "test": "has_component",
+          "operator": "!=",
+          "value": "minecraft:is_tamed"
+        }
       },
       "minere:ogre_become_calm": {
         "remove": {
@@ -630,13 +754,21 @@
               "test": "has_component",
               "subject": "self",
               "value": "attack_cooldown"
+            },
+            {
+              "test": "has_component",
+              "value": "minecraft:is_tamed"
             }
           ]
         },
         "sequence": [
           {
             "remove": {
-              "component_groups": ["minere:ogre_angry", "minere:ogre_berserk"]
+              "component_groups": [
+                "minere:ogre_angry",
+                "minere:ogre_berserk",
+                "minere:ogre_tameable"
+              ]
             }
           },
           {
@@ -663,7 +795,12 @@
               "component_groups": ["minere:ogre_angry"]
             }
           }
-        ]
+        ],
+        "filters": {
+          "test": "has_component",
+          "operator": "!=",
+          "value": "minecraft:is_tamed"
+        }
       },
       "minere:ogre_start_roar": {
         "sequence": [
@@ -673,19 +810,23 @@
                 "minere:ogre_angry",
                 "minere:ogre_berserk",
                 "minere:ogre_hostile",
-                "minere:ogre_mobile"
+                "minere:ogre_mobile",
+                "minere:ogre_neutral",
+                "minere:ogre_tameable"
               ]
             }
           },
           {
             "add": {
-              "component_groups": [
-                "minere:ogre_roaring",
-                "minere:roar_cooldown"
-              ]
+              "component_groups": ["minere:ogre_roaring"]
             }
           }
-        ]
+        ],
+        "filters": {
+          "test": "has_component",
+          "operator": "!=",
+          "value": "minecraft:is_tamed"
+        }
       },
       "minere:cave_ogre_start_roar": {
         "sequence": [
@@ -695,19 +836,23 @@
                 "minere:ogre_angry",
                 "minere:ogre_berserk",
                 "minere:ogre_hostile",
-                "minere:ogre_mobile"
+                "minere:ogre_mobile",
+                "minere:ogre_neutral",
+                "minere:ogre_tameable"
               ]
             }
           },
           {
             "add": {
-              "component_groups": [
-                "minere:cave_ogre_roaring",
-                "minere:roar_cooldown"
-              ]
+              "component_groups": ["minere:cave_ogre_roaring"]
             }
           }
-        ]
+        ],
+        "filters": {
+          "test": "has_component",
+          "operator": "!=",
+          "value": "minecraft:is_tamed"
+        }
       },
       "minere:ogre_end_roar": {
         "sequence": [
@@ -740,13 +885,38 @@
               }
             ]
           }
-        ]
+        ],
+        "filters": {
+          "test": "has_component",
+          "operator": "!=",
+          "value": "minecraft:is_tamed"
+        }
       },
       "killed_enemy_event": {
         "queue_command": {
           "command": "playsound mob.ogre.laugh @a ~ ~ ~ 5.0"
         }
-      }
+      },
+      "minere:ogre_tamed": {
+        "remove": {
+          "component_groups": [
+            "minere:ogre_neutral",
+            "minere:ogre_tameable",
+            "minere:ogre_hostile",
+            "minere:ogre_angry",
+            "minere:ogre_berserk"
+          ]
+        },
+        "add": {
+          "component_groups": ["minere:ogre_tamed"]
+        }
+      },
+      "minere:ogre_enable_taming": {
+        "add": {
+          "component_groups": ["minere:ogre_tameable"]
+        }
+      },
+      "minere:cast_earthquake": {}
     }
   }
 }

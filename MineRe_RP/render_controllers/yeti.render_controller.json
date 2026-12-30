@@ -19,6 +19,36 @@
         }
       ],
       "textures": ["Array.skins[query.variant]"]
+    },
+    "controller.render.minere.yeti.eyes": {
+      "arrays": {
+        "textures": {
+          "Array.eyes": [
+            "Texture.tame_cold",
+            "Texture.tame_brown",
+            "Texture.tame_light_gray",
+            "Texture.tame_teal",
+            "Texture.angry_cold",
+            "Texture.angry_brown",
+            "Texture.angry_light_gray",
+            "Texture.angry_teal",
+            "Texture.scared_cold",
+            "Texture.scared_brown",
+            "Texture.scared_light_gray",
+            "Texture.scared_teal"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": [
+        "Array.eyes[query.variant + (query.is_tamed ? 0 : ((query.is_avoiding_mobs || query.is_avoiding_block) ? 8 : 4))]"
+      ]
+    },
+    "controller.render.minere.yeti.mouth": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.mouth_open"]
     }
   }
 }

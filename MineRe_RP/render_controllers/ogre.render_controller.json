@@ -14,6 +14,26 @@
         }
       ],
       "textures": ["Array.skins[query.variant]"]
+    },
+    "controller.render.minere.ogre.eyes": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.eyes"
+        }
+      ],
+      "textures": [
+        "query.is_tamed ? Texture.eyes_tame : ((query.mark_variant == 1 || query.is_angry || query.is_roaring) ? Texture.eyes_hostile : Texture.eyes_neutral)"
+      ]
+    },
+    "controller.render.minere.ogre.mouth": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": ["Texture.mouth_open"]
     }
   }
 }

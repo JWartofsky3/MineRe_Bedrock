@@ -20,8 +20,7 @@
         "default": "geometry.minere.moose"
       },
       "spawn_egg": {
-        "base_color": "#ba9a80",
-        "overlay_color": "#c0bab1"
+        "texture": "spawn_egg_moose"
       },
       "scripts": {
         "pre_animation": ["variable.saddled = query.is_saddled ? 1 : 0;"],

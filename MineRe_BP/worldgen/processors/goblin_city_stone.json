@@ -1,0 +1,75 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:processor_list": {
+    "description": {
+      "identifier": "minere:goblin_city_stone"
+    },
+    "processors": [
+      {
+        "processor_type": "minecraft:rule",
+        "rules": [
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:granite",
+              "probability": 0.085
+            },
+            "output_state": {
+              "name": "minecraft:polished_granite"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:granite",
+              "probability": 0.12
+            },
+            "output_state": {
+              "name": "minecraft:hardened_clay"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:granite",
+              "probability": 0.08
+            },
+            "output_state": {
+              "name": "minecraft:dripstone_block"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:mud_bricks",
+              "probability": 0.14
+            },
+            "output_state": {
+              "name": "minecraft:packed_mud"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:mud_bricks",
+              "probability": 0.055
+            },
+            "output_state": {
+              "name": "minecraft:granite"
+            }
+          },
+          {
+            "input_predicate": {
+              "predicate_type": "minecraft:random_block_match",
+              "block": "minecraft:packed_mud",
+              "probability": 0.09
+            },
+            "output_state": {
+              "name": "minecraft:brown_terracotta"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

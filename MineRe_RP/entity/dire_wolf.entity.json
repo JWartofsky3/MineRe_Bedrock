@@ -27,8 +27,7 @@
         "animate": ["controller"]
       },
       "spawn_egg": {
-        "base_color": "#374548",
-        "overlay_color": "#bac2ca"
+        "texture": "spawn_egg_dire_wolf"
       },
       "sound_effects": {
         "dig": "mob.dire_wolf.dig"

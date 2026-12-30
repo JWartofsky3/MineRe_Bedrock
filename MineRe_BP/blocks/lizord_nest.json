@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "minere:lizord_nest",
+      "menu_category": { "category": "none", "is_hidden_in_commands": true },
+      "states": {
+        "minere:white": [false, true],
+        "minere:nether": [false, true]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": { "*": { "texture": "coarse_dirt" } },
+      "minecraft:tick": { "interval_range": [5, 5], "looping": true },
+      "minecraft:custom_components": ["minere:lizord_nest"]
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minere:nether')",
+        "components": {
+          "minecraft:material_instances": { "*": { "texture": "netherrack" } }
+        }
+      }
+    ]
+  }
+}

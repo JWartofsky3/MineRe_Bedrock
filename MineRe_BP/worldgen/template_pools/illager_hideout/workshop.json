@@ -1,0 +1,37 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:illager_hideout/workshop"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/illager_hideout/fletcher",
+          "projection": "rigid",
+          "processors": "minere:illager_hideout_weathering"
+        },
+        "weight": 4
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/illager_hideout/mess",
+          "projection": "rigid",
+          "processors": "minere:illager_hideout_weathering"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/illager_hideout/barracks",
+          "projection": "rigid",
+          "processors": "minere:illager_hideout_weathering"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

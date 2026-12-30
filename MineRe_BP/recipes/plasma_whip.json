@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "minere:plasma_whip"
+    },
+    "tags": ["crafting_table"],
+    "pattern": ["LLL", "L L", "  S"],
+    "key": {
+      "L": { "item": "minere:ender_plasma" },
+      "S": { "item": "minere:enderon_gemstone" }
+    },
+    "unlock": [{ "item": "minere:ender_plasma" }],
+    "result": { "item": "minere:plasma_whip" }
+  }
+}

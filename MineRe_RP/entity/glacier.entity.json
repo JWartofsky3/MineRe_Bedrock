@@ -73,8 +73,7 @@
         "controller.render.minere.glacier_ice_charges"
       ],
       "spawn_egg": {
-        "base_color": "#3d2857",
-        "overlay_color": "#cd0000"
+        "texture": "spawn_egg_glacier"
       }
     }
   }

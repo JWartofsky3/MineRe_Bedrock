@@ -4,7 +4,9 @@ import {
   Entity,
   EntityComponentTypes,
   EntityItemComponent,
+  GameMode,
   ItemStack,
+  Player,
   PlayerBreakBlockAfterEvent,
   PlayerBreakBlockBeforeEvent,
   Vector3,
@@ -21,7 +23,11 @@ import {
 
 const WITHER_SKULL = "minecraft:wither_skeleton_skull";
 const SOUL_SAND = "minecraft:soul_sand";
+const CRYING_OBSIDIAN = "minecraft:crying_obsidian";
+const ARENA_FLOOR = "minecraft:obsidian";
+const ARENA_DOOR_TRIM = "minecraft:chiseled_nether_bricks";
 const PARTICLE = "minere:dark_charge_particles";
+const RITUAL_WITHER_TAG = "minere:ritual_wither";
 const WITHER_SOUND = "mob.wither.ambient";
 const WITHER_SOUND_VOLUME = 5;
 const SEARCH_RADIUS = 16;
@@ -49,12 +55,21 @@ export class SummonWitherEvent implements RegisterableEvent {
   register(): void {
     world.beforeEvents.playerBreakBlock.subscribe(rememberExistingDrops);
     world.afterEvents.playerBreakBlock.subscribe(onSkullBroken);
+    world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
+      if (!deadEntity.hasTag(RITUAL_WITHER_TAG)) {
+        return;
+      }
+      const { x, y, z } = deadEntity.location;
+      deadEntity.dimension.runCommand(
+        `loot spawn ${x} ${y} ${z} loot "entities/ritual_wither"`,
+      );
+    }, { entityTypes: ["minecraft:wither"] });
   }
 }
 
 // Helper0 can initiate the same ritual without producing a mining drop.
-export function testWitherRitual(skull: Block): void {
-  if (skull.typeId !== WITHER_SKULL) {
+export function testWitherRitual(skull: Block, player: Player): void {
+  if (skull.typeId !== WITHER_SKULL || !canTriggerRitual(skull.dimension, player)) {
     return;
   }
   const ritual = findWitherRitual(skull.dimension, skull.location);
@@ -65,7 +80,7 @@ export function testWitherRitual(skull: Block): void {
 
 function rememberExistingDrops(data: PlayerBreakBlockBeforeEvent): void {
   const { block, dimension, player } = data;
-  if (block.typeId !== WITHER_SKULL || !isNether(dimension)) {
+  if (block.typeId !== WITHER_SKULL || !canTriggerRitual(dimension, player)) {
     return;
   }
   const location = block.location;
@@ -89,10 +104,13 @@ function rememberExistingDrops(data: PlayerBreakBlockBeforeEvent): void {
 }
 
 function onSkullBroken(data: PlayerBreakBlockAfterEvent): void {
-  if (data.brokenBlockPermutation.type.id !== WITHER_SKULL) {
+  const { block, dimension, player } = data;
+  if (
+    data.brokenBlockPermutation.type.id !== WITHER_SKULL ||
+    !canTriggerRitual(dimension, player)
+  ) {
     return;
   }
-  const { block, dimension, player } = data;
   const snapshot = pendingBreaks.get(player.id);
   pendingBreaks.delete(player.id);
   const location = block.location;
@@ -113,7 +131,7 @@ function findWitherRitual(
   dimension: Dimension,
   origin: Vector3,
 ): WitherRitual | undefined {
-  if (!isNether(dimension) || !isOnSoulSand(dimension, origin)) {
+  if (!isOnSoulSand(dimension, origin)) {
     return undefined;
   }
 
@@ -206,6 +224,7 @@ function startRitual(
     spawnParticleIfInBounds(dimension, PARTICLE, blockCenter(skull));
   }
   const { midpoint } = ritual;
+  sealArenaEntrances(dimension, midpoint);
   const spawnLocation = { ...midpoint, y: midpoint.y + 3 };
   spawnParticleRing(dimension, midpoint);
   dimension.playSound(WITHER_SOUND, blockCenter(origin), {
@@ -227,9 +246,93 @@ function startRitual(
   }, FIRST_DELAY + SOUND_DURATION);
 }
 
+function sealArenaEntrances(dimension: Dimension, midpoint: Vector3): void {
+  const floor = {
+    x: Math.floor(midpoint.x),
+    y: Math.floor(midpoint.y) - 2,
+    z: Math.floor(midpoint.z),
+  };
+  if (getBlockIfAvailable(dimension, floor)?.typeId !== ARENA_FLOOR) {
+    return;
+  }
+
+  for (const axis of ["x", "z"] as const) {
+    const first = findArenaDoor(dimension, floor, axis, -1);
+    const second = findArenaDoor(dimension, floor, axis, 1);
+    if (!first || !second) {
+      continue;
+    }
+
+    for (const door of [first, second]) {
+      for (const block of door.blocks) {
+        if (block.typeId === CRYING_OBSIDIAN) {
+          continue;
+        }
+        block.setType(CRYING_OBSIDIAN);
+        spawnParticleIfInBounds(
+          dimension,
+          PARTICLE,
+          blockCenter(block.location),
+        );
+      }
+      dimension.playSound(WITHER_SOUND, blockCenter(door.center), {
+        volume: WITHER_SOUND_VOLUME,
+      });
+    }
+  }
+}
+
+function findArenaDoor(
+  dimension: Dimension,
+  floor: Vector3,
+  axis: "x" | "z",
+  side: -1 | 1,
+): { blocks: Block[]; center: Vector3 } | undefined {
+  const at = (depth: number, offset: number, height: number): Vector3 => ({
+    x: floor.x + (axis === "x" ? depth * side : offset),
+    y: floor.y + height,
+    z: floor.z + (axis === "z" ? depth * side : offset),
+  });
+  const blocks: Block[] = [];
+
+  // Seal only the lava core of the three-block wall.
+  // Its obsidian threshold and chiseled lintel and jambs survive weathering.
+  const depth = 16;
+
+  for (const edge of [-3, 3]) {
+    for (const height of [1, 4]) {
+      if (
+        getBlockIfAvailable(dimension, at(depth, edge, height))?.typeId !==
+        ARENA_DOOR_TRIM
+      ) {
+        return undefined;
+      }
+    }
+  }
+  for (let offset = -2; offset <= 2; offset++) {
+    if (
+      getBlockIfAvailable(dimension, at(depth, offset, 0))?.typeId !==
+        ARENA_FLOOR ||
+      getBlockIfAvailable(dimension, at(depth, offset, 6))?.typeId !==
+        ARENA_DOOR_TRIM
+    ) {
+      return undefined;
+    }
+    for (let height = 1; height <= 5; height++) {
+      const block = getBlockIfAvailable(dimension, at(depth, offset, height));
+      if (!block) {
+        return undefined;
+      }
+      blocks.push(block);
+    }
+  }
+
+  return { blocks, center: at(depth, 0, 3) };
+}
+
 function summonWither(dimension: Dimension, location: Vector3): void {
   try {
-    dimension.spawnEntity("minecraft:wither", location);
+    dimension.spawnEntity("minecraft:wither", location).addTag(RITUAL_WITHER_TAG);
   } catch (error) {
     if (!isUnavailableLocation(error)) {
       throw error;
@@ -312,6 +415,10 @@ function isNether(dimension: Dimension): boolean {
     dimension.id === "minecraft:nether" ||
     dimension.id === "minecraft:the_nether"
   );
+}
+
+function canTriggerRitual(dimension: Dimension, player: Player): boolean {
+  return isNether(dimension) || player.getGameMode() !== GameMode.Survival;
 }
 
 function blockCenter(location: Vector3): Vector3 {

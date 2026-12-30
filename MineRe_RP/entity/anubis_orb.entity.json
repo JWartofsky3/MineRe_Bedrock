@@ -1,0 +1,13 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minere:anubis_orb",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/minere/dark_charge/dark2" },
+      "geometry": { "default": "geometry.minere.dark_charge" },
+      "render_controllers": ["controller.render.default"],
+      "scripts": { "scale": "2.4" }
+    }
+  }
+}

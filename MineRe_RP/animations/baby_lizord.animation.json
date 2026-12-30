@@ -1,0 +1,18 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.minere.lizord.baby_walk": {
+      "loop": true,
+      "anim_time_update": "query.modified_distance_moved",
+      "bones": {
+        "front_left_leg": { "rotation": ["19 * math.cos(query.anim_time * 84)", 0, 0] },
+        "front_right_leg": { "rotation": ["-19 * math.cos(query.anim_time * 84)", 0, 0] },
+        "rear_left_leg": { "rotation": ["-19 * math.cos(query.anim_time * 84)", 0, 0] },
+        "right_rear_leg": { "rotation": ["19 * math.cos(query.anim_time * 84)", 0, 0] },
+        "body": { "rotation": [0, 0, "2 * math.cos(query.anim_time * 84)"] },
+        "tail": { "rotation": [0, "24 * math.cos(query.anim_time * 84)", 0] },
+        "top_frill": { "rotation": ["4 * math.cos(query.anim_time * 168)", 0, 0] }
+      }
+    }
+  }
+}

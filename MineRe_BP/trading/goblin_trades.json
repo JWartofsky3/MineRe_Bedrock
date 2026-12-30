@@ -1578,6 +1578,27 @@
               "trader_exp": 3,
               "max_uses": 1,
               "reward_exp": true
+            },
+            {
+              "weight": 1,
+              "wants": [
+                {
+                  "item": "minecraft:emerald",
+                  "quantity": {
+                    "min": 12,
+                    "max": 16
+                  }
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minere:lizord_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 3,
+              "max_uses": 2,
+              "reward_exp": true
             }
           ]
         }
@@ -2581,6 +2602,27 @@
                   ]
                 }
               ],
+              "max_uses": 1,
+              "reward_exp": true
+            },
+            {
+              "weight": 1,
+              "wants": [
+                {
+                  "item": "minecraft:emerald",
+                  "quantity": {
+                    "min": 48,
+                    "max": 64
+                  }
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minere:white_lizord_egg",
+                  "quantity": 1
+                }
+              ],
+              "trader_exp": 5,
               "max_uses": 1,
               "reward_exp": true
             }

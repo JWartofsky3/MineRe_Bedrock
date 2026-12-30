@@ -1,0 +1,1777 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minere:goblin_villager",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "animations": {
+        "held_item": "controller.animation.minere.goblin_villager.held_item"
+      },
+      "scripts": {
+        "animate": [
+          "held_item"
+        ]
+      }
+    },
+    "component_groups": {
+      "minere:farmer": {
+        "minecraft:variant": {
+          "value": 1
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.farmer",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/farmer_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "farmer",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:inventory": {
+          "inventory_size": 8,
+          "private": true
+        },
+        "minecraft:behavior.pickup_items": {
+          "can_pickup_to_hand_or_equipment": false,
+          "goal_radius": 2,
+          "priority": 4,
+          "max_dist": 3,
+          "speed_multiplier": 0.5
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_farmer_gear.json"
+        }
+      },
+      "minere:fisherman": {
+        "minecraft:variant": {
+          "value": 2
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.fisherman",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/fisherman_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "fisherman",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_fisherman_gear.json"
+        }
+      },
+      "minere:shepherd": {
+        "minecraft:variant": {
+          "value": 3
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.shepherd",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/shepherd_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "shepherd",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_shepherd_gear.json"
+        }
+      },
+      "minere:fletcher": {
+        "minecraft:variant": {
+          "value": 4
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.fletcher",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/fletcher_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "fletcher",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_fletcher_gear.json"
+        }
+      },
+      "minere:librarian": {
+        "minecraft:variant": {
+          "value": 5
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.librarian",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/librarian_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "librarian",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_librarian_gear.json"
+        }
+      },
+      "minere:cartographer": {
+        "minecraft:variant": {
+          "value": 6
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.cartographer",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/cartographer_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "cartographer",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_cartographer_gear.json"
+        }
+      },
+      "minere:cleric": {
+        "minecraft:variant": {
+          "value": 7
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.cleric",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/cleric_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "cleric",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_cleric_gear.json"
+        }
+      },
+      "minere:armorer": {
+        "minecraft:variant": {
+          "value": 8
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.armor",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/armorer_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "armorer",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_armorer_gear.json"
+        }
+      },
+      "minere:weaponsmith": {
+        "minecraft:variant": {
+          "value": 9
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.weapon",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/weapon_smith_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "weaponsmith",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_weaponsmith_gear.json"
+        }
+      },
+      "minere:toolsmith": {
+        "minecraft:variant": {
+          "value": 10
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.tool",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/tool_smith_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "toolsmith",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_toolsmith_gear.json"
+        }
+      },
+      "minere:butcher": {
+        "minecraft:variant": {
+          "value": 11
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.butcher",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/butcher_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "butcher",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_butcher_gear.json"
+        }
+      },
+      "minere:leatherworker": {
+        "minecraft:variant": {
+          "value": 12
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.leather",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/leather_worker_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "leatherworker",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_leatherworker_gear.json"
+        }
+      },
+      "minere:mason": {
+        "minecraft:variant": {
+          "value": 13
+        },
+        "minecraft:economy_trade_table": {
+          "cured_discount": [
+            -25,
+            -20
+          ],
+          "display_name": "entity.villager.mason",
+          "max_cured_discount": [
+            -25,
+            -20
+          ],
+          "new_screen": true,
+          "persist_trades": true,
+          "table": "trading/goblin_villager/stone_mason_trades.json"
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "preferred_profession": "mason",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:equipment": {
+          "table": "loot_tables/entities/goblin/goblin_mason_gear.json"
+        }
+      },
+      "minere:work_schedule": {
+        "minecraft:scheduler": {
+          "max_delay_secs": 10,
+          "scheduled_events": [
+            {
+              "event": "minecraft:schedule_work_pro_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 0
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 8000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_gather_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 8000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 10000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_work_pro_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 10000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 11000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_home_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 11000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 12000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_bed_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 12000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 24000
+                  }
+                ]
+              }
+            }
+          ],
+          "min_delay_secs": 0
+        }
+      },
+      "minere:farmer_schedule": {
+        "minecraft:scheduler": {
+          "max_delay_secs": 10,
+          "scheduled_events": [
+            {
+              "event": "minecraft:schedule_work_farmer",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 0
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 8000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_gather_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 8000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 10000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_work_farmer",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 10000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 11000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_home_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 11000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 12000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_bed_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 12000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 24000
+                  }
+                ]
+              }
+            }
+          ],
+          "min_delay_secs": 0
+        }
+      },
+      "minere:librarian_schedule": {
+        "minecraft:scheduler": {
+          "max_delay_secs": 10,
+          "scheduled_events": [
+            {
+              "event": "minecraft:schedule_work_librarian",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 0
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 8000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_gather_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 8000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 10000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_work_librarian",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 10000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 11000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_home_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 11000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 12000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_bed_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 12000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 24000
+                  }
+                ]
+              }
+            }
+          ],
+          "min_delay_secs": 0
+        }
+      },
+      "minere:work": {
+        "minecraft:behavior.work": {
+          "priority": 7,
+          "active_time": 250,
+          "on_arrival": {
+            "event": "minecraft:resupply_trades",
+            "target": "self"
+          },
+          "can_work_in_rain": false,
+          "speed_multiplier": 0.5,
+          "goal_cooldown": 200,
+          "sound_delay_max": 200,
+          "work_in_rain_tolerance": 100,
+          "sound_delay_min": 100
+        }
+      },
+      "minere:farm": {
+        "minecraft:behavior.fertilize_farm_block": {
+          "priority": 8
+        },
+        "minecraft:behavior.harvest_farm_block": {
+          "priority": 7
+        },
+        "minecraft:behavior.work_composter": {
+          "active_time": 250,
+          "priority": 9,
+          "can_work_in_rain": false,
+          "on_arrival": {
+            "event": "minecraft:resupply_trades",
+            "target": "self"
+          },
+          "goal_cooldown": 200,
+          "speed_multiplier": 0.5,
+          "work_in_rain_tolerance": 100
+        },
+        "minecraft:shareables": {
+          "items": [
+            {
+              "item": "minecraft:bread",
+              "stored_in_inventory": true,
+              "surplus_amount": 6,
+              "want_amount": 3
+            },
+            {
+              "item": "minecraft:carrot",
+              "stored_in_inventory": true,
+              "surplus_amount": 24,
+              "want_amount": 60
+            },
+            {
+              "item": "minecraft:potato",
+              "stored_in_inventory": true,
+              "surplus_amount": 24,
+              "want_amount": 60
+            },
+            {
+              "item": "minecraft:beetroot",
+              "stored_in_inventory": true,
+              "surplus_amount": 24,
+              "want_amount": 60
+            },
+            {
+              "item": "minecraft:wheat_seeds",
+              "pickup_only": true,
+              "stored_in_inventory": true,
+              "surplus_amount": 64,
+              "want_amount": 64
+            },
+            {
+              "item": "minecraft:beetroot_seeds",
+              "pickup_only": true,
+              "stored_in_inventory": true,
+              "surplus_amount": 64,
+              "want_amount": 64
+            },
+            {
+              "item": "minecraft:torchflower_seeds",
+              "pickup_only": true,
+              "stored_in_inventory": true,
+              "surplus_amount": 64,
+              "want_amount": 64
+            },
+            {
+              "item": "minecraft:pitcher_pod",
+              "pickup_only": true,
+              "stored_in_inventory": true,
+              "surplus_amount": 64,
+              "want_amount": 64
+            },
+            {
+              "item": "minecraft:bone_meal",
+              "stored_in_inventory": true,
+              "surplus_amount": 64,
+              "want_amount": 64
+            },
+            {
+              "craft_into": "minecraft:bread",
+              "want_amount": 45,
+              "item": "minecraft:wheat",
+              "stored_in_inventory": true,
+              "surplus_amount": 18
+            }
+          ]
+        }
+      },
+      "minere:library": {
+        "minecraft:behavior.inspect_bookshelf": {
+          "goal_radius": 0.8,
+          "priority": 8,
+          "search_count": 0,
+          "search_height": 3,
+          "search_range": 4,
+          "speed_multiplier": 0.6
+        },
+        "minecraft:behavior.work": {
+          "priority": 7,
+          "active_time": 250,
+          "on_arrival": {
+            "event": "minecraft:resupply_trades",
+            "target": "self"
+          },
+          "can_work_in_rain": false,
+          "speed_multiplier": 0.5,
+          "goal_cooldown": 200,
+          "sound_delay_max": 200,
+          "work_in_rain_tolerance": 100,
+          "sound_delay_min": 100
+        }
+      },
+      "minere:gather": {
+        "minecraft:behavior.mingle": {
+          "cooldown_time": 10,
+          "duration": 30,
+          "mingle_distance": 2,
+          "mingle_partner_type": "minere:goblin_villager",
+          "priority": 7,
+          "speed_multiplier": 0.5
+        }
+      },
+      "minere:bed": {
+        "minecraft:behavior.sleep": {
+          "priority": 3,
+          "sleep_collider_height": 0.3,
+          "sleep_collider_width": 1,
+          "sleep_y_offset": 0.6,
+          "speed_multiplier": 0.6,
+          "timeout_cooldown": 10
+        }
+      },
+      "minere:resupply": {
+        "minecraft:trade_resupply": {}
+      },
+      "minere:home": {
+        "minecraft:behavior.move_indoors": {
+          "priority": 6,
+          "speed_multiplier": 0.8,
+          "timeout_cooldown": 8
+        }
+      },
+      "minere:face_0": {
+        "minecraft:skin_id": {
+          "value": 0
+        }
+      },
+      "minere:face_1": {
+        "minecraft:skin_id": {
+          "value": 1
+        }
+      },
+      "minere:face_2": {
+        "minecraft:skin_id": {
+          "value": 2
+        }
+      },
+      "minere:face_3": {
+        "minecraft:skin_id": {
+          "value": 3
+        }
+      },
+      "minere:face_4": {
+        "minecraft:skin_id": {
+          "value": 4
+        }
+      },
+      "minere:face_5": {
+        "minecraft:skin_id": {
+          "value": 5
+        }
+      },
+      "minere:flee": {
+        "minecraft:behavior.panic": {
+          "priority": 1,
+          "speed_multiplier": 1.5
+        },
+        "minecraft:behavior.avoid_mob_type": {
+          "entity_types": [
+            {
+              "filters": {
+                "test": "has_tag",
+                "subject": "other",
+                "value": "minere:goblin_aggressor"
+              },
+              "max_dist": 12,
+              "walk_speed_multiplier": 1.1,
+              "sprint_speed_multiplier": 1.5
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "none_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "goblin"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "tamed"
+                      }
+                    ]
+                  },
+                  {
+                    "any_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "monster"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "ogre"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "zombie"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "illager"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "vex"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "zoglin"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 8,
+              "walk_speed_multiplier": 1.1,
+              "sprint_speed_multiplier": 1.5
+            }
+          ],
+          "priority": 1,
+          "remove_target": true
+        }
+      },
+      "minere:defend": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": false,
+          "persist_time": 0,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "has_tag",
+                "subject": "other",
+                "value": "minere:goblin_aggressor"
+              },
+              "max_dist": 24,
+              "must_see": false,
+              "reevaluate_description": true
+            }
+          ]
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1,
+          "entity_types": [
+            {
+              "filters": {
+                "none_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "goblin"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "goblin_villager"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "minere:melee": {
+        "minecraft:attack": {
+          "damage": 2
+        },
+        "minecraft:behavior.melee_box_attack": {
+          "priority": 1,
+          "horizontal_reach": 0.75,
+          "speed_multiplier": 1.15
+        }
+      },
+      "minere:ranged": {
+        "minecraft:shooter": {
+          "def": "minecraft:arrow"
+        },
+        "minecraft:behavior.charge_held_item": {
+          "priority": 1,
+          "items": [
+            "minecraft:arrow"
+          ]
+        },
+        "minecraft:behavior.ranged_attack": {
+          "priority": 2,
+          "attack_interval_min": 2,
+          "attack_interval_max": 2,
+          "attack_radius": 15
+        }
+      },
+      "minere:baby": {
+        "minecraft:ageable": {
+          "duration": 1200,
+          "grow_up": {
+            "event": "minecraft:ageable_grow_up",
+            "target": "self"
+          }
+        },
+        "minecraft:is_baby": {},
+        "minecraft:scale": {
+          "value": 0.5
+        },
+        "minecraft:dweller": {
+          "can_find_poi": true,
+          "dwelling_type": "village",
+          "can_migrate": true,
+          "dweller_role": "inhabitant",
+          "first_founding_reward": 5,
+          "update_interval_base": 60,
+          "update_interval_variant": 40
+        },
+        "minecraft:scheduler": {
+          "max_delay_secs": 10,
+          "scheduled_events": [
+            {
+              "event": "minecraft:schedule_play_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 0
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 11000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_home_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 11000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 12000
+                  }
+                ]
+              }
+            },
+            {
+              "event": "minecraft:schedule_bed_villager",
+              "filters": {
+                "all_of": [
+                  {
+                    "operator": ">=",
+                    "test": "hourly_clock_time",
+                    "value": 12000
+                  },
+                  {
+                    "operator": "<",
+                    "test": "hourly_clock_time",
+                    "value": 24000
+                  }
+                ]
+              }
+            }
+          ],
+          "min_delay_secs": 0
+        }
+      },
+      "minere:play": {
+        "minecraft:behavior.play": {
+          "friend_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "subject": "other",
+                    "test": "is_family",
+                    "value": "goblin"
+                  },
+                  {
+                    "operator": "==",
+                    "test": "is_baby",
+                    "subject": "other",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          ],
+          "priority": 8,
+          "speed_multiplier": 0.6
+        }
+      }
+    },
+    "components": {
+      "minecraft:ambient_sound_interval": { "event_name": "ambient", "value": 10, "range": 15 },
+      "minecraft:type_family": {
+        "family": [
+          "goblin_villager",
+          "goblin",
+          "mob"
+        ]
+      },
+      "minecraft:persistent": {},
+      "minecraft:nameable": {},
+      "minecraft:health": {
+        "value": 16,
+        "max": 16
+      },
+      "minecraft:collision_box": {
+        "width": 0.45,
+        "height": 1.4
+      },
+      "minecraft:movement": {
+        "value": 0.3
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_damage_blocks": true,
+        "avoid_water": true,
+        "can_open_doors": true,
+        "can_pass_doors": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.trade_with_player": {
+        "priority": 2
+      },
+      "minecraft:behavior.look_at_trading_player": {
+        "priority": 3
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 11,
+        "speed_multiplier": 0.6
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 10,
+        "look_distance": 6,
+        "probability": 0.08
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 12
+      },
+      "minecraft:annotation.open_door": {},
+      "minecraft:behavior.move_towards_dwelling_restriction": {
+        "speed_multiplier": 0.6,
+        "priority": 11
+      },
+      "minecraft:follow_range": {
+        "value": 128
+      }
+    },
+    "events": {
+      "minere:spawn_farmer": {
+        "add": {
+          "component_groups": [
+            "minere:farmer",
+            "minere:farmer_schedule"
+          ]
+        }
+      },
+      "minere:spawn_fisherman": {
+        "add": {
+          "component_groups": [
+            "minere:fisherman",
+            "minere:work_schedule"
+          ]
+        }
+      },
+      "minere:spawn_shepherd": {
+        "add": {
+          "component_groups": [
+            "minere:shepherd",
+            "minere:work_schedule"
+          ]
+        }
+      },
+      "minere:spawn_fletcher": {
+        "add": {
+          "component_groups": [
+            "minere:fletcher",
+            "minere:work_schedule"
+          ]
+        }
+      },
+      "minere:spawn_librarian": {
+        "add": {
+          "component_groups": [
+            "minere:librarian",
+            "minere:librarian_schedule"
+          ]
+        }
+      },
+      "minere:spawn_cartographer": {
+        "add": {
+          "component_groups": [
+            "minere:cartographer",
+            "minere:work_schedule"
+          ]
+        }
+      },
+      "minere:spawn_cleric": {
+        "add": {
+          "component_groups": [
+            "minere:cleric",
+            "minere:work_schedule"
+          ]
+        }
+      },
+      "minere:spawn_armorer": {
+        "add": {
+          "component_groups": [
+            "minere:armorer",
+            "minere:work_schedule"
+          ]
+        }
+      },
+      "minere:spawn_weaponsmith": {
+        "add": {
+          "component_groups": [
+            "minere:weaponsmith",
+            "minere:work_schedule"
+          ]
+        }
+      },
+      "minere:spawn_toolsmith": {
+        "add": {
+          "component_groups": [
+            "minere:toolsmith",
+            "minere:work_schedule"
+          ]
+        }
+      },
+      "minere:spawn_butcher": {
+        "add": {
+          "component_groups": [
+            "minere:butcher",
+            "minere:work_schedule"
+          ]
+        }
+      },
+      "minere:spawn_leatherworker": {
+        "add": {
+          "component_groups": [
+            "minere:leatherworker",
+            "minere:work_schedule"
+          ]
+        }
+      },
+      "minere:spawn_mason": {
+        "add": {
+          "component_groups": [
+            "minere:mason",
+            "minere:work_schedule"
+          ]
+        }
+      },
+      "minecraft:entity_spawned": {
+        "sequence": [
+          {
+            "randomize": [
+              {
+                "weight": 1,
+                "trigger": "minere:spawn_baby"
+              },
+              {
+                "weight": 9,
+                "trigger": "minere:spawn_adult"
+              }
+            ]
+          },
+          {
+            "randomize": [
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_0"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_1"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_2"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_3"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_4"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_5"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "minecraft:schedule_work_pro_villager": {
+        "remove": {
+          "component_groups": [
+            "minere:farm",
+            "minere:library",
+            "minere:gather",
+            "minere:home",
+            "minere:bed"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:work"
+          ]
+        }
+      },
+      "minecraft:schedule_work_farmer": {
+        "remove": {
+          "component_groups": [
+            "minere:work",
+            "minere:library",
+            "minere:gather",
+            "minere:home",
+            "minere:bed"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:farm"
+          ]
+        }
+      },
+      "minecraft:schedule_work_librarian": {
+        "remove": {
+          "component_groups": [
+            "minere:work",
+            "minere:farm",
+            "minere:gather",
+            "minere:home",
+            "minere:bed"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:library"
+          ]
+        }
+      },
+      "minecraft:schedule_gather_villager": {
+        "remove": {
+          "component_groups": [
+            "minere:work",
+            "minere:farm",
+            "minere:library",
+            "minere:home",
+            "minere:bed",
+            "minere:resupply"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:gather"
+          ]
+        }
+      },
+      "minecraft:schedule_home_villager": {
+        "remove": {
+          "component_groups": [
+            "minere:work",
+            "minere:farm",
+            "minere:library",
+            "minere:gather",
+            "minere:bed",
+            "minere:resupply",
+            "minere:play"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:home"
+          ]
+        }
+      },
+      "minecraft:schedule_bed_villager": {
+        "remove": {
+          "component_groups": [
+            "minere:work",
+            "minere:farm",
+            "minere:library",
+            "minere:gather",
+            "minere:home",
+            "minere:resupply",
+            "minere:play"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:bed"
+          ]
+        }
+      },
+      "minecraft:resupply_trades": {
+        "add": {
+          "component_groups": [
+            "minere:resupply"
+          ]
+        }
+      },
+      "minere:melee": {
+        "remove": {
+          "component_groups": [
+            "minere:ranged",
+            "minere:flee"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:melee",
+            "minere:defend"
+          ]
+        }
+      },
+      "minere:ranged": {
+        "remove": {
+          "component_groups": [
+            "minere:melee",
+            "minere:flee"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:ranged",
+            "minere:defend"
+          ]
+        }
+      },
+      "minere:flee": {
+        "remove": {
+          "component_groups": [
+            "minere:defend",
+            "minere:melee",
+            "minere:ranged"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:flee"
+          ]
+        }
+      },
+      "minere:spawn_baby": {
+        "add": {
+          "component_groups": [
+            "minere:baby"
+          ]
+        }
+      },
+      "minere:spawn_adult": {
+        "randomize": [
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:farmer",
+                "minere:farmer_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:fisherman",
+                "minere:work_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:shepherd",
+                "minere:work_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:fletcher",
+                "minere:work_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:librarian",
+                "minere:librarian_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:cartographer",
+                "minere:work_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:cleric",
+                "minere:work_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:armorer",
+                "minere:work_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:weaponsmith",
+                "minere:work_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:toolsmith",
+                "minere:work_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:butcher",
+                "minere:work_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:leatherworker",
+                "minere:work_schedule"
+              ]
+            }
+          },
+          {
+            "weight": 1,
+            "add": {
+              "component_groups": [
+                "minere:mason",
+                "minere:work_schedule"
+              ]
+            }
+          }
+        ]
+      },
+      "minecraft:entity_born": {
+        "sequence": [
+          {
+            "randomize": [
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_0"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_1"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_2"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_3"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_4"
+                  ]
+                }
+              },
+              {
+                "weight": 1,
+                "add": {
+                  "component_groups": [
+                    "minere:face_5"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "trigger": "minere:spawn_baby"
+          }
+        ]
+      },
+      "minecraft:ageable_grow_up": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "minere:baby",
+                "minere:play",
+                "minere:home",
+                "minere:bed"
+              ]
+            }
+          },
+          {
+            "trigger": "minere:spawn_adult"
+          }
+        ]
+      },
+      "minecraft:schedule_play_villager": {
+        "remove": {
+          "component_groups": [
+            "minere:bed",
+            "minere:home"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "minere:play"
+          ]
+        }
+      }
+    }
+  }
+}

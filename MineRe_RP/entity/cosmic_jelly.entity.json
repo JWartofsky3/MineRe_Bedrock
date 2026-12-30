@@ -21,8 +21,7 @@
       },
       "render_controllers": ["controller.render.default"],
       "spawn_egg": {
-        "base_color": "#6d3c70",
-        "overlay_color": "#4599a7"
+        "texture": "spawn_egg_cosmic_jelly"
       }
     }
   }

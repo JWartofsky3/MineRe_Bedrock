@@ -43,8 +43,7 @@
         "default": "geometry.minere.elephant"
       },
       "spawn_egg": {
-        "base_color": "#ba9a80",
-        "overlay_color": "#c0bab1"
+        "texture": "spawn_egg_elephant"
       },
       "scripts": {
         "pre_animation": [

@@ -35,8 +35,7 @@
       },
       "render_controllers": ["controller.render.minere.inferno"],
       "spawn_egg": {
-        "base_color": "#4f1515",
-        "overlay_color": "#af0000"
+        "texture": "spawn_egg_inferno"
       },
       "particle_effects": {
         "flame": "minere:summon_demon_skull_particles",

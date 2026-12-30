@@ -4,7 +4,8 @@
     "controller.render.minere.demon": {
       "arrays": {
         "textures": {
-          "Array.skins": ["Texture.default", "Texture.soul"]
+          "Array.neutral": ["Texture.neutral", "Texture.soul_neutral"],
+          "Array.hostile": ["Texture.default", "Texture.soul"]
         }
       },
       "geometry": "Geometry.default",
@@ -13,7 +14,9 @@
           "*": "Material.default"
         }
       ],
-      "textures": ["Array.skins[query.variant]"]
+      "textures": [
+        "(query.mark_variant == 1 || query.is_delayed_attacking || query.is_casting || query.is_roaring) ? Array.hostile[query.variant] : Array.neutral[query.variant]"
+      ]
     }
   }
 }

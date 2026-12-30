@@ -1,0 +1,64 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:wither_pyramid_v2/bottom_chamber"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_bottom_chamber_vampire_crypt",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_bottom_chamber_nether_portal",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_bottom_chamber_ghost_room",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_bottom_chamber_vampire_sanctum",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_bottom_chamber_demon_hall",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_bottom_chamber_netherzord_forge",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      }
+    ]
+  }
+}

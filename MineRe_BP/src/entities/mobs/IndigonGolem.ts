@@ -19,7 +19,15 @@ import {
   ModalFormData,
 } from "@minecraft/server-ui";
 import { BaseCustomEntity } from "entities/BaseCustomEntity";
-import { createCompanionMessenger } from "entities/helpers/companionMessages";
+import {
+  createFollowerMovement,
+  followerIcons,
+} from "entities/helpers/followerMovement";
+import {
+  COMMAND_RANGE,
+  createCompanionMessenger,
+  isWithinCommandRange,
+} from "entities/helpers/companionMessages";
 import {
   getTameable,
   getTamedOwner,
@@ -55,7 +63,7 @@ const FOLLOW_TELEPORT_CLEARANCE_RADIUS = 1;
 const FOLLOW_TELEPORT_GROUND_SCAN_HEIGHT = 12;
 const FOLLOW_TELEPORT_GROUND_SCAN_DEPTH = 16;
 // Command range and health thresholds.
-const COMMAND_RANGE = 32;
+const movement = createFollowerMovement("indigon_golem");
 const DAMAGE_MESSAGE_COOLDOWN_TICKS = 30 * 20;
 const CRITICAL_HEALTH_THRESHOLD = 0.5;
 const RECOVERY_HEALTH_THRESHOLD = 0.75;
@@ -90,9 +98,6 @@ const FOLLOW_TELEPORT_COOLDOWN_PROPERTY =
 const AUTO_HEAL_ENABLED_PROPERTY = "minere:indigon_golem_auto_heal_enabled";
 const PICKUP_ITEMS_ENABLED_PROPERTY =
   "minere:indigon_golem_pickup_items_enabled";
-const PATROL_ENABLED_PROPERTY = "minere:indigon_golem_patrol_enabled";
-const FOLLOW_OWNER_ENABLED_PROPERTY =
-  "minere:indigon_golem_follow_owner_enabled";
 const ATTACK_MODE_PROPERTY = "minere:indigon_golem_attack_mode";
 const PLASMA_CANNON_ACTIVE_PROPERTY =
   "minere:indigon_golem_plasma_cannon_active";
@@ -118,9 +123,6 @@ const ECHO_SHARD_ITEM_TYPE_ID = "minecraft:echo_shard";
 // Behavior-pack events.
 const TAKE_COMMAND_EVENT = "minere:take_command";
 const RELINQUISH_COMMAND_EVENT = "minere:relinquish_command";
-const FOLLOW_OWNER_EVENT = "minere:follow_owner";
-const STAY_HERE_EVENT = "minere:stay_here";
-const AT_EASE_EVENT = "minere:at_ease";
 const SUPERCHARGE_EVENT = "minere:supercharge";
 const END_SUPERCHARGE_EVENT = "minere:end_supercharge";
 const ENABLE_ATTACK_HOSTILE_EVENT = "minere:enable_attack_hostile";
@@ -226,7 +228,7 @@ export class IndigonGolem extends BaseCustomEntity {
     syncPlasmaCannon(data.entity);
     syncSonicBlaster(data.entity);
     syncItemPickup(data.entity);
-    syncCommandMovement(data.entity);
+    movement.sync(data.entity);
   };
 
   onEntityHealthChanged = (data: EntityHealthChangedAfterEvent): void => {
@@ -236,7 +238,7 @@ export class IndigonGolem extends BaseCustomEntity {
 
   onLoad = (golem: Entity): void => {
     golem.triggerEvent("minere:end_supercharge");
-  }
+  };
 
   onEntityHurtEntity = (data: EntityHurtAfterEvent): void => {
     if (data.damageSource.cause !== EntityDamageCause.sonicBoom) {
@@ -359,8 +361,6 @@ function showIndigonGolemCommands(player: Player, golem: Entity): void {
     translate: "entity.minere:indigon_golem.name",
   };
   const superchargeReady = isSuperchargeReady(golem);
-  const isFollowing = isFollowingOwner(golem);
-  const isPatrolling = isPatrolEnabled(golem);
   const isOwned = isTamed(golem);
   const isOwner = isTamedBy(golem, player);
   const plasmaCannonActive = isPlasmaCannonActive(golem);
@@ -375,18 +375,18 @@ function showIndigonGolemCommands(player: Player, golem: Entity): void {
   )}/${Math.ceil(health.effectiveMax)}§r`;
   const energyStatus: RawMessage[] = superchargeReady
     ? [
-      { text: "§a" },
-      { translate: "ui.minere.indigon_golem.energy_charged" },
-      { text: "§r" },
-    ]
+        { text: "§a" },
+        { translate: "ui.minere.indigon_golem.energy_charged" },
+        { text: "§r" },
+      ]
     : [
-      { text: "§c" },
-      {
-        translate: "ui.minere.indigon_golem.energy_recharging",
-        with: [getSuperchargeRemainingSeconds(golem).toString()],
-      },
-      { text: "§r" },
-    ];
+        { text: "§c" },
+        {
+          translate: "ui.minere.indigon_golem.energy_recharging",
+          with: [getSuperchargeRemainingSeconds(golem).toString()],
+        },
+        { text: "§r" },
+      ];
   const form = new ActionFormData().title(title).body({
     rawtext: [
       { translate: "ui.minere.indigon_golem.health" },
@@ -396,10 +396,10 @@ function showIndigonGolemCommands(player: Player, golem: Entity): void {
       ...energyStatus,
       ...(owner
         ? [
-          { text: "\n" },
-          { translate: "ui.minere.indigon_golem.owner" },
-          { text: ` §e${owner.name}§r` },
-        ]
+            { text: "\n" },
+            { translate: "ui.minere.indigon_golem.owner" },
+            { text: ` §e${owner.name}§r` },
+          ]
         : []),
       { text: "\n\n" },
       { translate: commandGreeting },
@@ -410,13 +410,13 @@ function showIndigonGolemCommands(player: Player, golem: Entity): void {
       superchargeReady
         ? { translate: "ui.minere.indigon_golem.button.supercharge" }
         : {
-          rawtext: [
-            { text: "§0" },
-            { translate: "ui.minere.indigon_golem.button.supercharge" },
-            { text: "\n§c" },
-            { translate: "ui.minere.indigon_golem.button.recharging" },
-          ],
-        },
+            rawtext: [
+              { text: "§0" },
+              { translate: "ui.minere.indigon_golem.button.supercharge" },
+              { text: "\n§c" },
+              { translate: "ui.minere.indigon_golem.button.recharging" },
+            ],
+          },
       "textures/items/redstone_dust",
     );
     form
@@ -447,46 +447,31 @@ function showIndigonGolemCommands(player: Player, golem: Entity): void {
       );
     return;
   }
-  form.button(
-    {
-      translate: isFollowing
-        ? "ui.minere.indigon_golem.button.stop_following"
-        : "ui.minere.indigon_golem.button.follow",
-    },
-    isFollowing ? "textures/blocks/barrier" : "textures/items/string",
-  );
-  form.button(
-    {
-      translate: isPatrolling
-        ? "ui.minere.indigon_golem.button.hold_position"
-        : "ui.minere.indigon_golem.button.patrol",
-    },
-    isPatrolling ? "textures/items/iron_ingot" : "textures/items/feather",
-  );
+  const toggles = movement.addToggles(form, golem);
   form.button(
     superchargeReady
       ? { translate: "ui.minere.indigon_golem.button.supercharge" }
       : {
-        rawtext: [
-          { text: "§0" },
-          { translate: "ui.minere.indigon_golem.button.supercharge" },
-          { text: "\n§c" },
-          { translate: "ui.minere.indigon_golem.button.recharging" },
-        ],
-      },
+          rawtext: [
+            { text: "§0" },
+            { translate: "ui.minere.indigon_golem.button.supercharge" },
+            { text: "\n§c" },
+            { translate: "ui.minere.indigon_golem.button.recharging" },
+          ],
+        },
     "textures/items/redstone_dust",
   );
   form.button(
     superchargeReady
       ? { translate: "ui.minere.indigon_golem.button.levitate" }
       : {
-        rawtext: [
-          { text: "§0" },
-          { translate: "ui.minere.indigon_golem.button.levitate" },
-          { text: "\n§c" },
-          { translate: "ui.minere.indigon_golem.button.recharging" },
-        ],
-      },
+          rawtext: [
+            { text: "§0" },
+            { translate: "ui.minere.indigon_golem.button.levitate" },
+            { text: "\n§c" },
+            { translate: "ui.minere.indigon_golem.button.recharging" },
+          ],
+        },
     "textures/items/glowstone_dust",
   );
   form.button(
@@ -512,7 +497,7 @@ function showIndigonGolemCommands(player: Player, golem: Entity): void {
   if (isOwner) {
     form.button(
       { translate: "ui.minere.indigon_golem.button.settings" },
-      "textures/items/repeater",
+      followerIcons.settings,
     );
   }
   form.button(
@@ -521,7 +506,7 @@ function showIndigonGolemCommands(player: Player, golem: Entity): void {
         ? "ui.minere.indigon_golem.button.relinquish_command"
         : "ui.minere.indigon_golem.button.take_command",
     },
-    "textures/items/name_tag",
+    followerIcons.command,
   );
 
   form
@@ -539,53 +524,22 @@ function showIndigonGolemCommands(player: Player, golem: Entity): void {
       }
       switch (response.selection) {
         case 0:
-          if (isFollowing) {
-            setPatrolEnabled(golem, true);
-            setFollowingOwner(golem, false);
-            golem.triggerEvent(AT_EASE_EVENT);
-            sendIndigonGolemMessage(
-              player,
-              golem,
-              "message.minere.indigon_golem.stop_following",
-            );
-            return;
-          }
+        case 1: {
+          const action = toggles[response.selection];
           if (
+            action === "follow" &&
             !isOwned &&
             !takeIndigonGolemCommand(golem, player)
           ) {
             return;
           }
-          setPatrolEnabled(golem, false);
-          setFollowingOwner(golem, true);
-          golem.triggerEvent(FOLLOW_OWNER_EVENT);
           sendIndigonGolemMessage(
             player,
             golem,
-            "message.minere.indigon_golem.following",
+            movement.applyToggle(golem, action),
           );
           return;
-        case 1:
-          if (isPatrolling) {
-            setPatrolEnabled(golem, false);
-            setFollowingOwner(golem, false);
-            golem.triggerEvent(STAY_HERE_EVENT);
-            sendIndigonGolemMessage(
-              player,
-              golem,
-              "message.minere.indigon_golem.holding_position",
-            );
-            return;
-          }
-          setPatrolEnabled(golem, true);
-          setFollowingOwner(golem, false);
-          golem.triggerEvent(AT_EASE_EVENT);
-          sendIndigonGolemMessage(
-            player,
-            golem,
-            "message.minere.indigon_golem.patrolling",
-          );
-          return;
+        }
         case 2:
           if (!isSuperchargeReady(golem)) {
             sendIndigonGolemMessage(
@@ -765,31 +719,6 @@ function isItemPickupEnabled(golem: Entity): boolean {
   return isToggleEnabled(golem, PICKUP_ITEMS_ENABLED_PROPERTY, false);
 }
 
-function isPatrolEnabled(golem: Entity): boolean {
-  return isToggleEnabled(golem, PATROL_ENABLED_PROPERTY, true);
-}
-
-function setPatrolEnabled(golem: Entity, enabled: boolean): void {
-  golem.setDynamicProperty(PATROL_ENABLED_PROPERTY, enabled);
-}
-
-function isFollowingOwnerEnabled(golem: Entity): boolean {
-  return isToggleEnabled(golem, FOLLOW_OWNER_ENABLED_PROPERTY, false);
-}
-
-function setFollowingOwner(golem: Entity, enabled: boolean): void {
-  golem.setDynamicProperty(FOLLOW_OWNER_ENABLED_PROPERTY, enabled);
-}
-
-function syncCommandMovement(golem: Entity): void {
-  if (isFollowingOwner(golem)) {
-    golem.triggerEvent(FOLLOW_OWNER_EVENT);
-    return;
-  }
-
-  golem.triggerEvent(isPatrolEnabled(golem) ? AT_EASE_EVENT : STAY_HERE_EVENT);
-}
-
 function setItemPickupEnabled(golem: Entity, enabled: boolean): void {
   golem.setDynamicProperty(PICKUP_ITEMS_ENABLED_PROPERTY, enabled);
   golem.triggerEvent(
@@ -799,19 +728,6 @@ function setItemPickupEnabled(golem: Entity, enabled: boolean): void {
 
 function syncItemPickup(golem: Entity): void {
   setItemPickupEnabled(golem, isItemPickupEnabled(golem));
-}
-
-function isWithinCommandRange(player: Player, golem: Entity): boolean {
-  if (player.dimension !== golem.dimension) {
-    return false;
-  }
-
-  const deltaX = player.location.x - golem.location.x;
-  const deltaY = player.location.y - golem.location.y;
-  const deltaZ = player.location.z - golem.location.z;
-  return (
-    deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ <= COMMAND_RANGE ** 2
-  );
 }
 
 function sendCommandTooFarMessage(player: Player, golem: Entity): void {
@@ -930,9 +846,9 @@ function trySelfRepair(golem: Entity): void {
   if (!isSelfRepairReady(golem)) {
     return;
   }
-  const health = golem.getComponent(
-    EntityComponentTypes.Health,
-  ) as EntityHealthComponent | undefined;
+  const health = golem.getComponent(EntityComponentTypes.Health) as
+    | EntityHealthComponent
+    | undefined;
   if (
     !health ||
     health.effectiveMax - health.currentValue < SELF_REPAIR_MIN_MISSING_HEALTH
@@ -1076,10 +992,6 @@ function canSetTargets(player: Player, golem: Entity): boolean {
   return !isTamed(golem) || isTamedBy(golem, player);
 }
 
-function isFollowingOwner(golem: Entity): boolean {
-  return isTamed(golem) && isFollowingOwnerEnabled(golem);
-}
-
 function sendDamageStatusMessage(golem: Entity): void {
   const healthRatio = getHealthRatio(golem);
   if (healthRatio <= 0.25) {
@@ -1163,10 +1075,8 @@ function getRandomMessage(messages: readonly string[]): string {
 }
 
 export function relinquishCommand(golem: Entity): void {
-  setPatrolEnabled(golem, true);
-  setFollowingOwner(golem, false);
   golem.triggerEvent(RELINQUISH_COMMAND_EVENT);
-  golem.triggerEvent(AT_EASE_EVENT);
+  movement.set(golem, "patrol");
   golem.triggerEvent(END_SUPERCHARGE_EVENT);
   setAttackMode(golem, "hostile");
 }
@@ -1174,7 +1084,7 @@ export function relinquishCommand(golem: Entity): void {
 function tryTeleportToOwner(golem: Entity): void {
   const owner = getTamedOwner(golem);
   if (
-    !isFollowingOwner(golem) ||
+    movement.current(golem) !== "follow" ||
     !owner ||
     golem.dimension.id !== owner.dimension.id
   ) {

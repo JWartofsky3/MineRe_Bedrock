@@ -14,8 +14,7 @@
       },
       "render_controllers": ["controller.render.minere.soul_stomp"],
       "spawn_egg": {
-        "base_color": "#2f6f75",
-        "overlay_color": "#78d8d2"
+        "texture": "spawn_egg_soul_stomp"
       }
     }
   }

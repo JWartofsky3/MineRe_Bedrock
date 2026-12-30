@@ -1,0 +1,21 @@
+{
+  "format_version": "1.12",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "minere:diamond_lizord_armor"
+    },
+    "tags": ["crafting_table"],
+    "pattern": ["BI ", "III"],
+    "key": {
+      "B": {
+        "item": "minecraft:diamond_block"
+      },
+      "I": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "result": {
+      "item": "minere:diamond_lizord_armor"
+    }
+  }
+}

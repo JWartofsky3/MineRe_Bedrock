@@ -8,6 +8,11 @@
       "is_experimental": false
     },
     "component_groups": {
+      "minere:demon_hostile_face": {
+        "minecraft:mark_variant": {
+          "value": 1
+        }
+      },
       "minere:soul_demon": {
         "minecraft:variant": {
           "value": 1
@@ -151,6 +156,15 @@
       }
     },
     "components": {
+      "minecraft:mark_variant": {
+        "value": 0
+      },
+      "minecraft:on_target_acquired": {
+        "event": "minere:demon_show_hostile_face"
+      },
+      "minecraft:on_target_escape": {
+        "event": "minere:demon_show_neutral_face"
+      },
       "minecraft:is_hidden_when_invisible": {},
       "minecraft:experience_reward": {
         "on_death": "query.last_hit_by_player?30:0"
@@ -365,6 +379,16 @@
       "minecraft:conditional_bandwidth_optimization": {}
     },
     "events": {
+      "minere:demon_show_hostile_face": {
+        "add": {
+          "component_groups": ["minere:demon_hostile_face"]
+        }
+      },
+      "minere:demon_show_neutral_face": {
+        "remove": {
+          "component_groups": ["minere:demon_hostile_face"]
+        }
+      },
       "minecraft:entity_spawned": {
         "sequence": [
           {

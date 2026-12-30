@@ -1,0 +1,12 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "minere:lizord_nest_cold"
+    },
+    "features": [
+      ["minere:lizord_nest_floor", 7],
+      ["minere:lizord_nest_white_floor", 1]
+    ]
+  }
+}

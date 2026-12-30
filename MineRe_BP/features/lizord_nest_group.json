@@ -1,0 +1,13 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "minere:lizord_nest_group"
+    },
+    "features": [
+      "minere:lizord_nest_shapes",
+      "minere:lizord_nest_east",
+      "minere:lizord_nest_west"
+    ]
+  }
+}

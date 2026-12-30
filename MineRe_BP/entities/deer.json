@@ -50,6 +50,14 @@
         }
       },
       "minere:deer_adult": {
+        "minecraft:rideable": {
+          "seat_count": 1,
+          "family_types": ["goblin_mercenary"],
+          "seats": {
+            "lock_rider_rotation": true,
+            "position": [0, 0.8, -0.2]
+          }
+        },
         "minecraft:scale": {
           "value": 1
         },

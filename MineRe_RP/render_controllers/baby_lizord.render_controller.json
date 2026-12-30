@@ -1,0 +1,35 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.minere.lizord.baby": {
+      "geometry": "Geometry.baby",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.hatchlings": [
+            "Texture.baby",
+            "Texture.baby_white"
+          ]
+        }
+      },
+      "textures": [
+        "Array.hatchlings[query.variant]"
+      ]
+    },
+    "controller.render.minere.netherzord.baby": {
+      "geometry": "Geometry.baby",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.baby"
+      ]
+    }
+  }
+}

@@ -4,9 +4,7 @@ import {
   DataDrivenEntityTriggerAfterEvent,
   EntityComponentTypes,
   EntityRideableComponent,
-  EntityRidingComponent,
   PlayerInteractWithEntityAfterEvent,
-  PlayerInteractWithEntityBeforeEvent,
   ItemStack,
   Entity,
   Player,
@@ -18,7 +16,6 @@ import {
   EntityDamageSource,
   EntityIsChestedComponent,
   EntityEquippableComponent,
-  EquipmentSlot,
   EntityLoadAfterEvent,
 } from "@minecraft/server";
 import { BaseCustomEntity } from "entities/BaseCustomEntity";
@@ -140,14 +137,6 @@ const INVALID_TARGET_TYPES = new Set<string>([
   "minecraft:xp_orb",
 ]);
 
-const VALID_COMMAND_ITEMS = new Set<string>([
-  "minecraft:stick",
-  "minecraft:blaze_rod",
-  "minecraft:bone",
-  "minecraft:carrot_on_a_stick",
-  "minecraft:warped_fungus_on_a_stick",
-]);
-
 export class Elephant extends BaseCustomEntity {
   constructor() {
     super(ELEPHANT_TYPE_ID);
@@ -171,35 +160,6 @@ export class Elephant extends BaseCustomEntity {
           showHint(rider as Player, ELEPHANT_ATTACK_HINT, ELEPHANT_ATTACK_HINT_COOLDOWN_TICKS);
         }
       }
-    });
-  }
-
-  onBeforePlayerInteractWithEntity(
-    data: PlayerInteractWithEntityBeforeEvent,
-  ): void {
-    const elephant = data.target;
-    if (!isAlive(elephant)) {
-      return;
-    }
-
-    const playerRiding = data.player.getComponent(
-      EntityComponentTypes.Riding,
-    ) as EntityRidingComponent;
-    const mount = playerRiding?.entityRidingOn;
-    if (mount?.id != data.target.id) {
-      return;
-    }
-
-    const playerEquip = data.player.getComponent(
-      EntityComponentTypes.Equippable,
-    ) as EntityEquippableComponent;
-    const mainItem = playerEquip.getEquipment(EquipmentSlot.Mainhand);
-    if (mainItem != null && !VALID_COMMAND_ITEMS.has(mainItem.typeId)) {
-      return;
-    }
-
-    system.runTimeout(() => {
-      this.onControlledAttack(elephant, data.player);
     });
   }
 
@@ -336,7 +296,7 @@ export class Elephant extends BaseCustomEntity {
     }
   }
 
-  onControlledAttack(elephant: Entity, player: Player) {
+  static onControlledAttack(elephant: Entity, player: Player) {
     if (
       !isOffCooldown(elephant, ATTACK_COOLDOWN_PROPERTY_ID, ATTACK_COOLDOWN)
     ) {
@@ -359,7 +319,7 @@ export class Elephant extends BaseCustomEntity {
 
     elephant.playAnimation("animation.minere.elephant.attack");
     system.runTimeout(() => {
-      if (!isAlive(elephant)) {
+      if (!isAlive(elephant) || !player.isValid) {
         return;
       }
 

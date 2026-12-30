@@ -1,0 +1,310 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.minere.mummy.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [5, "3 * math.sin(query.life_time * 48)", -3]
+        },
+        "head": {
+          "rotation": ["8 + 3 * math.sin(query.life_time * 48 - 30)", 6, -5]
+        },
+        "leftarm": {
+          "rotation": ["20 + 2 * math.sin(query.life_time * 48 - 45)", 0, 0]
+        },
+        "rightarm": {
+          "rotation": ["34 + 2 * math.sin(query.life_time * 48 + 30)", 0, 0]
+        }
+      }
+    },
+    "animation.minere.mummy.breathe": {
+      "bones": {
+        "body": {
+          "rotation": [
+            "2 * math.sin(query.life_time * 95)",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "-2 * math.sin(query.life_time * 95)",
+            "query.target_y_rotation * 0.5",
+            -5
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.minere.mummy.walk": {
+      "bones": {
+        "leftleg": {
+          "rotation": [
+            "30 * math.cos(query.modified_distance_moved * 32)",
+            0,
+            0
+          ]
+        },
+        "leftarm": {
+          "rotation": [
+            "-13 * math.cos(query.modified_distance_moved * 32)",
+            0,
+            0
+          ]
+        },
+        "rightleg": {
+          "rotation": [
+            "-30 * math.cos(query.modified_distance_moved * 32)",
+            0,
+            0
+          ]
+        },
+        "rightarm": {
+          "rotation": [
+            "13 * math.cos(query.modified_distance_moved * 32)",
+            0,
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            "6 * math.sin(query.modified_distance_moved * 32)",
+            0
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.minere.mummy.attack": {
+      "bones": {
+        "leftarm": {
+          "rotation": [
+            "-65 * math.sin(variable.attack_time * 180)",
+            0,
+            0
+          ]
+        },
+        "rightarm": {
+          "rotation": [
+            "-65 * math.sin(variable.attack_time * 180)",
+            0,
+            0
+          ]
+        }
+      },
+      "loop": true
+    },
+    "animation.minere.mummy.scream": {
+      "bones": {
+        "jaw": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.55": [
+              0,
+              -4,
+              -1
+            ],
+            "0.95": [
+              0,
+              -4,
+              -1
+            ],
+            "1.35": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.55": [
+              12,
+              0,
+              0
+            ],
+            "0.95": [
+              12,
+              0,
+              0
+            ],
+            "1.35": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "throat": {
+          "scale": {
+            "0.0": [
+              1,
+              1,
+              1
+            ],
+            "0.25": [
+              1,
+              1,
+              1
+            ],
+            "0.55": [
+              1,
+              5.5,
+              1
+            ],
+            "0.95": [
+              1,
+              5.5,
+              1
+            ],
+            "1.35": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.55": [
+              -18,
+              0,
+              0
+            ],
+            "0.95": [
+              -18,
+              0,
+              0
+            ],
+            "1.35": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.55": [
+              -8,
+              0,
+              0
+            ],
+            "0.95": [
+              -8,
+              0,
+              0
+            ],
+            "1.35": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "leftarm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.55": [
+              -12,
+              0,
+              26
+            ],
+            "0.95": [
+              -12,
+              0,
+              26
+            ],
+            "1.35": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "rightarm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ],
+            "0.55": [
+              -12,
+              0,
+              -26
+            ],
+            "0.95": [
+              -12,
+              0,
+              -26
+            ],
+            "1.35": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "sound_effects": {
+        "0.0": { "effect": "inhale" },
+        "0.6": { "effect": "scream" }
+      },
+      "animation_length": 1.35
+    }
+  }
+}

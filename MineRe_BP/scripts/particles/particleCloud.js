@@ -1,5 +1,5 @@
-import { randomVector3, addVector3 } from "util/vector3Functions";
-import { isWithinBuildHeight } from "util/worldBounds";
+import { randomVector3, addVector3 } from "../util/vector3Functions.js";
+import { isWithinBuildHeight } from "../util/worldBounds.js";
 export function spawnParticleCloud(particle, location, distance, count, dimension) {
     for (let i = 0; i < count; i++) {
         try {

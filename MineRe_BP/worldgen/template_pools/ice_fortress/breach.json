@@ -1,0 +1,28 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:ice_fortress/breach"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/breach_left",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/breach_right",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

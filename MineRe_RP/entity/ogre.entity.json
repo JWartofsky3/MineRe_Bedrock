@@ -4,22 +4,31 @@
     "description": {
       "identifier": "minere:ogre",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "eyes": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/minere/ogre/ogre",
-        "cave": "textures/entity/minere/ogre/cave_ogre"
+        "cave": "textures/entity/minere/ogre/cave_ogre",
+        "eyes_neutral": "textures/entity/minere/ogre/eyes_neutral",
+        "eyes_hostile": "textures/entity/minere/ogre/eyes_hostile",
+        "eyes_tame": "textures/entity/minere/ogre/eyes_tame",
+        "mouth_open": "textures/entity/minere/ogre/mouth_open"
       },
       "geometry": {
         "default": "geometry.minere.ogre"
       },
-      "render_controllers": ["controller.render.minere.ogre"],
+      "render_controllers": [
+        {
+          "controller.render.minere.ogre.mouth": "query.is_delayed_attacking || query.is_casting || query.is_roaring"
+        },
+        "controller.render.minere.ogre.eyes",
+        "controller.render.minere.ogre"
+      ],
       "spawn_egg": {
-        "base_color": "#0c460d",
-        "overlay_color": "#2b2b6c"
+        "texture": "spawn_egg_ogre"
       },
       "scripts": {
-        "scale": "1.4",
         "animate": ["controller"]
       },
       "animations": {
@@ -30,7 +39,8 @@
         "smash": "animation.minere.ogre.slam",
         "roar": "animation.minere.ogre.roar",
         "look_at_target": "animation.minere.ogre.look_at_target",
-        "controller": "controller.animation.minere.ogre"
+        "controller": "controller.animation.minere.ogre",
+        "sit": "animation.minere.ogre.sit"
       },
       "sound_effects": {
         "rear": "mob.ogre.rear",

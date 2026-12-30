@@ -1,0 +1,99 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minere:goblin_mercenary",
+      "min_engine_version": "1.8.0",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/minere/goblin/goblin_mercenary",
+        "bands_white": "textures/entity/minere/goblin/bands_white",
+        "bands_orange": "textures/entity/minere/goblin/bands_orange",
+        "bands_magenta": "textures/entity/minere/goblin/bands_magenta",
+        "bands_light_blue": "textures/entity/minere/goblin/bands_light_blue",
+        "bands_yellow": "textures/entity/minere/goblin/bands_yellow",
+        "bands_lime": "textures/entity/minere/goblin/bands_lime",
+        "bands_pink": "textures/entity/minere/goblin/bands_pink",
+        "bands_gray": "textures/entity/minere/goblin/bands_gray",
+        "bands_light_gray": "textures/entity/minere/goblin/bands_light_gray",
+        "bands_cyan": "textures/entity/minere/goblin/bands_cyan",
+        "bands_purple": "textures/entity/minere/goblin/bands_purple",
+        "bands_blue": "textures/entity/minere/goblin/bands_blue",
+        "bands_brown": "textures/entity/minere/goblin/bands_brown",
+        "bands_green": "textures/entity/minere/goblin/bands_green",
+        "bands_red": "textures/entity/minere/goblin/bands_red",
+        "bands_black": "textures/entity/minere/goblin/bands_black"
+      },
+      "geometry": {
+        "default": "geometry.minere.goblin_mercenary",
+        "bands": "geometry.minere.goblin_bands"
+      },
+      "spawn_egg": {
+        "base_color": "#383845",
+        "overlay_color": "#749944"
+      },
+      "scripts": {
+        "scale": "0.75",
+        "pre_animation": [
+          "variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+          "variable.attack = Math.sin((1.0 - (1.0 - variable.attack_time) * (1.0 - variable.attack_time)) * 180.0) * 57.3;",
+          "variable.attack2 = Math.sin(variable.attack_time * 180.0) * 57.3;",
+          "variable.z_bob = Math.cos(query.life_time * 103.13244) * 2.865 + 2.865;",
+          "variable.x_bob = Math.sin(query.life_time * 76.776372) * 2.865;"
+        ],
+        "initialize": [
+          "v.tp_melee_spear_base_arm_rotation_x = -30.0;"
+        ],
+        "variables": {
+          "variable.item_use_normalized": "public",
+          "variable.tp_melee_spear_use_attachable_rotation_z": "public",
+          "variable.tp_melee_spear_attack_attachable_position_z": "public"
+        },
+        "animate": [
+          "move",
+          "bob",
+          "look_at_target_controller",
+          "goblin_attack_controller",
+          "riding_controller",
+          {
+            "goblin_spear_controller": "query.is_item_name_any('slot.weapon.mainhand', 'minecraft:wooden_spear', 'minecraft:stone_spear', 'minecraft:copper_spear', 'minecraft:iron_spear', 'minecraft:golden_spear', 'minecraft:diamond_spear', 'minecraft:netherite_spear')"
+          },
+          {
+            "bands": "query.is_tamed"
+          }
+        ]
+      },
+      "animations": {
+        "move": "animation.minere.goblin.move",
+        "bob": "animation.humanoid.bob",
+        "look_at_target_controller": "controller.animation.humanoid.look_at_target",
+        "look_at_target_default": "animation.humanoid.look_at_target.default",
+        "look_at_target_gliding": "animation.humanoid.look_at_target.gliding",
+        "look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
+        "goblin_attack_controller": "controller.animation.minere.goblin.attack",
+        "goblin_spear_controller": "controller.animation.minere.goblin.spear",
+        "bow_and_arrow": "animation.humanoid.bow_and_arrow",
+        "crossbow_hold": "animation.minere.goblin.crossbow.hold",
+        "crossbow_charge": "animation.minere.goblin.crossbow.charge",
+        "melee_attack": "animation.minere.goblin.sword.attack",
+        "hand_attack": "animation.minere.goblin.hand.attack",
+        "riding_controller": "controller.animation.humanoid.riding",
+        "riding.arms": "animation.humanoid.riding.arms",
+        "riding.legs": "animation.humanoid.riding.legs",
+        "riding.body": "animation.humanoid.riding.body",
+        "melee_spear_hold": "animation.humanoid.melee_spear_hold",
+        "melee_spear_attack": "animation.player.melee_spear_attack",
+        "bands": "animation.minere.goblin_mercenary.bands"
+      },
+      "render_controllers": [
+        "controller.render.minere.goblin_mercenary",
+        {
+          "controller.render.minere.goblin_bands": "query.is_tamed"
+        }
+      ],
+      "enable_attachables": true
+    }
+  }
+}

@@ -57,6 +57,7 @@ const MONSTERS = [
   "minere:gremlin",
   "minere:lizord",
   "minere:monster_bat",
+  "minere:mummy",
   "minere:necromancer",
   "minere:netherzord",
   "minere:ogre",
@@ -69,6 +70,7 @@ const MONSTERS = [
   "minere:walker",
   "minere:web_spider",
   "minere:yeti",
+  "minere:zombie_crocman",
   "minere:zombear",
 ] as const;
 
@@ -89,7 +91,7 @@ export const GUIDE_CREATURES: readonly GuideCreature[] = [
 export const GUIDE_DISCOVERY_TOTALS: Record<DiscoveryCategory, number> = {
   animals: 16,
   golems: GOLEMS.length,
-  monsters: 25,
+  monsters: MONSTERS.length,
   bosses: 2,
 };
 

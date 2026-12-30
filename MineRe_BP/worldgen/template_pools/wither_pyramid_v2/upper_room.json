@@ -1,0 +1,127 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:wither_pyramid_v2/upper_room"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_demon_guard",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_wither_skeleton",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_skeleton",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_demon_skull",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_loot",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_lava_well",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_skulls",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_empty",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_pillar",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_ghost",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_lava_factory",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_treasure_gallery",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/room_upper_room_glowstone_trove",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 2
+      }
+    ]
+  }
+}

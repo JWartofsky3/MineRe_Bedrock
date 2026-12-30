@@ -14,8 +14,7 @@
         "default": "geometry.minere.necromancer"
       },
       "spawn_egg": {
-        "base_color": "#ACBABD",
-        "overlay_color": "#351770"
+        "texture": "spawn_egg_necromancer"
       },
       "scripts": {
         "pre_animation": [

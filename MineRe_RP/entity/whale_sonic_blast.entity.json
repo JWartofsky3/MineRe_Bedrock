@@ -1,0 +1,16 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minere:whale_sonic_blast",
+      "materials": { "default": "entity_emissive_alpha" },
+      "textures": { "default": "textures/particle/minere/whale_sonic_ring" },
+      "geometry": { "default": "geometry.minere.whale_sonic_blast" },
+      "render_controllers": ["controller.render.default"],
+      "particle_effects": { "ring": "minere:whale_sonic_ring" },
+      "sound_effects": { "ping": "mob.whale.sonar" },
+      "animations": { "flight": "animation.minere.whale_sonic_blast.flight" },
+      "scripts": { "animate": ["flight"] }
+    }
+  }
+}

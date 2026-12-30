@@ -8,25 +8,54 @@
           "animations": [
             "frills",
             {
-              "walk": "query.modified_move_speed"
+              "walk": "query.is_baby ? 0 : query.modified_move_speed"
+            },
+            {
+              "baby_walk": "query.is_baby ? query.modified_move_speed : 0"
             },
             "look_at_target"
           ],
           "transitions": [
             {
               "attacking": "query.is_delayed_attacking == 1"
+            },
+            {
+              "swimming": "query.is_in_water || query.is_in_lava"
             }
           ],
-          "blend_transition": 0.2
+          "blend_transition": 0.22
         },
         "attacking": {
-          "animations": ["frills", "attack", "look_at_target"],
+          "animations": [
+            "frills",
+            "attack",
+            "look_at_target"
+          ],
           "transitions": [
+            {
+              "swimming": "!query.is_delayed_attacking && (query.is_in_water || query.is_in_lava)"
+            },
             {
               "walking": "query.is_delayed_attacking == 0"
             }
           ],
-          "blend_transition": 1.0
+          "blend_transition": 0.22
+        },
+        "swimming": {
+          "animations": [
+            "frills",
+            "look_at_target",
+            "swim"
+          ],
+          "transitions": [
+            {
+              "attacking": "query.is_delayed_attacking"
+            },
+            {
+              "walking": "!query.is_in_water && !query.is_in_lava"
+            }
+          ],
+          "blend_transition": 0.22
         }
       }
     }

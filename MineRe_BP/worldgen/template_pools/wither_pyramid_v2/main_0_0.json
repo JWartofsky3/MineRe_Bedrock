@@ -1,0 +1,19 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:wither_pyramid_v2/main_0_0"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/wither_pyramid_v2/main_0_0",
+          "projection": "rigid",
+          "processors": "minere:wither_pyramid_v2_weathering"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

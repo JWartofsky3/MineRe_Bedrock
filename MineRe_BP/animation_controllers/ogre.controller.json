@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.minere.ogre.earthquake": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            {
+              "windup": "query.is_casting"
+            }
+          ]
+        },
+        "windup": {
+          "transitions": [
+            {
+              "idle": "!query.is_casting"
+            },
+            {
+              "impact": "query.state_time >= 0.6"
+            }
+          ]
+        },
+        "impact": {
+          "on_entry": ["@s minere:cast_earthquake"],
+          "transitions": [
+            {
+              "idle": "!query.is_casting"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

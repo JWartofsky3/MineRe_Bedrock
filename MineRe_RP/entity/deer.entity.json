@@ -19,8 +19,7 @@
         "default": "geometry.minere.deer"
       },
       "spawn_egg": {
-        "base_color": "#ba9a80",
-        "overlay_color": "#c0bab1"
+        "texture": "spawn_egg_deer"
       },
       "scripts": {
         "animate": [

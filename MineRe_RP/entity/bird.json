@@ -44,8 +44,7 @@
       },
       "render_controllers": ["controller.render.minere.bird"],
       "spawn_egg": {
-        "base_color": "#1a4789",
-        "overlay_color": "#ffffff"
+        "texture": "spawn_egg_bird"
       }
     }
   }

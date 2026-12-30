@@ -1,10 +1,10 @@
 import { EntityComponentTypes, BlockPermutation, EquipmentSlot, } from "@minecraft/server";
-import { enderTeleport } from "entities/functions/enderTeleport";
-import { spawnParticleCloud } from "particles/particleCloud";
-import { particleWave } from "particles/particleWave";
-import { addVector3, distVector3 } from "util/vector3Functions";
-import { getTeleporterMaxDistance } from "settings";
-import { showHint } from "items/staves/staffHints";
+import { enderTeleport } from "../entities/functions/enderTeleport.js";
+import { spawnParticleCloud } from "../particles/particleCloud.js";
+import { particleWave } from "../particles/particleWave.js";
+import { addVector3, distVector3 } from "../util/vector3Functions.js";
+import { getTeleporterMaxDistance } from "../settings.js";
+import { showHint } from "../items/staves/staffHints.js";
 const TELEPORT_FIELD_RADIUS = 2.5;
 const PARTICLE_DISTANCE = 2.5;
 const PARTICLE_COUNT = 50;

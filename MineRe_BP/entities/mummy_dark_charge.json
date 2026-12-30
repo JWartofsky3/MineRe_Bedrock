@@ -1,0 +1,85 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minere:mummy_dark_charge",
+      "is_spawnable": false,
+      "is_summonable": false,
+      "spawn_category": "misc"
+    },
+    "component_groups": {
+      "minere:expired": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "projectile",
+          "dark_charge"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.4,
+        "height": 0.4
+      },
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": "origin",
+        "offset": [
+          0,
+          2.0625,
+          0
+        ],
+        "power": 0.65,
+        "gravity": 0,
+        "inertia": 1,
+        "liquid_inertia": 1,
+        "uncertainty_base": 0,
+        "uncertainty_multiplier": 0,
+        "on_hit": {
+          "mob_effect": {
+            "effects": [
+              {
+                "effect": "blindness",
+                "amplifier": 0,
+                "durationeasy": 80,
+                "durationnormal": 80,
+                "durationhard": 80
+              },
+              {
+                "effect": "slowness",
+                "amplifier": 2,
+                "durationeasy": 80,
+                "durationnormal": 80,
+                "durationhard": 80
+              }
+            ]
+          },
+          "remove_on_hit": {}
+        },
+        "shoot_target": true
+      },
+      "minecraft:timer": {
+        "time": {
+          "min": 2,
+          "max": 2
+        },
+        "looping": false,
+        "time_down_event": {
+          "event": "minere:expire",
+          "target": "self"
+        }
+      }
+    },
+    "events": {
+      "minere:expire": {
+        "add": {
+          "component_groups": [
+            "minere:expired"
+          ]
+        }
+      }
+    }
+  }
+}

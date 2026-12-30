@@ -1,0 +1,158 @@
+{
+  "format_version": "1.26.30",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "minere:mummy",
+      "runtime_identifier": "minecraft:husk",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "animations": {
+        "scream": "controller.animation.minere.mummy.scream"
+      },
+      "scripts": {
+        "animate": [
+          "scream"
+        ]
+      }
+    },
+    "component_groups": {
+      "minere:pursuit": {
+        "minecraft:behavior.melee_attack": {
+          "priority": 2,
+          "speed_multiplier": 1.05,
+          "track_target": true
+        },
+        "minecraft:timer": {
+          "time": {
+            "range_min": 4.25,
+            "range_max": 4.25
+          },
+          "looping": false,
+          "time_down_event": {
+            "event": "minere:ready",
+            "target": "self"
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "mummy",
+          "undead",
+          "mob",
+          "monster"
+        ]
+      },
+      "minecraft:health": {
+        "value": 60,
+        "max": 60
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.5
+      },
+      "minecraft:collision_box": {
+        "width": 0.98,
+        "height": 2.5
+      },
+      "minecraft:attack": {
+        "damage": 8,
+        "effect_name": "hunger",
+        "effect_duration": 10,
+        "effect_amplifier": 1
+      },
+      "minecraft:movement": {
+        "value": 0.23
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:physics": {},
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {}
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/mummy.json"
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? 8 : 0"
+      },
+      "minecraft:follow_range": {
+        "value": 24
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "reselect_targets": true,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "player"
+            },
+            "max_dist": 24
+          }
+        ]
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 5,
+        "speed_multiplier": 0.7
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 6,
+        "look_distance": 10
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 7
+      },
+      "minecraft:shooter": {
+        "def": "minere:mummy_dark_charge"
+      },
+      "minecraft:behavior.ranged_attack": {
+        "priority": 3,
+        "attack_radius": 24,
+        "charge_charged_trigger": 0.05,
+        "charge_shoot_trigger": 0.65
+      },
+      "minecraft:spawn_on_death": {
+        "entity_to_spawn": "minere:mummy_spirit",
+        "spawn_amount": 1,
+        "additional_spawn_range": {
+          "min": 0,
+          "max": 2
+        },
+        "inherit_parent_name": false
+      }
+    },
+    "events": {
+      "minere:pursue": {
+        "add": {
+          "component_groups": [
+            "minere:pursuit"
+          ]
+        }
+      },
+      "minere:ready": {
+        "remove": {
+          "component_groups": [
+            "minere:pursuit"
+          ]
+        }
+      }
+    }
+  }
+}

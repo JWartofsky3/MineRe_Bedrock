@@ -1,5 +1,5 @@
 import { LiquidType } from "@minecraft/server";
-import { isValid } from "util/vector3Functions";
+import { isValid } from "../util/vector3Functions.js";
 // Unbreakable blocks
 export const unbreakableBlocks = new Set([
     "minecraft:bedrock",

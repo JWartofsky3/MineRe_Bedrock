@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minere:mummy",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/minere/mummy"
+      },
+      "geometry": {
+        "default": "geometry.minere.mummy"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_mummy"
+      },
+      "sound_effects": {
+        "inhale": "mob.mummy.inhale",
+        "scream": "mob.mummy.scream"
+      },
+      "animations": {
+        "posture": "controller.animation.minere.mummy.posture",
+        "breathe": "animation.minere.mummy.breathe",
+        "idle": "animation.minere.mummy.idle",
+        "walk": "animation.minere.mummy.walk",
+        "attack": "animation.minere.mummy.attack",
+        "scream": "animation.minere.mummy.scream",
+        "scream_controller": "controller.animation.minere.mummy.scream_pose"
+      },
+      "scripts": {
+        "animate": [
+          "breathe",
+          "posture",
+          {
+            "attack": "variable.attack_time > 0.0"
+          },
+          "scream_controller"
+        ]
+      }
+    }
+  }
+}

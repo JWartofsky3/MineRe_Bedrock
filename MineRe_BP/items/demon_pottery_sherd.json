@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:item": {
+    "description": {
+      "identifier": "minere:demon_pottery_sherd",
+      "menu_category": {
+        "category": "items",
+        "group": "minecraft:itemGroup.name.potterySherds"
+      }
+    },
+    "components": {
+      "minecraft:icon": "minere.demon_pottery_sherd",
+      "minecraft:tags": {
+        "tags": ["minecraft:decorated_pot_sherds"]
+      },
+      "minecraft:display_name": {
+        "value": "item.minere:demon_pottery_sherd.name"
+      }
+    }
+  }
+}

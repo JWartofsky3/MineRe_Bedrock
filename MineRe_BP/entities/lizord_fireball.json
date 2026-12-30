@@ -5,7 +5,7 @@
       "identifier": "minere:lizord_fireball",
       "runtime_identifier": "minecraft:fireball",
       "is_spawnable": false,
-      "is_summonable": false,
+      "is_summonable": true,
       "is_experimental": false
     },
     "component_groups": {
@@ -103,6 +103,11 @@
       }
     },
     "events": {
+      "minere:mounted_netherzord": {
+        "add": {
+          "component_groups": ["minere:netherzord_fireball"]
+        }
+      },
       "minecraft:entity_spawned": {
         "sequence": [
           {

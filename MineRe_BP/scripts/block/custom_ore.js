@@ -1,8 +1,8 @@
 import { ItemStack, } from "@minecraft/server";
-import { hasSilkTouchOrShears, hasPickaxe, getEnchantmentLevel, } from "items/components/item_utils";
-import { addVector3 } from "util/vector3Functions";
-import { getRandomIntInclusive } from "util/mathFunctions";
-import { discoverOre } from "guide/blockDiscovery";
+import { hasSilkTouchOrShears, hasPickaxe, getEnchantmentLevel, } from "../items/components/item_utils.js";
+import { addVector3 } from "../util/vector3Functions.js";
+import { getRandomIntInclusive } from "../util/mathFunctions.js";
+import { discoverOre } from "../guide/blockDiscovery.js";
 const oreMap = new Map();
 oreMap.set("minere:sulfur_ore", {
     ore: "minecraft:gunpowder",

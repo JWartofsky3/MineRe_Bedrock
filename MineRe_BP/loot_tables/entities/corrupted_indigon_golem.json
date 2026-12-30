@@ -1,0 +1,17 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "loot_table", "name": "loot_tables/entities/indigon_golem.json", "weight": 1 }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "empty", "weight": 4 },
+        { "type": "item", "name": "minere:elixir_of_experience", "weight": 1 }
+      ]
+    }
+  ]
+}

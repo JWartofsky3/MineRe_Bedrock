@@ -103,6 +103,33 @@
           },
           {
             "group_identifier": {
+              "icon": "minere:copper_lizord_armor",
+              "name": "minere:itemGroup.name.lizord_armor"
+            },
+            "items": [
+              "minere:copper_lizord_armor",
+              "minere:iron_lizord_armor",
+              "minere:gold_lizord_armor",
+              "minere:diamond_lizord_armor",
+              "minere:enderon_lizord_armor",
+              "minere:netherite_lizord_armor",
+              "minere:indigon_lizord_armor"
+            ]
+          },
+          {
+            "group_identifier": {
+              "icon": "minere:whip",
+              "name": "minere:itemGroup.name.whips"
+            },
+            "items": [
+              "minere:whip",
+              "minere:brutal_whip",
+              "minere:dark_whip",
+              "minere:plasma_whip"
+            ]
+          },
+          {
+            "group_identifier": {
               "icon": "minere:emerald_staff",
               "name": "minere:itemGroup.name.magic_staves"
             },
@@ -112,7 +139,8 @@
               "minere:ice_staff",
               "minere:echo_staff",
               "minere:blaster_staff",
-              "minere:emerald_staff"
+              "minere:emerald_staff",
+              "minere:anubis_staff"
             ]
           }
         ]

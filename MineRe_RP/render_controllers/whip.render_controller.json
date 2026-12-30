@@ -1,0 +1,17 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.minere.whip": {
+      "geometry": "geometry.default",
+      "arrays": {
+        "textures": {
+          "Array.lash": ["Texture.default", "Texture.windup", "Texture.cast", "Texture.crack", "Texture.recoil"]
+        }
+      },
+      "materials": [
+        { "*": "variable.is_enchanted ? material.enchanted : material.default" }
+      ],
+      "textures": ["Array.lash[v.whip_frame]", "texture.enchanted"]
+    }
+  }
+}

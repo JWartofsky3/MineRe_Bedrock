@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "minere:brutal_whip"
+    },
+    "tags": ["crafting_table"],
+    "pattern": ["QQQ", " WQ"],
+    "key": {
+      "Q": { "item": "minecraft:quartz" },
+      "W": { "item": "minere:whip" }
+    },
+    "unlock": [{ "item": "minecraft:quartz" }],
+    "result": { "item": "minere:brutal_whip" }
+  }
+}

@@ -46,6 +46,54 @@
         }
       },
       "minere:whale_adult": {
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "operator": "!=",
+                "value": "whale"
+              }
+            }
+          ]
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "within_radius": 24,
+          "entity_types": [
+            {
+              "filters": {
+                "any_of": [
+                  { "test": "is_family", "subject": "other", "value": "biter" },
+                  {
+                    "all_of": [
+                      { "test": "is_family", "subject": "other", "value": "undead" },
+                      { "test": "in_water", "subject": "other", "value": true }
+                    ]
+                  }
+                ]
+              },
+              "max_dist": 24,
+              "reevaluate_description": true
+            }
+          ]
+        },
+        "minecraft:follow_range": {
+          "value": 24,
+          "max": 24
+        },
+        "minecraft:shooter": {
+          "def": "minere:whale_sonic_blast"
+        },
+        "minecraft:behavior.ranged_attack": {
+          "priority": 2,
+          "attack_radius": 24,
+          "charge_charged_trigger": 1.5,
+          "charge_shoot_trigger": 2.5
+        },
         "minecraft:health": {
           "value": 200,
           "max": 200

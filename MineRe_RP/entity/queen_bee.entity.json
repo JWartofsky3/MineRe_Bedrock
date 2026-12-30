@@ -15,16 +15,12 @@
       },
       "animations": {
         "flying": "animation.minere.queen_bee.flying",
-        "drip": "controller.animation.bee.drip",
         "look_at": "animation.minere.queen_bee.look_at",
-        "controller_bee_sting": "controller.animation.bee.sting",
+        "controller_bee_sting": "controller.animation.minere.queen_bee.sting",
         "bee_sting": "animation.minere.queen_bee.sting",
         "bee_no_stinger": "animation.minere.queen_bee.no_stinger",
         "bee_fly_bobbing": "animation.minere.queen_bee.fly.bobbing",
-        "bee_root_controller": "controller.animation.bee.root"
-      },
-      "particle_effects": {
-        "nectar_dripping": "minecraft:nectar_drip_particle"
+        "bee_root_controller": "controller.animation.minere.queen_bee.root"
       },
       "scripts": {
         "animate": [
@@ -37,8 +33,7 @@
       },
       "render_controllers": ["controller.render.minere.queen_bee"],
       "spawn_egg": {
-        "base_color": "#ffe500",
-        "overlay_color": "#000000"
+        "texture": "spawn_egg_queen_bee"
       }
     }
   }

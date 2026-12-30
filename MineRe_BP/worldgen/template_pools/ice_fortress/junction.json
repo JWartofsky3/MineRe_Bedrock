@@ -1,0 +1,64 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:template_pool": {
+    "description": {
+      "identifier": "minere:ice_fortress/junction"
+    },
+    "elements": [
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/junction_open",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/junction_pillars",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/junction_stairs",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/junction_open_mirror",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/junction_pillars_mirror",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      },
+      {
+        "element": {
+          "element_type": "minecraft:single_pool_element",
+          "location": "minere/ice_fortress/junction_stairs_mirror",
+          "projection": "rigid",
+          "processors": "minere:ice_fortress_floor"
+        },
+        "weight": 1
+      }
+    ]
+  }
+}

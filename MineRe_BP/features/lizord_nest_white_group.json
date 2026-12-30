@@ -1,0 +1,13 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "minere:lizord_nest_white_group"
+    },
+    "features": [
+      "minere:lizord_nest_white_shapes",
+      "minere:lizord_nest_white_east",
+      "minere:lizord_nest_white_west"
+    ]
+  }
+}

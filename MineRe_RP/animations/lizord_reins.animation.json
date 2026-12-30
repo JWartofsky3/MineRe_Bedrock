@@ -1,0 +1,41 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.minere.lizord.mounted_reins": {
+      "loop": true,
+      "bones": {
+        "lizord_head": {
+          "rotation": [
+            "v.rein_pitch - this",
+            "v.rein_yaw - this",
+            0
+          ]
+        },
+        "right_rein": {
+          "rotation": [
+            "math.atan2(v.rein_right_y, math.sqrt(v.rein_right_flat))",
+            "math.atan2(v.rein_right_x, v.rein_right_z)",
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            "math.sqrt(v.rein_right_flat + v.rein_right_y * v.rein_right_y) / 8.8"
+          ]
+        },
+        "left_rein": {
+          "rotation": [
+            "math.atan2(v.rein_left_y, math.sqrt(v.rein_left_flat))",
+            "math.atan2(v.rein_left_x, v.rein_left_z)",
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            "math.sqrt(v.rein_left_flat + v.rein_left_y * v.rein_left_y) / 8.8"
+          ]
+        }
+      }
+    }
+  }
+}

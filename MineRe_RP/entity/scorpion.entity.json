@@ -28,8 +28,7 @@
       },
       "render_controllers": ["controller.render.minere.scorpion"],
       "spawn_egg": {
-        "base_color": "#7f5d2d",
-        "overlay_color": "#682a00"
+        "texture": "spawn_egg_scorpion"
       }
     }
   }

@@ -1,0 +1,62 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.minere.goblin_villager.held_item": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "transitions": [
+            {
+              "ranged": "!q.is_baby && (q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow', 'minecraft:crossbow') || q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_bow', 'minecraft:is_crossbow'))"
+            },
+            {
+              "melee": "!q.is_baby && (q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_sword', 'minecraft:is_axe', 'minecraft:is_spear') || q.is_item_name_any('slot.weapon.mainhand', 'minecraft:trident', 'minecraft:mace'))"
+            },
+            {
+              "flee": "1.0"
+            }
+          ]
+        },
+        "melee": {
+          "on_entry": [
+            "@s minere:melee"
+          ],
+          "transitions": [
+            {
+              "ranged": "!q.is_baby && (q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow', 'minecraft:crossbow') || q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_bow', 'minecraft:is_crossbow'))"
+            },
+            {
+              "flee": "q.is_baby || !(q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_sword', 'minecraft:is_axe', 'minecraft:is_spear') || q.is_item_name_any('slot.weapon.mainhand', 'minecraft:trident', 'minecraft:mace'))"
+            }
+          ]
+        },
+        "ranged": {
+          "on_entry": [
+            "@s minere:ranged"
+          ],
+          "transitions": [
+            {
+              "melee": "!q.is_baby && (q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_sword', 'minecraft:is_axe', 'minecraft:is_spear') || q.is_item_name_any('slot.weapon.mainhand', 'minecraft:trident', 'minecraft:mace'))"
+            },
+            {
+              "flee": "q.is_baby || !(q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow', 'minecraft:crossbow') || q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_bow', 'minecraft:is_crossbow'))"
+            }
+          ]
+        },
+        "flee": {
+          "on_entry": [
+            "@s minere:flee"
+          ],
+          "transitions": [
+            {
+              "ranged": "!q.is_baby && (q.is_item_name_any('slot.weapon.mainhand', 'minecraft:bow', 'minecraft:crossbow') || q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_bow', 'minecraft:is_crossbow'))"
+            },
+            {
+              "melee": "!q.is_baby && (q.equipped_item_any_tag('slot.weapon.mainhand', 'minecraft:is_sword', 'minecraft:is_axe', 'minecraft:is_spear') || q.is_item_name_any('slot.weapon.mainhand', 'minecraft:trident', 'minecraft:mace'))"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

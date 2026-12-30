@@ -1,5 +1,5 @@
 import { EntityComponentTypes, world, } from "@minecraft/server";
-import { HEALING_FROM_SOUP } from "settings";
+import { HEALING_FROM_SOUP } from "../settings.js";
 const healingItems = {
     "minecraft:honey_bottle": 2.0,
     "minecraft:potion": 2.0,

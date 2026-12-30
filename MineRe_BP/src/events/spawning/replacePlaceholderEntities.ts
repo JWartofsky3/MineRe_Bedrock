@@ -18,6 +18,7 @@ import { RegisterableEvent } from "events/CustomEvent";
 type SpawnRule = {
   typeId: string;
   spawnEvent?: string;
+  nightOnly?: boolean;
   density?: number;
   endRule?: EndRule;
   waterRule?: WaterRule;
@@ -73,6 +74,13 @@ placeholderMap.set("minere:ogre_placeholder", {
 
 placeholderMap.set("minere:goblin_placeholder", {
   typeId: "minere:goblin",
+});
+
+placeholderMap.set("minere:goblin_mercenary_placeholder", {
+  typeId: "minere:goblin_mercenary",
+  spawnEvent: "minere:night_patrol",
+  nightOnly: true,
+  density: 8,
 });
 
 placeholderMap.set("minere:rat_placeholder", {
@@ -181,6 +189,9 @@ function replaceHelper(placeholder: Entity, isSpawn: boolean) {
   }
   if (spawnRule.typeId === placeholder.typeId && !isSpawn) {
     return;
+  }
+  if (spawnRule.nightOnly && isDay()) {
+    return placeholder.remove();
   }
   if (
     spawnRule.worldProp &&

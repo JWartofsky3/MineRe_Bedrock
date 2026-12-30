@@ -38,8 +38,7 @@
       },
       "render_controllers": ["controller.render.minere.butterfly"],
       "spawn_egg": {
-        "base_color": "#ff7200",
-        "overlay_color": "#000000"
+        "texture": "spawn_egg_butterfly"
       }
     }
   }
